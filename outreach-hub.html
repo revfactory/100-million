@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 컨설팅 아웃리치 허브</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{emerald:{450:'#34d399'}}}}}</script>
+<style>
+.var-highlight{background:#fbbf24;color:#1e293b;padding:1px 4px;border-radius:3px;font-weight:600}
+.chat-bubble{position:relative;background:#3b82f6;color:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;max-width:85%;margin:6px 0;white-space:pre-wrap;line-height:1.6}
+.chat-bubble.right{background:#fde047;color:#1e293b;border-radius:16px 16px 4px 16px;margin-left:auto}
+.tab-btn.active{background:#10b981;color:#fff}
+.card{transition:all .2s}
+.card:hover{border-color:#10b981}
+.copy-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#10b981;color:#fff;padding:10px 24px;border-radius:8px;font-weight:600;z-index:999;opacity:0;transition:opacity .3s}
+.copy-toast.show{opacity:1}
+</style>
+</head>
+<body class="bg-slate-900 text-slate-200 min-h-screen">
+<div id="toast" class="copy-toast">복사 완료!</div>
+
+<!-- Header -->
+<header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-4 py-4">
+<h1 class="text-2xl font-bold text-emerald-400">AI 컨설팅 아웃리치 허브</h1>
+<div class="flex flex-wrap gap-4 mt-2 text-sm text-slate-400">
+<span>이메일 <strong class="text-white" id="st-email">0</strong>종</span>
+<span>링크드인 <strong class="text-white" id="st-li">0</strong>종</span>
+<span>카카오톡 <strong class="text-white" id="st-kk">0</strong>종</span>
+<span>패키지 <strong class="text-white">3</strong>종</span>
+<span class="text-emerald-400">총 메시지 <strong id="st-total">0</strong>개</span>
+</div>
+</div>
+</header>
+
+<!-- Variable Bar -->
+<div class="bg-slate-800/80 border-b border-slate-700 sticky top-[76px] z-40 backdrop-blur">
+<div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap gap-3 items-center">
+<span class="text-xs text-slate-400 font-semibold shrink-0">변수 치환:</span>
+<input id="v-company" placeholder="[회사명]" class="bg-slate-700 border border-slate-600 rounded px-3 py-1.5 text-sm w-32 focus:border-emerald-400 focus:outline-none">
+<input id="v-name" placeholder="[담당자명]" class="bg-slate-700 border border-slate-600 rounded px-3 py-1.5 text-sm w-28 focus:border-emerald-400 focus:outline-none">
+<input id="v-title" placeholder="[직함]" class="bg-slate-700 border border-slate-600 rounded px-3 py-1.5 text-sm w-28 focus:border-emerald-400 focus:outline-none">
+<button onclick="applyVars()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm px-4 py-1.5 rounded font-semibold">적용</button>
+<button onclick="resetVars()" class="bg-slate-600 hover:bg-slate-500 text-white text-sm px-3 py-1.5 rounded">초기화</button>
+</div>
+</div>
+
+<!-- Tabs -->
+<div class="max-w-6xl mx-auto px-4 mt-4">
+<div class="flex flex-wrap gap-2 mb-4">
+<button class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700" onclick="switchTab('email')">📧 이메일</button>
+<button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700" onclick="switchTab('linkedin')">💬 링크드인</button>
+<button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700" onclick="switchTab('kakao')">💛 카카오톡</button>
+<button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-700" onclick="switchTab('package')">💰 패키지</button>
+</div>
+</div>
+
+<!-- Content -->
+<main class="max-w-6xl mx-auto px-4 pb-16" id="content"></main>
+
+<script>
+const V={company:'[회사명]',name:'[이름]',title:'[직책]'};
+let origData={};
+
+// --- DATA ---
+const emails=[
+{cat:'범용',title:'문제 해결형 (가장 높은 응답률)',msgs:[
+{label:'첫 메일',subj:'[회사명]의 [구체적 업무], AI로 70% 시간 단축이 가능합니다',body:`[이름]님, 안녕하세요.\nAI 에이전트 전문 개발사 [자사명] 대표 [대표이름]입니다.\n\n단도직입적으로 말씀드리겠습니다.\n\n[회사명]의 [구체적 업무 프로세스]를 분석해봤는데,\nAI 에이전트를 도입하면 아래 3가지가 즉시 개선 가능합니다:\n\n1. [업무 A] 자동화 → 주 20시간 절약\n2. [업무 B] 정확도 향상 → 오류율 80% 감소\n3. [업무 C] 실시간 처리 → 고객 응답 시간 5분 → 30초\n\n최근 [유사 업종] 기업에 동일한 시스템을 구축한 결과:\n투자: 1,500만원 | 월간 절감: 800만원 | 투자 회수: 1.9개월\n\n비용은 500만원부터 시작하고, 2주면 첫 AI 에이전트가 가동됩니다.\n정부 AI 바우처 적용 시 실질 부담은 100만원까지 낮출 수 있습니다.\n\n이번 주 화/수 중 30분만 시간 내주실 수 있을까요?\n[캘린더 링크]\n\n감사합니다.\n[대표이름] 드림\n\nP.S. 3월 내 계약 시 패키지 20% 할인 + 패키지 A 서비스 무료 추가`},
+{label:'후속 3일차',subj:'Re: [회사명] AI 도입 건 - 경쟁사 도입 현황 자료 공유드립니다',body:`[이름]님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [대표이름]입니다.\n\n바쁘신 줄 알기에, 핵심 자료 하나만 공유드립니다.\n\n[2026년 [산업] 분야 AI 도입 현황]\n• [산업] 기업 상위 100곳 중 73%가 내부 AI 에이전트 운영 중\n• 도입 기업 평균 생산성 향상률: 2.8배\n• 가장 많이 자동화된 영역: 고객 응대(68%), 데이터 분석(54%), 문서 작성(51%)\n• AI 미도입 기업의 인력 이탈률: 도입 기업 대비 1.5배\n\n[회사명]의 현재 규모와 업무 프로세스를 고려해서\nAI 도입 시 예상 ROI를 1페이지로 정리해봤습니다.\n\n"관심있습니다"라고만 답신 주시면 바로 보내드리겠습니다.`},
+{label:'후속 7일차',subj:'[이름]님, 마지막으로 한 가지만 여쭤보겠습니다',body:`[이름]님, 안녕하세요.\n[자사명]의 [대표이름]입니다.\n\n두 번 메일 드렸는데 답이 없으셔서,\n세 가지 가능성 중 하나일 것 같습니다:\n\n1. AI 도입에 아직 관심이 없으시다\n2. 관심은 있지만 지금은 타이밍이 아니다\n3. 메일이 스팸함에 빠졌다\n\n어떤 경우든 괜찮습니다.\n\n다만 한 가지만 말씀드리면,\n무료 AI 도입 진단이 이번 주 금요일에 마감됩니다.\n\n30분 화상 통화로:\n- [회사명] 업무 프로세스 중 AI 자동화 가능 영역 진단\n- 예상 ROI 수치 산출\n- 실행 로드맵 1페이지 제공\n\n마지막 기회이니 관심 있으시면 편하게 답신 주세요.\n\nP.S. 이 메일이 불필요하시면 "제외"라고만 답신 주세요.`}
+]},
+{cat:'범용',title:'ROI 중심형 (재무 의사결정자 타겟)',msgs:[
+{label:'첫 메일',subj:'500만원 투자 → 월 500만원 절감, [유사 업종] 실제 사례입니다',body:`[이름]님, 안녕하세요.\nAI 에이전트 전문 [자사명] 대표 [대표이름]입니다.\n\n바쁘신 것 알기에 핵심만 말씀드리겠습니다.\n\n[유사 업종] A사에 AI 에이전트 시스템을 도입한 결과:\n투자: 1,500만원 | 월간 절감: 1,000만원 | ROI: 700%\n\nA사 도입 내용:\n• 고객 문의 자동 응대 → CS 인력 60% 절감\n• 데이터 분석 자동화 → 리포트 작성 시간 90% 단축\n• 에이전틱 AI 워크플로우 → 반복 업무 자율 실행\n\n[회사명]에도 같은 결과를 만들어드릴 수 있습니다.\n\n단, 3월 한정으로 신규 고객 3개사만 받고 있습니다.\n\n관심 있으시면 "관심있습니다"라고만 답신 주세요.`},
+{label:'후속 3일차',subj:'Re: ROI 분석 건 - [회사명] 맞춤 분석 미리 준비했습니다',body:`[이름]님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [대표이름]입니다.\n\n답신을 기다리면서, [회사명]의 공개 정보를 기반으로\nAI 도입 시 예상 효과를 미리 분석해봤습니다.\n\n간략 요약:\n• AI 도입 우선순위 1위: [추정 업무 영역]\n• 예상 월간 절감: [추정 금액]만원\n• 추천 패키지: [A/B/C] (근거 포함)\n• 정부 지원 활용 시 실질 투자: [추정 금액]만원\n\n30분 통화 한 번이면 구체적인 맞춤 ROI를 산출할 수 있습니다.\n이번 주 편하신 시간 있으실까요?`},
+{label:'후속 7일차',subj:'[이름]님, 솔직한 질문 하나만 드려도 될까요',body:`[이름]님, 안녕하세요.\n[자사명]의 [대표이름]입니다.\n\nAI 도입을 망설이시는 이유가 아래 중 어떤 것인가요?\n\n□ 비용이 부담된다 → 500만원 패키지 + AI 바우처 시 실질 100만원\n□ 효과를 모르겠다 → 무료 진단으로 예상 ROI 먼저 확인 가능\n□ 내부 결재가 필요하다 → 상급자 보고용 1페이지 요약 + ROI 분석서 제공\n□ 보안이 걱정된다 → 온프레미스 배포 가능, 데이터 외부 유출 제로\n□ 지금은 타이밍이 아니다 → 이해합니다.\n\n해당되는 번호만 답신 주시면 맞춤 자료를 보내드리겠습니다.`}
+]},
+{cat:'범용',title:'정부 지원/바우처 연계형 (중소기업 대표 타겟)',msgs:[
+{label:'첫 메일',subj:'[회사명] 대표님, AI 바우처로 500만원에 2,500만원짜리 AI 시스템 도입 가능합니다',body:`[이름] 대표님, 안녕하세요.\nAI 컨설팅/개발 전문 [자사명] 대표 [대표이름]입니다.\n\n혹시 2026년 AI 바우처 사업에 대해 알고 계신가요?\n정부에서 중소기업의 AI 도입 비용을 최대 80%까지 지원해주는 사업입니다.\n\n[AI 바우처 활용 예시]\n프로젝트 총 비용: 2,500만원\n정부 지원금 (80%): 2,000만원\n기업 부담금 (20%): 500만원\n\n도입 가능한 AI 시스템:\n• AI 고객 응대 챗봇 → CS 인건비 60% 절감\n• AI 데이터 분석 → 리포트 작성 자동화\n• AI 업무 자동화 → 반복 작업 제거, 주 20시간 절약\n\n저희가 해드리는 것:\n1. 바우처 신청 가능 여부 무료 확인\n2. 신청서 작성 지원\n3. AI 시스템 기획 → 개발 → 납품\n4. 정산 처리\n\n"바우처 확인 부탁합니다"라고만 답신 주시면 바로 연락드리겠습니다.`},
+{label:'후속 3일차',subj:'Re: AI 바우처 건 - 신청 마감 일정 안내드립니다',body:`[이름] 대표님, 안녕하세요.\n지난번 AI 바우처 관련 메일 드렸던 [자사명]의 [대표이름]입니다.\n\n[2026년 AI 바우처 주요 일정]\n• 상반기 공모: 3월~4월 (조기 마감 가능)\n• 기업 선정 발표: 신청 후 4~6주\n• 사업 수행 기간: 선정 후 6개월 이내\n\n바우처 신청에 필요한 서류:\n1. 사업자등록증\n2. 재무제표\n3. AI 도입 계획서 (저희가 작성해드립니다)\n\n모든 서류 준비와 신청 대행을 무료로 해드립니다.\n"확인 부탁합니다"라고만 답신 주시면 24시간 내 확인해드리겠습니다.`},
+{label:'후속 7일차',subj:'[이름] 대표님, 바우처 마감 전 마지막 안내드립니다',body:`[이름] 대표님, 안녕하세요.\n[자사명]의 [대표이름]입니다.\n\n올해 AI 바우처 상반기 공모가 곧 시작됩니다.\n매년 조기 마감되는 인기 사업이라, 미리 준비하시는 게 유리합니다.\n\n저희가 무료로 해드리는 것:\n1. 바우처 신청 자격 확인 (5분)\n2. AI 도입 계획서 작성 (무료)\n3. 신청서 대행 제출\n\n부담 없이 자격만 확인해보시겠어요?\n"자격 확인"이라고만 답신 주시면 됩니다.\n\nP.S. 바우처 없이도 패키지 A(500만원)로 AI 도입이 가능합니다.`}
+]},
+{cat:'금융/보험',title:'금융 특화 - 심사 자동화 & 규제 준수',msgs:[
+{label:'1차 메일',subj:'[회사명] 고객 심사 시간 70% 단축 - 금융 AI 에이전트 도입 사례',body:`[이름]님, 안녕하세요.\n금융 특화 AI 에이전트 전문 [자사명] 대표 [이름]입니다.\n\n금융권 AI 도입의 가장 큰 걸림돌:\n- 금감원 AI 가이드라인 준수 부담\n- 고객 데이터 보안 → 클라우드 API 사용 불가\n- 레거시 시스템 연동 문제\n- AI 의사결정 설명 가능성(XAI) 요구\n\n저희 솔루션:\n1. 고객 심사 자동화 에이전트 → 심사 시간 3일 → 4시간\n2. 사기 탐지 에이전트 → 탐지율 95%, 오탐 60% 감소\n3. 컴플라이언스 에이전트 → 규제 변경 자동 모니터링\n\n핵심: 온프레미스 배포 + XAI 적용 + 기존 코어 시스템 API 연동\n\n저축은행 도입 결과:\n→ 대출 심사 처리량 3배 | 부실 대출 40% 감소 | 컴플라이언스 리포팅 90% 절약\n\n30분 미팅으로 무료 진단해드리겠습니다. NDA 먼저 체결도 가능합니다.`},
+{label:'2차 (3일차)',subj:'Re: 금융 AI 건 - [경쟁 금융사] 도입 완료, [회사명]은 준비되셨나요?',body:`[이름]님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [이름]입니다.\n\n[2026 금융권 AI 도입 현황]\n• KB, 신한, 하나 등 4대 금융그룹: AI 에이전트 도입 완료\n• 2금융권 도입률: 35% → 올해 70% 전망\n• 보험사: 언더라이팅 AI 도입 시 손해율 평균 15% 개선\n• 금감원: 2026년 하반기 AI 거버넌스 의무화 예정\n\n→ 미도입 금융사는 규제 대응 + 경쟁력 두 가지 리스크에 직면\n\n"보내주세요"라고만 답신 주시면 [회사명] 맞춤 ROI 분석을 48시간 내 보내드리겠습니다.`},
+{label:'3차 (7일차)',subj:'[이름]님, 솔직한 질문 하나만 드려도 될까요?',body:`[이름]님, 안녕하세요.\n[자사명]의 [이름]입니다.\n\n혹시 아래 중 해당되시는 게 있으신지 여쭤봅니다:\n□ AI 도입에 관심 있지만 내부 결재가 필요하다\n□ 보안/규제 이슈 때문에 외부 업체 도입이 어렵다\n□ 이미 다른 업체와 진행 중이다\n□ 지금은 타이밍이 아니다\n\n저희가 금융권 한정으로 진행하는 무료 AI 도입 진단이 이번 달 말 마감됩니다. (월 3개사 한정)\n\n30분 비대면 미팅으로:\n✅ 금감원 AI 가이드라인 준수 체크리스트 제공\n✅ [회사명] AI 적용 가능 영역 진단\n✅ 예상 ROI + 도입 로드맵\n\n"진단 신청"이라고만 답신 주시면 바로 일정 잡겠습니다.`}
+]},
+{cat:'헬스케어',title:'의료 특화 - 진료 기록 자동화 & 환자 응대',msgs:[
+{label:'1차 메일',subj:'[병원/회사명] 원장님, 진료 차트 작성 시간을 하루 2시간 줄여드립니다',body:`[이름] 원장님/대표님, 안녕하세요.\n의료 특화 AI 솔루션 전문 [자사명] 대표 [이름]입니다.\n\n의료 현장의 비효율:\n- 진료 후 차트 작성에 환자당 5~10분, 하루 2시간+\n- 환자 문의 전화 폭주 → 예약 누락\n- 건강검진 결과 리포트 작성 → 야근의 주범\n\n솔루션:\n1. AI 진료 기록 자동화 → 음성 인식 실시간 차트 작성, SOAP 노트 자동 생성\n2. AI 환자 응대 → 예약/진료 안내 24시간 자동응답, 노쇼율 30% 감소\n3. AI 영상/데이터 분석 보조 → 판독 시간 60% 단축\n\n보안: 원내 서버에만 데이터 저장 + 의료법/개인정보보호법 준수\n\n내과 의원 사례:\n→ 차트 작성: 환자당 8분→2분 | 전화 응대: 일 120건→35건 | 노쇼율: 18%→7%`},
+{label:'2차 (3일차)',subj:'Re: 의료 AI 건 - [동종 병원]이 도입 후 달라진 점 3가지',body:`[이름] 원장님/대표님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [이름]입니다.\n\n[2026 의료 AI 도입 현황]\n• 상급종합병원 95%: 최소 1개 이상 AI 시스템 운영 중\n• 의원급 AI 도입률: 12% → 35% 급증 전망\n• 가장 빠르게 도입되는 영역:\n  1위. 진료 기록 자동화 (78%)\n  2위. 환자 예약/응대 자동화 (65%)\n  3위. 영상 판독 보조 (52%)\n\n→ 의원급에서 AI 미도입 시 환자 이탈 가속화 전망\n\n"보내주세요"라고만 답신 주시면 맞춤 체크리스트를 전달드리겠습니다.`},
+{label:'3차 (7일차)',subj:'[이름] 원장님, 한 가지만 여쭤보고 마무리하겠습니다',body:`[이름] 원장님/대표님, 안녕하세요.\n[자사명]의 [이름]입니다.\n\n[의료 AI 1개월 무료 체험 프로그램]\n• 대상: 의원/병원 이번 달 2곳 한정\n• 내용: AI 진료 기록 자동화 시스템 1개월 무료 세팅\n• 원내 서버 설치 (데이터 외부 전송 없음)\n• EMR 연동 (이지스, 유비케어, 비트 등)\n• 만족 시 유료 전환 (월 50만원~) / 불만족 시 종료 (위약금 없음)\n\n관심 있으시면 "체험 신청"이라고만 답신 주세요.\n\nP.S. 이 메일이 불필요하시면 "제외"라고만 답신 주세요.`}
+]},
+{cat:'IT/테크',title:'IT 특화 - 개발 생산성 & DevOps 자동화',msgs:[
+{label:'1차 메일',subj:'[회사명] 개발팀이 반복 업무에 쓰는 주 40시간, AI 에이전트로 자동화할 수 있습니다',body:`[이름]님, 안녕하세요.\nAI 에이전트 전문 개발사 [자사명] 대표 [이름]입니다.\n\n테크 기업이라도 개발 외 반복 업무가 많습니다:\n- QA 테스트 케이스 작성 및 실행에 주 15시간+\n- 코드 리뷰 대기 시간으로 배포 사이클 지연\n- 기술 문서 작성/업데이트에 스프린트마다 2일 소요\n- 온콜 알럿 분류와 초기 대응에 엔지니어 시간 낭비\n\n솔루션:\n1. 자동 코드 리뷰 에이전트 → PR 분석, 버그 패턴 탐지, 리뷰 코멘트 자동 생성\n2. QA 자동화 에이전트 → 코드 변경 기반 테스트 케이스 자동 생성 및 실행\n3. DevOps 인시던트 에이전트 → 알럿 자동 분류, 초기 진단, 런북 자동 실행\n\n시리즈B 스타트업 도입 결과:\n→ 배포 주기 2주→3일 | 엔지니어 1인당 주 12시간 절약 | 인시던트 대응 80% 감소\n\n비용 500만원부터, 2주면 첫 에이전트 가동. 3월 20% 할인 적용 가능.`},
+{label:'2차 (3일차)',subj:'Re: [회사명] AI 자동화 건 - 경쟁사 도입 현황 공유드립니다',body:`[이름]님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [이름]입니다.\n\n[2026 IT기업 AI 에이전트 도입 현황]\n• 한국 IT기업 상위 100곳 중 73%가 내부 AI 에이전트 운영 중\n• 도입 기업 평균 개발 생산성 향상율: 2.8배\n• 가장 많이 자동화된 영역: 코드 리뷰(68%), QA(54%), 문서화(51%)\n• 미도입 기업 대비 이직률 1.5배 높음\n\n"관심있습니다"라고만 답신 주시면 맞춤 분석 자료를 보내드리겠습니다.`},
+{label:'3차 (7일차)',subj:'[이름]님, 마지막으로 한 가지만 여쭤보겠습니다',body:`[이름]님, 안녕하세요.\n[자사명]의 [이름]입니다.\n\n무료 AI 도입 진단이 이번 주 금요일에 마감됩니다.\n\n30분 화상 통화로:\n✅ [회사명] 개발 프로세스 중 AI 자동화 가능 영역 진단\n✅ 예상 ROI 수치 산출\n✅ 실행 로드맵 1페이지 제공\n\n부담 없이 받아보시고, 추후 필요할 때 참고하셔도 됩니다.\n\nP.S. 이 메일이 불필요하시면 "제외"라고만 답신 주세요.`}
+]},
+{cat:'제조업',title:'제조 특화 - AI 비전 검사 & 예지 보전',msgs:[
+{label:'1차 메일',subj:'[회사명] 불량률 1% 줄이면 연간 얼마 절감되시나요? AI로 가능합니다',body:`[이름]님, 안녕하세요.\n제조 특화 AI 솔루션 전문 [자사명] 대표 [이름]입니다.\n\n제조 현장의 문제:\n- 육안 품질 검사의 한계 → 불량 유출, 클레임\n- 설비 갑작스러운 고장 → 라인 정지, 납기 지연\n- 수요 예측 부정확 → 과잉 재고 또는 결품\n- 숙련공 은퇴 → 노하우 소실\n\n솔루션:\n1. AI 비전 검사 → 불량 검출률 99.5%, 검사 속도 5배 향상\n2. 설비 예지 보전 AI → 고장 72시간 전 예측, 비계획 정지 80% 감소\n3. AI 수요 예측 + 자동 발주 → 재고 비용 35% 절감\n\n자동차 부품 제조사 사례:\n→ 불량률 2.3%→0.4% | 비계획 정지 월 8회→1.5회 | 연간 절감: 4.2억원\n\n스마트팩토리 정부 지원 연계 시 실질 비용 50% 이상 절감 가능.\n현장 방문 진단도 가능합니다.`},
+{label:'2차 (3일차)',subj:'Re: [회사명] AI 도입 건 - 동종 업체 도입 사례 보내드립니다',body:`[이름]님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [이름]입니다.\n\n[2026 제조업 AI 도입 효과]\n• AI 비전 검사 도입 기업 불량률 평균 78% 감소\n• 설비 예지 보전 도입 시 유지보수 비용 연 40% 절감\n• 스마트팩토리 구축 기업 생산성 평균 25% 향상\n• 정부 지원: 스마트팩토리 고도화 사업 기업당 최대 1억원\n\n→ 2026년 상반기가 정부 지원 신청 적기\n\n"보내주세요"라고만 답신 주시면 맞춤 분석 자료를 보내드리겠습니다.`},
+{label:'3차 (7일차)',subj:'[이름]님, 마지막 제안 한 가지 드립니다',body:`[이름]님, 안녕하세요.\n[자사명]의 [이름]입니다.\n\n[무료 현장 방문 AI 진단 프로그램]\n• 대상: 제조 기업 월 3개사 한정\n• 내용: 생산 라인 현장 방문 → AI 적용 가능 영역 진단\n• 결과물: 맞춤 진단 보고서 (문제점 + 개선안 + 예상 ROI)\n• 비용: 무료 (의무 계약 없음)\n• 소요 시간: 반나절 (현장 2시간 + 보고서 작성)\n\n이번 달 잔여 슬롯이 1자리 남았습니다.\n관심 있으시면 편하게 답신 주세요.\n\nP.S. 이 메일이 불필요하시면 "제외"라고만 답신 주세요.`}
+]},
+{cat:'유통/리테일',title:'유통 특화 - CS 자동화 & 개인화 추천',msgs:[
+{label:'1차 메일',subj:'[회사명] CS 인건비 60% 절감 + 매출 전환율 2배 - AI 도입 사례 공유',body:`[이름]님, 안녕하세요.\n이커머스/리테일 특화 AI 솔루션 전문 [자사명] 대표 [이름]입니다.\n\n유통/리테일의 고질적 문제:\n- 고객 문의 폭주 → CS 인력 부족, 응답 지연\n- 개인화 추천 부재 → AOV 정체\n- 리뷰/VOC 분석 수작업 → 트렌드 놓침\n- 재구매 유도 부족 → 이탈률 월 15%+\n\n솔루션:\n1. AI 고객응대 에이전트 → 카카오톡/네이버톡톡/자사몰 통합, CS 인력 60% 절감\n2. AI 개인화 추천 → 전환율 2배, AOV 35% 증가\n3. VOC 분석 + 수요 예측 → 결품률 80% 감소\n\nD2C 패션 브랜드 사례:\n→ CS 응답: 2시간→30초 | CS 인건비: 월 800만→320만 | 전환율: 1.8%→3.5%\n\n비용 500만원부터, 2주면 첫 에이전트 가동.\n카페24, 쇼피파이, 네이버 스마트스토어 연동 경험 다수.`},
+{label:'2차 (3일차)',subj:'Re: [회사명] AI 도입 건 - 쇼핑몰 AI 도입 ROI 계산기 보내드립니다',body:`[이름]님, 안녕하세요.\n지난번 메일 드렸던 [자사명]의 [이름]입니다.\n\n[이커머스 AI 도입 효과 벤치마크]\n• AI 챗봇 도입 쇼핑몰: CS 비용 평균 55% 절감\n• AI 추천 시스템 도입: 객단가 평균 32% 증가\n• AI 리뷰 분석 도입: 재구매율 평균 28% 향상\n• 도입 비용 회수 평균 기간: 1.8개월\n\n→ 상반기 성수기(3~5월) 전 도입이 ROI 극대화 시점\n\n"보내주세요"라고만 답신 주시면 맞춤 ROI 산출 자료를 전달드리겠습니다.`},
+{label:'3차 (7일차)',subj:'[이름]님, 마지막으로 드리는 제안입니다',body:`[이름]님, 안녕하세요.\n[자사명]의 [이름]입니다.\n\n[AI 고객응대 챗봇 2주 무료 체험]\n• [회사명] 쇼핑몰에 AI 챗봇을 2주간 무료로 세팅해드립니다\n• 카카오톡/네이버톡톡/자사몰 채팅 연동\n• 주문 조회, FAQ, 교환/반품 문의 자동 응대\n• 2주 후 효과 리포트 제공\n• 만족 시 유료 전환, 아니면 종료 (위약금 없음)\n\n리스크 제로. 이번 달 체험 기업 3개사만 받습니다.\n관심 있으시면 "체험 신청"이라고만 답신 주세요.\n\nP.S. 이 메일이 불필요하시면 "제외"라고만 답신 주세요.`}
+]}
+];
+
+const linkedins=[
+{title:'직접 가치 제안형 (CEO/CTO) - 가장 높은 전환율',msgs:[
+{label:'첫 메시지',body:`안녕하세요 [이름]님,\n\n[회사명]에서 [직책]으로 계신 것을 보고 연락드립니다.\n\n최근 [산업] 분야에서 에이전틱 AI를 활용해\n[구체적 업무]를 자동화하는 프로젝트를 진행했는데,\n처리 시간 70% 단축 + 비용 40% 절감 결과를 냈습니다.\n\n[회사명]에서도 비슷한 니즈가 있으실 것 같아서요.\n\n혹시 이번 주 15분 정도 통화 가능하실까요?\nAI로 즉시 개선 가능한 포인트 3가지를 무료로 진단해드리겠습니다.`},
+{label:'관심 표현 시 후속',body:`관심 가져주셔서 감사합니다!\n\n간단히 저희 소개:\n• 에이전틱 AI 전문 개발사 (단순 챗봇이 아닌 자율 실행 AI)\n• 도입 기간: 최소 2주 | 비용: 500만원~ (AI 바우처 적용 시 100만원~)\n• 성과 보장 조건 계약 (미달 시 추가 개발 무상)\n\n최근 성과:\n→ 이커머스: CS 비용 60% 절감, 전환율 94% 향상\n→ 제조: 불량률 82% 감소, 연간 4.2억 절감\n→ 금융: 심사 시간 94% 단축, 부실률 40% 감소\n\n[회사명]의 현재 주요 과제를 알려주시면\n맞춤 제안서를 48시간 내 보내드리겠습니다.`},
+{label:'미팅 제안',body:`감사합니다! 이번 주 30분 미팅을 잡으면 어떨까요?\n\n미팅 아젠다:\n1. [회사명] 업무 프로세스 중 AI 자동화 최적 영역 진단\n2. 예상 ROI 수치 공유 (비용 절감 + 매출 증가)\n3. 2~4주 도입 플랜 제안\n\n가능 시간:\n• 화 오전 10시 | 수 오후 2시 | 목 오전 11시\n\nZoom/Google Meet/Teams 어디든 가능합니다!`}
+]},
+{title:'인사이트 공유형 (실무 리더) - 가장 낮은 거부감',msgs:[
+{label:'첫 메시지',body:`[이름]님, 안녕하세요.\n\n혹시 2026년 에이전틱 AI 트렌드 리포트 보셨나요?\n한국 기업 85%가 올해 AI를 도입한다고 합니다.\n\n근데 문제는 "어디서부터 시작할지" 모르는 기업이 대부분이더라고요.\n\n저희가 [산업] 기업 대상으로 AI 도입 우선순위를 정리한\n1페이지 체크리스트를 만들었는데, 공유해드려도 될까요?\n\n[회사명] 상황에 맞게 커스텀해서 보내드리겠습니다.`},
+{label:'관심 표현 시 후속',body:`보내드리겠습니다!\n\n[회사명]에 더 정확한 체크리스트를 만들려면 몇 가지만 여쭤봐도 될까요?\n\n1. 현재 가장 시간이 많이 걸리는 반복 업무는?\n2. AI 도입을 검토해보신 적이 있나요? (걸림돌은?)\n3. 팀 규모가 어느 정도 되시나요?\n\n이 정보만 있으면 [회사명] 맞춤 AI 도입 체크리스트 + 예상 ROI까지\n함께 정리해드릴 수 있습니다.`},
+{label:'미팅 제안',body:`체크리스트 보내드렸는데, 보시면서 궁금한 점이 있으실 것 같아요.\n\n15분 정도 간단히 통화하면서 설명드리면 어떨까요?\n체크리스트 내용 + [회사명]에 실제 적용 가능한 포인트를\n같이 논의해볼 수 있습니다.\n\n부담 없는 정보 공유 차원이니 편하게 생각해주세요!\n편하신 시간을 알려주시면 맞추겠습니다.`}
+]},
+{title:'경쟁사 자극형 (의사결정자) - 가장 높은 긴급성',msgs:[
+{label:'첫 메시지',body:`[이름]님, 안녕하세요.\n\n[경쟁사 A], [경쟁사 B]가 올해 AI 에이전트를 도입해서\n업무 처리 시간 70% 단축 + 비용 40% 절감을 달성했다는\n소식 보셨나요?\n\n[산업] 시장에서 AI 격차가 벌어지기 시작했습니다.\n\n저희가 [회사명]의 현재 프로세스를 분석해서\n"2주 안에 가시적 성과를 낼 수 있는 AI 도입 포인트"를\n무료로 찾아드리겠습니다.\n\n관심 있으시면 편하게 답변 주세요.`},
+{label:'관심 표현 시 후속',body:`관심 가져주셔서 감사합니다.\n\n솔직히 말씀드리면, [산업] 분야에서 AI 격차는 시간이 갈수록 벌어집니다.\n\n지금 도입하면:\n→ 2주 내 첫 AI 에이전트 가동\n→ 1개월 내 가시적 비용 절감\n→ 3개월 내 전체 ROI 확인\n\n6개월 뒤에 도입하면:\n→ 경쟁사는 이미 2세대 AI로 업그레이드\n→ AI 인재 확보 비용 상승\n→ 시장 내 기술 격차 고착화\n\n[회사명]의 현재 상황을 15분만 들려주시면\n구체적 실행 플랜을 제안드리겠습니다.`},
+{label:'미팅 제안',body:`좋습니다! 경쟁사 대비 [회사명]의 AI 도입 현황을 정확히 진단해드리겠습니다.\n\n이번 주 30분 미팅에서:\n1. [산업] 분야 AI 도입 벤치마크 공유\n2. [회사명] vs 경쟁사 AI 역량 갭 분석\n3. 2주 내 실행 가능한 퀵윈 플랜 제안\n\n편하신 시간대를 알려주시면 바로 잡겠습니다!`}
+]},
+{title:'정부 지원 연계형 (중소기업 대표)',msgs:[
+{label:'첫 메시지',body:`[이름] 대표님, 안녕하세요.\n\n혹시 2026년 AI 바우처 사업 신청하셨나요?\n정부에서 최대 3억원까지 AI 개발 비용을 지원해주는 사업인데요.\n\n저희가 바우처 공급기업으로 등록되어 있어서,\n기업 부담금 20%만으로 AI 시스템을 구축해드릴 수 있습니다.\n\n즉, 500만원 투자로 2,500만원짜리 시스템을 도입하시는 겁니다.\n\n상반기 공모가 곧 시작되는데 매년 조기 마감됩니다.\n간단히 설명드릴 수 있을까요?`},
+{label:'관심 표현 시 후속',body:`감사합니다!\n\nAI 바우처 핵심 요약:\n• 지원 대상: 중소/중견기업\n• 지원 금액: 최대 3억원 (기업 부담 20%)\n• 사용 용도: AI 솔루션 개발, 도입, 컨설팅\n• 신청 시기: 2026년 상반기 (조기 마감 가능)\n\n저희가 해드리는 것:\n1. 바우처 신청 자격 무료 확인\n2. AI 도입 계획서 작성\n3. 신청서 대행 제출\n4. AI 시스템 기획~개발~납품~정산\n\n[회사명]의 사업자등록번호만 알려주시면\n바우처 신청 자격 여부를 바로 확인해드릴 수 있습니다.`},
+{label:'미팅 제안',body:`바우처 자격 확인 + AI 도입 계획을 같이 논의하면 좋을 것 같습니다.\n\n이번 주 15분 통화 가능하실까요?\n\n통화에서:\n1. 바우처 신청 자격 즉시 확인\n2. [회사명]에 적합한 AI 솔루션 추천\n3. 바우처 활용 시 실질 비용 산출\n4. 신청 일정 + 준비 서류 안내\n\n편하신 시간을 알려주시면 바로 잡겠습니다!`}
+]},
+{title:'케이스 스터디형 (실무자)',msgs:[
+{label:'첫 메시지',body:`[이름]님, 안녕하세요.\n\n최근에 [유사 업종] 기업에서 AI 프로젝트를 진행했는데\n흥미로운 결과가 나와서 공유드립니다.\n\n▶ 과제: [구체적 문제]\n▶ 솔루션: 에이전틱 AI 기반 [구체적 시스템]\n▶ 결과: 처리 시간 70%↓, 비용 40%↓, 정확도 95%↑\n▶ 기간: 3주 | 비용: 1,500만원\n\n[회사명]에서도 비슷한 상황이실 것 같아서요.\n상세 케이스 스터디를 보내드릴까요?`},
+{label:'관심 표현 시 후속',body:`보내드리겠습니다!\n\n저희 보유 케이스 스터디:\n\nA. 이커머스 - AI 고객응대: CS 비용 60% 절감, 전환율 94% 향상\nB. 제조업 - AI 비전 검사: 불량률 82% 감소, 연간 4.2억 절감\nC. 금융 - AI 심사 자동화: 심사 시간 94% 단축, 부실률 40% 감소\nD. 의료 - AI 차트 자동화: 일일 근무 2시간 단축, 노쇼율 61% 감소\nE. 마케팅 - AI 콘텐츠 자동화: 1인 3인분 업무, 월 500만원 절감\n\n어떤 케이스가 [회사명]과 가장 유사할까요?`},
+{label:'미팅 제안',body:`케이스 스터디 보내드렸는데,\n[회사명]에 적용할 때 구체적으로 어떤 차이가 있는지\n15분 통화로 설명드리면 어떨까요?\n\n케이스의 결과를 [회사명]에 그대로 적용했을 때\n예상되는 ROI도 산출해드릴 수 있습니다.\n\n부담 없이 정보 공유 차원으로 생각해주시면 됩니다!\n편하신 시간을 알려주세요.`}
+]}
+];
+
+const kakaos=[
+{title:'간결 직접형',msgs:[
+{label:'첫 메시지',body:`안녕하세요 [이름]님!\nAI 컨설팅 전문 [대표이름]입니다.\n\n[회사명]에서 AI 도입 계획 있으신지 여쭤보려고요.\n\n지금 3월 한정으로\n✅ AI 도입 무료 진단 (30분)\n✅ 맞춤 ROI 분석 보고서 제공\n을 해드리고 있습니다.\n\n최근 [유사 업종]에서 AI 에이전트로\n업무 처리 시간 70% 줄인 사례가 있어서,\n[회사명]에도 적용 가능할 것 같습니다.\n\n혹시 이번 주 편하신 시간 있으실까요?`},
+{label:'관심 표현 시 후속',body:`감사합니다!\n\n저희 서비스 간단 요약:\n\n🔹 패키지 A (500만원) - AI 퀵스타트\n  → AI 도입 진단 + 자동화 워크플로우 1개 + 교육\n  → 1~2주 완료\n\n🔹 패키지 B (1,500만원) - AI 트랜스포메이션 ★인기\n  → 맞춤 AI 에이전트 개발 + 시스템 연동 + 대시보드\n  → 3~4주 완료, 3월 20% 할인 중\n\n🔹 패키지 C (3,000만원) - AI 엔터프라이즈\n  → AI 에이전트 3종 + 온프레미스 배포 + 전사 교육\n  → 4~6주 완료\n\nAI 바우처 적용 시 실질 부담 80% 절감!\n성과 보장 조건 계약이라 리스크 제로입니다.\n\n어떤 패키지가 관심 있으신가요?`},
+{label:'미팅 확정',body:`좋습니다!\n\n이번 주 가능 시간:\n- 화 10시\n- 수 14시\n- 목 11시\n\n30분이면 충분하고요,\n전화/Zoom/Google Meet 다 됩니다!\n\n미팅에서:\n1️⃣ [회사명] AI 도입 가능 영역 진단\n2️⃣ 예상 비용 절감 + 매출 증가 산출\n3️⃣ 맞춤 패키지 + 정부 지원 안내\n\n편하신 시간 알려주세요!`}
+]},
+{title:'정보 제공형 (부드러운 접근)',msgs:[
+{label:'첫 메시지',body:`[이름]님 안녕하세요!\n\n혹시 올해 AI 바우처 신청하셨나요?\n정부에서 AI 도입 비용 최대 80%를 지원해주는데,\n아직 모르시는 분들이 많더라고요.\n\n저희가 바우처 수행기관이라\n신청부터 개발까지 원스톱으로 도와드립니다.\n\n기업 부담금 20%만으로\n- AI 챗봇\n- 업무 자동화\n- 데이터 분석 시스템\n등을 구축할 수 있어요.\n\n관심 있으시면 편하게 말씀해주세요!\n무료로 바우처 신청 가능 여부 확인해드릴게요.`},
+{label:'관심 표현 시 후속',body:`감사합니다!\n\n바우처 신청 자격 확인에 필요한 건\n사업자등록번호 하나면 됩니다.\n\n보내주시면 24시간 내로\n✅ 바우처 신청 가능 여부\n✅ 예상 지원 금액\n✅ 추천 AI 솔루션\n을 정리해서 알려드릴게요.\n\n참고로 바우처 없이도\n패키지 A(500만원)로 시작 가능하고,\n\n3월 계약 시 20% 할인 +\n착수금 50% / 납품 후 50% 분할납부도 됩니다.\n\n사업자등록번호 보내주시거나,\n통화 시간 알려주시면 바로 도와드릴게요!`},
+{label:'미팅 확정',body:`좋습니다!\n\n가능 시간:\n- 화 10시\n- 수 14시\n- 목 11시\n\n15분이면 충분해요!\n전화로 간단히 통화하시죠.\n\n통화에서:\n1️⃣ 바우처 신청 자격 즉시 확인\n2️⃣ [회사명]에 맞는 AI 솔루션 추천\n3️⃣ 실질 비용 산출 (바우처 적용)\n\n편하신 시간 알려주세요!`}
+]}
+];
+
+const packages=[
+{name:'Package A',sub:'AI 퀵스타트',price:'500만원',priceNote:'바우처 시 100만원',period:'1~2주',color:'slate',features:['AI 도입 진단 리포트 (20~30p)','AI 도구 선정 및 세팅','업무 자동화 워크플로우 1개 구축','직원 AI 활용 교육 (2시간)','1개월 기술 지원'],roi:'260%',roiVoucher:'1,700%',payback:'3.3개월',monthlySave:'150만원',target:'AI 도입 초기 기업, 소규모 사업자'},
+{name:'Package B ★',sub:'AI 트랜스포메이션',price:'1,500만원',priceNote:'3월 할인 1,200만원 / 바우처 시 300만원',period:'3~4주',color:'emerald',popular:true,features:['심층 업무 프로세스 분석 (3일 현장 진단)','맞춤형 AI 에이전트 1종 개발 및 배포','기존 시스템 연동 (ERP/CRM/DB)','에이전틱 AI 워크플로우 설계','관리자 대시보드 구축','직원 교육 (4시간 x 2회)','3개월 운영 지원 + 성과 리포트'],roi:'540%',roiVoucher:'2,700%',payback:'1.5개월',monthlySave:'800만원',target:'중소기업, 성장기 스타트업'},
+{name:'Package C',sub:'AI 엔터프라이즈',price:'3,000만원',priceNote:'바우처 시 600만원',period:'4~6주',color:'purple',features:['전사 AI 전략 수립 (C-Level 워크숍)','맞춤형 AI 에이전트 3종 개발 및 배포','온프레미스/프라이빗 클라우드 배포','멀티 에이전트 오케스트레이션','RAG 기반 사내 지식 AI 구축','전 직원 AI 리터러시 교육 프로그램','6개월 전담 기술 지원 + 분기별 브리핑'],roi:'700%',roiVoucher:'3,500%',payback:'1.5개월',monthlySave:'2,000만원',target:'중견기업, 보안 중시 기업'}
+];
+
+// --- FUNCTIONS ---
+function highlightVars(text){
+return text.replace(/\[([^\]]+)\]/g,'<span class="var-highlight">[$1]</span>');
+}
+
+function copyText(btn,id){
+const el=document.getElementById(id);
+const text=el.innerText;
+navigator.clipboard.writeText(text).then(()=>{
+const t=document.getElementById('toast');t.classList.add('show');
+setTimeout(()=>t.classList.remove('show'),1500);
+btn.textContent='복사됨!';setTimeout(()=>btn.textContent='복사',1200);
+});
+}
+
+function toggleCard(id){
+const el=document.getElementById(id);
+el.classList.toggle('hidden');
+}
+
+let msgId=0;
+function makeCard(label,subj,body,extraClass=''){
+const id='msg-'+msgId++;
+const eid='exp-'+id;
+const preview=body.split('\n').slice(0,2).join(' ').substring(0,80)+'...';
+return `<div class="card border border-slate-700 rounded-lg mb-3 ${extraClass}">
+<div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-800/50" onclick="toggleCard('${eid}')">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-700 text-emerald-400">${label}</span>
+${subj?`<span class="text-xs text-slate-400 truncate">${highlightVars(subj)}</span>`:''}
+</div>
+<p class="text-sm text-slate-400 truncate">${highlightVars(preview)}</p>
+</div>
+<svg class="w-5 h-5 text-slate-500 shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div id="${eid}" class="hidden border-t border-slate-700">
+${subj?`<div class="px-4 py-2 bg-slate-800/30 text-sm"><strong class="text-slate-400">제목:</strong> <span>${highlightVars(subj)}</span></div>`:''}
+<div class="px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap" id="${id}">${highlightVars(body)}</div>
+<div class="px-4 py-2 border-t border-slate-700/50 flex justify-end">
+<button onclick="copyText(this,'${id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-4 py-1.5 rounded font-semibold">복사</button>
+</div>
+</div>
+</div>`;
+}
+
+function makeChatBubble(label,body){
+const id='msg-'+msgId++;
+const eid='exp-'+id;
+return `<div class="card border border-slate-700 rounded-lg mb-3">
+<div class="flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-slate-800/50" onclick="toggleCard('${eid}')">
+<span class="text-sm font-semibold text-yellow-300">${label}</span>
+<svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div id="${eid}" class="hidden border-t border-slate-700 p-4 bg-slate-800/20">
+<div class="max-w-md mx-auto space-y-1">
+<div class="chat-bubble" id="${id}">${highlightVars(body)}</div>
+</div>
+<div class="flex justify-end mt-3">
+<button onclick="copyText(this,'${id}')" class="bg-yellow-500 hover:bg-yellow-400 text-slate-900 text-xs px-4 py-1.5 rounded font-semibold">복사</button>
+</div>
+</div>
+</div>`;
+}
+
+function renderEmail(){
+let html='<div class="mb-4"><h3 class="text-lg font-bold text-emerald-400 mb-1">범용 콜드메일 (3종)</h3><p class="text-sm text-slate-400">모든 업종에 사용 가능한 범용 템플릿</p></div>';
+emails.filter(e=>e.cat==='범용').forEach(e=>{
+html+=`<div class="mb-6"><h4 class="text-md font-semibold text-white mb-2 border-l-4 border-emerald-500 pl-3">${e.title}</h4>`;
+e.msgs.forEach(m=>html+=makeCard(m.label,m.subj,m.body));
+html+='</div>';
+});
+html+='<hr class="border-slate-700 my-6"><div class="mb-4"><h3 class="text-lg font-bold text-emerald-400 mb-1">업종별 이메일 (5종)</h3><p class="text-sm text-slate-400">업종 특화 Pain Point + Solution 구성</p></div>';
+emails.filter(e=>e.cat!=='범용').forEach(e=>{
+html+=`<div class="mb-6"><h4 class="text-md font-semibold text-white mb-2 border-l-4 border-blue-500 pl-3"><span class="text-blue-400 text-xs mr-2">${e.cat}</span>${e.title}</h4>`;
+e.msgs.forEach(m=>html+=makeCard(m.label,m.subj,m.body));
+html+='</div>';
+});
+return html;
+}
+
+function renderLinkedin(){
+let html='';
+linkedins.forEach((l,i)=>{
+html+=`<div class="mb-6"><h4 class="text-md font-semibold text-white mb-2 border-l-4 border-blue-400 pl-3">${i+1}. ${l.title}</h4>`;
+l.msgs.forEach(m=>html+=makeCard(m.label,'',m.body));
+html+='</div>';
+});
+return html;
+}
+
+function renderKakao(){
+let html='';
+kakaos.forEach((k,i)=>{
+html+=`<div class="mb-6"><h4 class="text-md font-semibold text-yellow-300 mb-2 border-l-4 border-yellow-400 pl-3">${i+1}. ${k.title}</h4>`;
+k.msgs.forEach(m=>html+=makeChatBubble(m.label,m.body));
+html+='</div>';
+});
+return html;
+}
+
+function renderPackage(){
+let html='<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">';
+packages.forEach(p=>{
+const border=p.popular?'border-emerald-500 ring-2 ring-emerald-500/30':'border-slate-700';
+html+=`<div class="border ${border} rounded-xl p-5 bg-slate-800/50 relative">
+${p.popular?'<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full">가장 인기</div>':''}
+<h3 class="text-lg font-bold text-white">${p.name}</h3>
+<p class="text-sm text-slate-400 mb-3">${p.sub}</p>
+<div class="text-2xl font-bold text-emerald-400 mb-1">${p.price}</div>
+<p class="text-xs text-slate-400 mb-3">${p.priceNote}</p>
+<div class="flex gap-4 text-xs text-slate-300 mb-4">
+<span>기간: <strong>${p.period}</strong></span>
+<span>ROI: <strong class="text-emerald-400">${p.roi}</strong></span>
+</div>
+<ul class="space-y-2 mb-4">
+${p.features.map(f=>`<li class="text-sm text-slate-300 flex items-start gap-2"><span class="text-emerald-400 mt-0.5">✓</span>${f}</li>`).join('')}
+</ul>
+<div class="border-t border-slate-700 pt-3 text-xs text-slate-400 space-y-1">
+<div>투자 회수: <strong class="text-white">${p.payback}</strong></div>
+<div>월간 절감: <strong class="text-white">${p.monthlySave}</strong></div>
+<div>바우처 ROI: <strong class="text-emerald-400">${p.roiVoucher}</strong></div>
+<div>대상: ${p.target}</div>
+</div>
+</div>`;
+});
+html+='</div>';
+html+=`<div class="border border-slate-700 rounded-lg p-5 bg-slate-800/30">
+<h4 class="font-bold text-emerald-400 mb-3">3월 한정 프로모션</h4>
+<ul class="space-y-2 text-sm">
+<li class="text-slate-300">1. 패키지 B: 1,500만원 → <strong class="text-emerald-400">1,200만원</strong> (20% 할인)</li>
+<li class="text-slate-300">2. 패키지 B 계약 시 패키지 A 서비스 <strong>무료</strong> 포함</li>
+<li class="text-slate-300">3. AI 바우처 신청 대행 무료</li>
+<li class="text-slate-300">4. 성과 미달 시 추가 개발 무상 제공</li>
+<li class="text-slate-300">5. 3월 내 계약 기업 한정 (<strong class="text-yellow-400">3개사만</strong>)</li>
+</ul>
+<div class="mt-4 text-xs text-slate-400">결제 조건: 착수금 50% + 납품 완료 후 50% | 세금계산서 발행 가능 | 계좌이체/법인카드</div>
+</div>`;
+return html;
+}
+
+function switchTab(tab){
+document.querySelectorAll('.tab-btn').forEach((b,i)=>{
+b.classList.remove('active');
+if((tab==='email'&&i===0)||(tab==='linkedin'&&i===1)||(tab==='kakao'&&i===2)||(tab==='package'&&i===3))b.classList.add('active');
+});
+const c=document.getElementById('content');
+msgId=0;
+if(tab==='email')c.innerHTML=renderEmail();
+else if(tab==='linkedin')c.innerHTML=renderLinkedin();
+else if(tab==='kakao')c.innerHTML=renderKakao();
+else c.innerHTML=renderPackage();
+}
+
+function applyVars(){
+const cv=document.getElementById('v-company').value;
+const nv=document.getElementById('v-name').value;
+const tv=document.getElementById('v-title').value;
+document.querySelectorAll('.var-highlight').forEach(el=>{
+const txt=el.textContent;
+if(cv&&(txt==='[회사명]'||txt==='[병원/회사명]'))el.textContent=cv;
+if(nv&&(txt==='[이름]'||txt==='[담당자명]'))el.textContent=nv;
+if(tv&&(txt==='[직책]'||txt==='[직함]'))el.textContent=tv;
+});
+}
+
+function resetVars(){
+document.getElementById('v-company').value='';
+document.getElementById('v-name').value='';
+document.getElementById('v-title').value='';
+switchTab(document.querySelector('.tab-btn.active').textContent.includes('이메일')?'email':
+document.querySelector('.tab-btn.active').textContent.includes('링크드인')?'linkedin':
+document.querySelector('.tab-btn.active').textContent.includes('카카오')?'kakao':'package');
+}
+
+// Init
+switchTab('email');
+const totalEmails=emails.reduce((s,e)=>s+e.msgs.length,0);
+const totalLi=linkedins.reduce((s,l)=>s+l.msgs.length,0);
+const totalKk=kakaos.reduce((s,k)=>s+k.msgs.length,0);
+document.getElementById('st-email').textContent=emails.length;
+document.getElementById('st-li').textContent=linkedins.length;
+document.getElementById('st-kk').textContent=kakaos.length;
+document.getElementById('st-total').textContent=totalEmails+totalLi+totalKk;
+</script>
+</body>
+</html>

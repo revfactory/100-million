@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1억원 수익 실행 시스템 — 메인 허브</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    .card-glow:hover { box-shadow: 0 0 30px rgba(59,130,246,0.15); transform: translateY(-4px); }
+    .gradient-text { background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .pulse-dot { animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .pipeline-1 { border-color: #3b82f6; } .pipeline-1 .badge { background: #1d4ed8; }
+    .pipeline-2 { border-color: #10b981; } .pipeline-2 .badge { background: #047857; }
+    .pipeline-3 { border-color: #8b5cf6; } .pipeline-3 .badge { background: #6d28d9; }
+    .pipeline-4 { border-color: #f59e0b; } .pipeline-4 .badge { background: #b45309; }
+    .pipeline-5 { border-color: #f43f5e; } .pipeline-5 .badge { background: #be123c; }
+  </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <!-- Hero -->
+  <header class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-purple-600/10 to-pink-600/10"></div>
+    <div class="max-w-6xl mx-auto px-4 py-16 sm:py-24 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 bg-slate-800/50 border border-slate-700 rounded-full px-4 py-1.5 text-sm text-slate-300 mb-6">
+        <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+        시스템 가동 완료 — 2026.03.02
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-black mb-4">
+        <span class="gradient-text">1억원 수익 실행 시스템</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-400 mb-8 max-w-2xl mx-auto">
+        5대 파이프라인 × AI 에이전트 팀이 만든 <br class="sm:hidden">모든 산출물을 한 곳에서
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 text-sm">
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl px-5 py-3">
+          <div class="text-2xl font-bold text-blue-400">₩1억</div>
+          <div class="text-slate-500">목표 매출</div>
+        </div>
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl px-5 py-3">
+          <div class="text-2xl font-bold text-emerald-400">5</div>
+          <div class="text-slate-500">파이프라인</div>
+        </div>
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl px-5 py-3">
+          <div class="text-2xl font-bold text-purple-400">60+</div>
+          <div class="text-slate-500">산출물</div>
+        </div>
+        <div class="bg-slate-800/60 border border-slate-700 rounded-xl px-5 py-3">
+          <div class="text-2xl font-bold text-amber-400">6</div>
+          <div class="text-slate-500">웹사이트</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Nav -->
+  <nav class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex gap-3 overflow-x-auto text-sm">
+      <a href="#live" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 transition">라이브 서비스</a>
+      <a href="#tools" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">웹 도구</a>
+      <a href="#landing" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">랜딩페이지</a>
+      <a href="#pipelines" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">파이프라인</a>
+      <a href="#actions" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">실행 체크리스트</a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+
+    <!-- Section 1: Live Service -->
+    <section id="live" class="fade-in">
+      <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+        <span class="w-3 h-3 bg-green-400 rounded-full pulse-dot"></span>
+        라이브 서비스
+      </h2>
+      <a href="https://meetingdocs.vercel.app" target="_blank" class="block group">
+        <div class="bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 rounded-2xl p-6 sm:p-8 card-glow transition-all duration-300">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-2xl">📄</span>
+                <h3 class="text-xl sm:text-2xl font-bold">MeetingDocs AI</h3>
+                <span class="bg-green-500/20 text-green-400 text-xs font-semibold px-2 py-0.5 rounded-full">LIVE</span>
+              </div>
+              <p class="text-slate-400">회의록 → 컴플라이언스 문서 30초 자동 변환 SaaS</p>
+              <div class="flex flex-wrap gap-2 mt-3">
+                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">데모 모드</span>
+                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">마크다운 렌더링</span>
+                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">Stripe 결제</span>
+                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">5가지 문서 유형</span>
+                <span class="text-xs bg-slate-800 text-slate-300 px-2 py-1 rounded">모바일 반응형</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-blue-400 group-hover:text-blue-300 transition shrink-0">
+              <span class="text-sm font-medium">meetingdocs.vercel.app</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </div>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Section 2: Web Tools -->
+    <section id="tools" class="fade-in">
+      <h2 class="text-2xl font-bold mb-6">웹 도구</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Dashboard -->
+        <a href="dashboard.html" class="block">
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 card-glow transition-all duration-300 h-full">
+            <div class="text-3xl mb-3">📊</div>
+            <h3 class="text-lg font-bold mb-1">통합 대시보드</h3>
+            <p class="text-sm text-slate-400 mb-3">5대 파이프라인 KPI, 도넛 차트, 산출물 테이블, 실행 체크리스트, 타임라인</p>
+            <div class="flex flex-wrap gap-1">
+              <span class="text-xs bg-blue-600/20 text-blue-400 px-2 py-0.5 rounded">Chart.js</span>
+              <span class="text-xs bg-blue-600/20 text-blue-400 px-2 py-0.5 rounded">localStorage</span>
+              <span class="text-xs bg-blue-600/20 text-blue-400 px-2 py-0.5 rounded">57개 파일 목록</span>
+            </div>
+          </div>
+        </a>
+        <!-- Outreach Hub -->
+        <a href="outreach-hub.html" class="block">
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 card-glow transition-all duration-300 h-full">
+            <div class="text-3xl mb-3">📧</div>
+            <h3 class="text-lg font-bold mb-1">아웃리치 메시지 허브</h3>
+            <p class="text-sm text-slate-400 mb-3">이메일·링크드인·카카오톡 메시지 복사 도구. 변수 자동 치환, 업종별 필터</p>
+            <div class="flex flex-wrap gap-1">
+              <span class="text-xs bg-emerald-600/20 text-emerald-400 px-2 py-0.5 rounded">이메일 24개</span>
+              <span class="text-xs bg-emerald-600/20 text-emerald-400 px-2 py-0.5 rounded">DM 15개</span>
+              <span class="text-xs bg-emerald-600/20 text-emerald-400 px-2 py-0.5 rounded">카카오톡 6개</span>
+            </div>
+          </div>
+        </a>
+        <!-- Freelance Hub -->
+        <a href="freelance-hub.html" class="block">
+          <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 card-glow transition-all duration-300 h-full">
+            <div class="text-3xl mb-3">💼</div>
+            <h3 class="text-lg font-bold mb-1">프리랜서 포트폴리오 허브</h3>
+            <p class="text-sm text-slate-400 mb-3">4개 플랫폼 프로필, 제안서 11종, 포트폴리오, 빠른 응답 원클릭 복사</p>
+            <div class="flex flex-wrap gap-1">
+              <span class="text-xs bg-violet-600/20 text-violet-400 px-2 py-0.5 rounded">크몽</span>
+              <span class="text-xs bg-violet-600/20 text-violet-400 px-2 py-0.5 rounded">숨고</span>
+              <span class="text-xs bg-violet-600/20 text-violet-400 px-2 py-0.5 rounded">Upwork</span>
+              <span class="text-xs bg-violet-600/20 text-violet-400 px-2 py-0.5 rounded">위시켓</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 3: Landing Pages -->
+    <section id="landing" class="fade-in">
+      <h2 class="text-2xl font-bold mb-6">랜딩페이지</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <!-- Consulting Landing -->
+        <a href="consulting-landing.html" class="block">
+          <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-6 card-glow transition-all duration-300 h-full pipeline-2">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-3xl">🏢</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 컨설팅 서비스</h3>
+                <span class="badge text-xs text-white px-2 py-0.5 rounded-full">파이프라인 2</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 mb-3">AI 컨설팅 3종 패키지 판매 페이지. 성공 사례 3건, 무료 진단 신청 폼, 3월 프로모션</p>
+            <div class="flex flex-wrap gap-2 text-xs text-slate-500">
+              <span>Starter ₩500만</span>
+              <span>·</span>
+              <span>Growth ₩1,200만</span>
+              <span>·</span>
+              <span>Enterprise ₩3,000만</span>
+            </div>
+          </div>
+        </a>
+        <!-- Prompt Bible Landing -->
+        <a href="prompt-bible-landing.html" class="block">
+          <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-6 card-glow transition-all duration-300 h-full pipeline-4">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="text-3xl">📚</span>
+              <div>
+                <h3 class="text-lg font-bold">AI 프롬프트 바이블 2026</h3>
+                <span class="badge text-xs text-white px-2 py-0.5 rounded-full">파이프라인 4</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 mb-3">100+ 프롬프트 모음집 판매 페이지. 프롬프트 미리보기, 카운트다운, 40% 얼리버드 할인</p>
+            <div class="flex flex-wrap gap-2 text-xs text-slate-500">
+              <span>Basic ₩17,400</span>
+              <span>·</span>
+              <span>Pro ₩47,400</span>
+              <span>·</span>
+              <span>30일 환불 보장</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 4: Pipeline Overview -->
+    <section id="pipelines" class="fade-in">
+      <h2 class="text-2xl font-bold mb-6">5대 파이프라인 산출물</h2>
+      <div class="space-y-4">
+
+        <!-- Pipeline 1 -->
+        <details class="group bg-slate-900 border border-blue-500/30 rounded-2xl overflow-hidden pipeline-1">
+          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="badge text-xs text-white px-2.5 py-1 rounded-full font-semibold">P1</span>
+              <div>
+                <h3 class="font-bold">AI 마이크로 SaaS — MeetingDocs AI</h3>
+                <p class="text-sm text-slate-500">목표 ₩3,000만 · 상태: 라이브</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-400 space-y-2 border-t border-slate-800 pt-4">
+            <p><strong class="text-slate-200">라이브 URL:</strong> <a href="https://meetingdocs.vercel.app" target="_blank" class="text-blue-400 hover:underline">meetingdocs.vercel.app</a></p>
+            <p><strong class="text-slate-200">주요 기능:</strong> 데모 모드, 마크다운 렌더링, Stripe 결제 (/pricing), 5가지 문서 유형, 모바일 반응형, SEO 최적화</p>
+            <p><strong class="text-slate-200">기술 스택:</strong> Next.js, TypeScript, Tailwind CSS, OpenAI GPT-4o, Stripe</p>
+            <p><strong class="text-slate-200">프로젝트 경로:</strong> <code class="bg-slate-800 px-1.5 py-0.5 rounded text-xs">meetingdocs/</code></p>
+          </div>
+        </details>
+
+        <!-- Pipeline 2 -->
+        <details class="group bg-slate-900 border border-emerald-500/30 rounded-2xl overflow-hidden pipeline-2">
+          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="badge text-xs text-white px-2.5 py-1 rounded-full font-semibold">P2</span>
+              <div>
+                <h3 class="font-bold">고가 AI 컨설팅 수주</h3>
+                <p class="text-sm text-slate-500">목표 ₩3,000만 · 아웃리치 준비 완료</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-400 space-y-1 border-t border-slate-800 pt-4">
+            <p class="text-slate-200 font-semibold mb-2">산출물 (15개+ 파일):</p>
+            <p>· 업종별 이메일 템플릿 5종 (IT/금융/제조/유통/헬스케어)</p>
+            <p>· 업종별 DM 템플릿 5종</p>
+            <p>· 통합 콜드메일 3종 + 후속 9통</p>
+            <p>· 링크드인 DM 5종</p>
+            <p>· 카카오톡 메시지 2종</p>
+            <p>· 서비스 소개서 (3종 패키지)</p>
+            <p>· 패키지 상세 (500만/1,500만/3,000만원)</p>
+            <p>· 컨설팅 랜딩페이지</p>
+            <div class="flex gap-2 mt-3">
+              <a href="outreach-hub.html" class="bg-emerald-600/20 text-emerald-400 px-3 py-1.5 rounded-lg text-xs hover:bg-emerald-600/30 transition">아웃리치 허브 열기 →</a>
+              <a href="consulting-landing.html" class="bg-emerald-600/20 text-emerald-400 px-3 py-1.5 rounded-lg text-xs hover:bg-emerald-600/30 transition">랜딩페이지 열기 →</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- Pipeline 3 -->
+        <details class="group bg-slate-900 border border-purple-500/30 rounded-2xl overflow-hidden pipeline-3">
+          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="badge text-xs text-white px-2.5 py-1 rounded-full font-semibold">P3</span>
+              <div>
+                <h3 class="font-bold">B2B AI 솔루션 제안</h3>
+                <p class="text-sm text-slate-500">목표 ₩2,000만 · 제안서 완료</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-400 space-y-1 border-t border-slate-800 pt-4">
+            <p class="text-slate-200 font-semibold mb-2">산출물 (12개 파일):</p>
+            <p>· 금융/보험 AI 제안서 (ROI 287%)</p>
+            <p>· 제조업 AI 제안서 (ROI 662%)</p>
+            <p>· 유통/이커머스 AI 제안서 (ROI 674%)</p>
+            <p>· 헬스케어 AI 제안서 (ROI 227%)</p>
+            <p>· 교육/에듀테크 AI 제안서 (ROI 565%)</p>
+            <p>· 솔루션별 1-Pager 5종</p>
+            <p>· Executive Summary</p>
+            <p class="text-xs text-slate-600 mt-2">경로: .claude/data/b2b-proposals/</p>
+          </div>
+        </details>
+
+        <!-- Pipeline 4 -->
+        <details class="group bg-slate-900 border border-amber-500/30 rounded-2xl overflow-hidden pipeline-4">
+          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="badge text-xs text-white px-2.5 py-1 rounded-full font-semibold">P4</span>
+              <div>
+                <h3 class="font-bold">프리미엄 디지털 제품</h3>
+                <p class="text-sm text-slate-500">목표 ₩1,000만 · 콘텐츠 완료</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-400 space-y-1 border-t border-slate-800 pt-4">
+            <p class="text-slate-200 font-semibold mb-2">AI 프롬프트 바이블 2026:</p>
+            <p>· 총 105개 프롬프트 (6대 카테고리)</p>
+            <p>· 비즈니스 20개 · 개발 20개 · 콘텐츠 20개</p>
+            <p>· 데이터 15개 · 교육 15개 · 생산성 15개</p>
+            <p>· 프롬프트 엔지니어링 가이드 (CRAFT 프레임워크)</p>
+            <p>· 체이닝 워크플로우 10개 + 고급 기법 10개</p>
+            <p>· 통합본 100개 + 판매 카피 + 플랫폼 등록 자료</p>
+            <div class="flex gap-2 mt-3">
+              <a href="prompt-bible-landing.html" class="bg-amber-600/20 text-amber-400 px-3 py-1.5 rounded-lg text-xs hover:bg-amber-600/30 transition">판매 페이지 열기 →</a>
+            </div>
+          </div>
+        </details>
+
+        <!-- Pipeline 5 -->
+        <details class="group bg-slate-900 border border-rose-500/30 rounded-2xl overflow-hidden pipeline-5">
+          <summary class="flex items-center justify-between p-5 cursor-pointer hover:bg-slate-800/50 transition">
+            <div class="flex items-center gap-3">
+              <span class="badge text-xs text-white px-2.5 py-1 rounded-full font-semibold">P5</span>
+              <div>
+                <h3 class="font-bold">긴급 기술 외주 수주</h3>
+                <p class="text-sm text-slate-500">목표 ₩1,000만 · 프로필 완료</p>
+              </div>
+            </div>
+            <svg class="w-5 h-5 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </summary>
+          <div class="px-5 pb-5 text-sm text-slate-400 space-y-1 border-t border-slate-800 pt-4">
+            <p class="text-slate-200 font-semibold mb-2">산출물 (14개+ 파일):</p>
+            <p>· 크몽 프로필 + 서비스 5종 (패키지 가격표)</p>
+            <p>· 숨고 프로필 + 포트폴리오 5개</p>
+            <p>· Upwork 프로필 ($85-120/hr)</p>
+            <p>· 위시켓 프로필 + 프로젝트 이력</p>
+            <p>· 맞춤 제안서 8종 (한국어+영문)</p>
+            <p>· 포트폴리오 5개 (성과 수치 포함)</p>
+            <p>· 빠른 응답 템플릿 10종</p>
+            <div class="flex gap-2 mt-3">
+              <a href="freelance-hub.html" class="bg-rose-600/20 text-rose-400 px-3 py-1.5 rounded-lg text-xs hover:bg-rose-600/30 transition">프리랜서 허브 열기 →</a>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Section 5: Action Checklist -->
+    <section id="actions" class="fade-in">
+      <h2 class="text-2xl font-bold mb-6">즉시 실행 체크리스트</h2>
+      <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6">
+        <div class="mb-4">
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-slate-400">완료율</span>
+            <span id="progress-text" class="text-slate-400">0%</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full h-2">
+            <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="space-y-3" id="checklist">
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-blue-500 checklist-item" data-key="vercel-api">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">Vercel에 OPENAI_API_KEY 설정</p>
+              <p class="text-xs text-slate-600">SaaS AI 변환 실서비스 오픈</p>
+            </div>
+            <span class="ml-auto badge text-xs text-white px-2 py-0.5 rounded-full pipeline-1" style="background:#1d4ed8">P1</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-blue-500 checklist-item" data-key="stripe">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">Stripe 키 설정 → 결제 활성화</p>
+              <p class="text-xs text-slate-600">유료 플랜 결제 시스템 가동</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#1d4ed8">P1</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-500 checklist-item" data-key="email-outreach">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">이메일 아웃리치 발송 시작</p>
+              <p class="text-xs text-slate-600">아웃리치 허브에서 복사 → 발송</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#047857">P2</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-500 checklist-item" data-key="linkedin">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">링크드인 DM 발송 시작</p>
+              <p class="text-xs text-slate-600">타겟 기업 의사결정자에게 DM</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#047857">P2</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-500 checklist-item" data-key="consulting-landing">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">컨설팅 랜딩페이지 호스팅</p>
+              <p class="text-xs text-slate-600">Vercel/Netlify에 배포하여 리드 수집</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#047857">P2</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-purple-500 checklist-item" data-key="b2b-send">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">B2B 제안서 타겟 기업에 발송</p>
+              <p class="text-xs text-slate-600">산업별 맞춤 제안서 이메일 첨부</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#6d28d9">P3</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-amber-500 checklist-item" data-key="gumroad">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">Gumroad에 프롬프트 바이블 등록</p>
+              <p class="text-xs text-slate-600">Basic ₩29,000 / Pro ₩79,000 상품 생성</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#b45309">P4</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-rose-500 checklist-item" data-key="kmong">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">크몽 프로필 & 서비스 등록</p>
+              <p class="text-xs text-slate-600">프리랜서 허브에서 복사 → 등록</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#be123c">P5</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-rose-500 checklist-item" data-key="soomgo">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">숨고 / Upwork / 위시켓 등록</p>
+              <p class="text-xs text-slate-600">나머지 3개 플랫폼 프로필 등록</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#be123c">P5</span>
+          </label>
+          <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-800/50 transition cursor-pointer group">
+            <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-rose-500 checklist-item" data-key="freelance-bid">
+            <div>
+              <p class="text-sm font-medium group-hover:text-white transition">프리랜서 플랫폼 프로젝트 입찰 시작</p>
+              <p class="text-xs text-slate-600">제안서 허브에서 복사 → 입찰</p>
+            </div>
+            <span class="ml-auto text-xs text-white px-2 py-0.5 rounded-full" style="background:#be123c">P5</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-sm text-slate-600 pt-8 pb-12 border-t border-slate-800">
+      <p>1억원 수익 실행 시스템 · Built with AI Agent Team · 2026.03.02</p>
+      <p class="mt-1">MeetingDocs AI × AI 컨설팅 × B2B 솔루션 × 프롬프트 바이블 × 기술 외주</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Checklist with localStorage
+    const items = document.querySelectorAll('.checklist-item');
+    const saved = JSON.parse(localStorage.getItem('revenue-checklist') || '{}');
+
+    function updateProgress() {
+      const total = items.length;
+      const checked = document.querySelectorAll('.checklist-item:checked').length;
+      const pct = Math.round((checked / total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '%';
+    }
+
+    items.forEach(item => {
+      const key = item.dataset.key;
+      if (saved[key]) item.checked = true;
+      item.addEventListener('change', () => {
+        const state = {};
+        items.forEach(i => { state[i.dataset.key] = i.checked; });
+        localStorage.setItem('revenue-checklist', JSON.stringify(state));
+        updateProgress();
+      });
+    });
+    updateProgress();
+  </script>
+</body>
+</html>

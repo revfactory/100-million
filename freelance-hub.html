@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Full-Stack Developer Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        dark: { 900:'#0f0d1a', 800:'#1a1726', 700:'#252136', 600:'#302b45' },
+        accent: { 400:'#a78bfa', 500:'#8b5cf6', 600:'#7c3aed', 700:'#6d28d9' }
+      }
+    }
+  }
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0f0d1a;color:#e2e8f0;min-height:100vh}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#1a1726}
+::-webkit-scrollbar-thumb{background:#7c3aed;border-radius:3px}
+.glass{background:rgba(30,27,46,0.7);backdrop-filter:blur(12px);border:1px solid rgba(139,92,246,0.15)}
+.card-hover{transition:all .3s}
+.card-hover:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(139,92,246,0.2);border-color:rgba(139,92,246,0.4)}
+.glow{box-shadow:0 0 30px rgba(139,92,246,0.3)}
+.tab-active{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 4px 15px rgba(124,58,237,0.4)}
+.sub-tab-active{border-bottom:2px solid #8b5cf6;color:#a78bfa}
+.fade-in{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.pulse-dot{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.copy-toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#22c55e;color:#fff;padding:10px 24px;border-radius:8px;font-weight:600;z-index:9999;display:none;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.var-highlight{background:rgba(139,92,246,0.3);border:1px dashed #8b5cf6;border-radius:4px;padding:1px 4px;font-weight:600;color:#c4b5fd}
+pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;display:none;align-items:center;justify-content:center}
+.modal-overlay.active{display:flex}
+.modal-content{max-width:800px;width:90%;max-height:85vh;overflow-y:auto;border-radius:16px}
+.search-match{background:rgba(234,179,8,0.3);border-radius:2px}
+.pkg-table{width:100%;border-collapse:collapse;font-size:0.8rem}
+.pkg-table th{background:rgba(139,92,246,0.2);padding:8px 6px;text-align:left;font-weight:600;border-bottom:1px solid rgba(139,92,246,0.3)}
+.pkg-table td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.pkg-table tr:hover td{background:rgba(139,92,246,0.05)}
+</style>
+</head>
+<body>
+<!-- Toast -->
+<div id="copyToast" class="copy-toast">Copied!</div>
+
+<!-- Modal -->
+<div id="modalOverlay" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+<div class="modal-content glass p-6 fade-in">
+<div class="flex justify-between items-center mb-4">
+<h3 id="modalTitle" class="text-xl font-bold text-accent-400"></h3>
+<button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+</div>
+<div id="modalBody" class="text-gray-300 text-sm leading-relaxed"></div>
+<div class="mt-4 flex gap-2">
+<button onclick="copyModalContent()" class="px-4 py-2 bg-accent-600 hover:bg-accent-700 rounded-lg text-sm font-medium transition">Copy Content</button>
+</div>
+</div>
+</div>
+
+<!-- HERO -->
+<header class="relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-accent-700/20 via-dark-900 to-dark-900"></div>
+<div class="absolute top-0 right-0 w-96 h-96 bg-accent-600/10 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl"></div>
+<div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24">
+<div class="flex items-center gap-2 mb-4">
+<span class="pulse-dot inline-block w-2.5 h-2.5 bg-green-400 rounded-full"></span>
+<span class="text-green-400 text-sm font-medium">Available Now</span>
+</div>
+<h1 class="text-4xl md:text-6xl font-black mb-3 bg-gradient-to-r from-white via-accent-400 to-violet-300 bg-clip-text text-transparent leading-tight">AI & Full-Stack Developer</h1>
+<p class="text-lg md:text-xl text-gray-400 mb-6 max-w-2xl">ChatGPT, Claude API, LangChain, RAG, Next.js, Supabase -- Enterprise AI Solutions from Concept to Production</p>
+<div class="flex flex-wrap gap-2 mb-8">
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">Next.js</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">TypeScript</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">Python</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">AI/ML</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">ChatGPT API</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">Claude API</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">LangChain</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">RAG</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">Supabase</span>
+<span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">n8n</span>
+</div>
+<div class="flex flex-wrap gap-6">
+<div class="text-center"><div class="text-3xl font-black text-white">50+</div><div class="text-xs text-gray-500 mt-1">Projects</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">98%</div><div class="text-xs text-gray-500 mt-1">Satisfaction</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">10+</div><div class="text-xs text-gray-500 mt-1">Years Exp.</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">$85-120</div><div class="text-xs text-gray-500 mt-1">/hr Rate</div></div>
+</div>
+</div>
+</header>
+
+<!-- Variable Replacement Bar -->
+<div class="max-w-6xl mx-auto px-4 mb-4">
+<div class="glass rounded-xl p-4">
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-xs font-semibold text-accent-400 whitespace-nowrap">Variable Replace:</span>
+<input id="varName" type="text" placeholder="[Name / Your Name]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<input id="varClient" type="text" placeholder="[Client Name]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<input id="varProject" type="text" placeholder="[Project Name]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<button onclick="applyVariables()" class="px-4 py-1.5 bg-accent-600 hover:bg-accent-700 rounded-lg text-sm font-semibold transition whitespace-nowrap">Apply</button>
+</div>
+</div>
+</div>
+
+<!-- Search Bar -->
+<div class="max-w-6xl mx-auto px-4 mb-6">
+<div class="relative">
+<input id="searchInput" type="text" placeholder="Search all content..." oninput="handleSearch(this.value)" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<svg class="absolute left-3 top-3.5 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+</div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="max-w-6xl mx-auto px-4 mb-8">
+<div class="flex flex-wrap gap-2">
+<button onclick="switchTab('portfolio')" id="tab-portfolio" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition">Portfolio</button>
+<button onclick="switchTab('profiles')" id="tab-profiles" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Profiles</button>
+<button onclick="switchTab('proposals')" id="tab-proposals" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Proposals</button>
+<button onclick="switchTab('quickreplies')" id="tab-quickreplies" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Quick Replies</button>
+<button onclick="switchTab('services')" id="tab-services" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Services & Pricing</button>
+</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="max-w-6xl mx-auto px-4 pb-20">
+
+<!-- ==================== PORTFOLIO TAB ==================== -->
+<section id="sec-portfolio" class="tab-section fade-in">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold">Portfolio Projects</h2>
+<div class="flex items-center gap-2">
+<span class="text-xs text-gray-500">Language:</span>
+<button onclick="toggleLang('ko')" id="lang-ko" class="px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium">KO</button>
+<button onclick="toggleLang('en')" id="lang-en" class="px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium">EN</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="portfolioGrid"></div>
+</section>
+
+<!-- ==================== PROFILES TAB ==================== -->
+<section id="sec-profiles" class="tab-section hidden fade-in">
+<h2 class="text-2xl font-bold mb-4">Platform Profiles</h2>
+<div class="flex flex-wrap gap-2 mb-6">
+<button onclick="switchSubTab('prof','kmong')" id="prof-kmong" class="sub-tab sub-tab-active px-4 py-2 text-sm font-medium border-b-2 border-accent-500 text-accent-400 transition">Kmong</button>
+<button onclick="switchSubTab('prof','soomgo')" id="prof-soomgo" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition">Soomgo</button>
+<button onclick="switchSubTab('prof','upwork')" id="prof-upwork" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition">Upwork</button>
+<button onclick="switchSubTab('prof','wishket')" id="prof-wishket" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition">Wishket</button>
+</div>
+<div id="prof-content"></div>
+</section>
+
+<!-- ==================== PROPOSALS TAB ==================== -->
+<section id="sec-proposals" class="tab-section hidden fade-in">
+<h2 class="text-2xl font-bold mb-4">Proposal Templates</h2>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="text-xs text-gray-500 self-center mr-1">Type:</span>
+<button onclick="filterProposals('all')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium" data-type="all">All</button>
+<button onclick="filterProposals('chatbot')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="chatbot">Chatbot</button>
+<button onclick="filterProposals('data')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="data">Data Analysis</button>
+<button onclick="filterProposals('webapp')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="webapp">Web App</button>
+<button onclick="filterProposals('automation')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="automation">Automation</button>
+<button onclick="filterProposals('consulting')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="consulting">Consulting</button>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="text-xs text-gray-500 self-center mr-1">Platform:</span>
+<button onclick="filterProposalsPlatform('all')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium" data-plat="all">All</button>
+<button onclick="filterProposalsPlatform('kmong')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="kmong">Kmong</button>
+<button onclick="filterProposalsPlatform('soomgo')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="soomgo">Soomgo</button>
+<button onclick="filterProposalsPlatform('upwork')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="upwork">Upwork</button>
+</div>
+<div id="proposalsList"></div>
+</section>
+
+<!-- ==================== QUICK REPLIES TAB ==================== -->
+<section id="sec-quickreplies" class="tab-section hidden fade-in">
+<h2 class="text-2xl font-bold mb-6">Quick Reply Templates</h2>
+<div class="grid md:grid-cols-2 gap-4" id="quickRepliesGrid"></div>
+</section>
+
+<!-- ==================== SERVICES TAB ==================== -->
+<section id="sec-services" class="tab-section hidden fade-in">
+<h2 class="text-2xl font-bold mb-6">Services & Pricing</h2>
+<div class="mb-6 glass rounded-xl p-4">
+<h3 class="text-lg font-bold text-accent-400 mb-2">Upwork Hourly Rate</h3>
+<div class="flex items-center gap-3">
+<span class="text-3xl font-black text-white">$85 - $120</span>
+<span class="text-gray-400 text-sm">/ hour (Expert positioning)</span>
+</div>
+</div>
+<div id="servicesContent"></div>
+</section>
+
+</main>
+
+<script>
+// ===================== DATA =====================
+const portfolioData = [
+  {
+    id: 1, icon:'&#x1F916;',
+    title_ko:'AI Customer Support Chatbot',
+    title_en:'E-commerce AI Customer Support Chatbot',
+    tags:['ChatGPT API','LangChain','RAG','Next.js','Supabase'],
+    stats_ko:'Response Time 73% reduced | CS Cost 60% reduced',
+    stats_en:'Response Time 73% reduced | CS Cost 60% reduced',
+    desc_ko:`Project: E-commerce AI Customer Support Chatbot System
+
+[Problem]
+Mid-size e-commerce company handling 500+ daily customer inquiries with 3 CS agents. Average response time exceeded 2 hours, no night/weekend coverage. Customer satisfaction declining and scaling team was cost-prohibitive.
+
+[Solution]
+ChatGPT API + RAG based AI customer support chatbot full-stack development
+
+- FAQ auto-response (order tracking, shipping, returns/exchanges)
+- RAG-based product knowledge from 10,000+ product pages
+- Auto-escalation to human agents for complex inquiries (with conversation history)
+- Admin dashboard: real-time conversation monitoring, satisfaction stats, AI tuning
+
+[Tech Stack]
+ChatGPT API, LangChain, RAG (pgvector), Next.js, TypeScript, Supabase, Vercel
+
+[Results]
+- Customer response time: 2 hours -> 30 seconds (73% reduction)
+- CS team workload: 60% decrease
+- 24/7/365 availability achieved
+- Customer satisfaction: 4.2 -> 4.8
+- Annual CS cost savings: ~54M KRW (~$45,000)
+
+[Timeline] 3 weeks | [Budget] 25M KRW (~$18,000)`,
+    desc_en:`Project: E-commerce AI Customer Support Chatbot
+
+PROBLEM:
+An e-commerce company handled 500+ daily inquiries with 3 CS agents. Average response time exceeded 2 hours. No coverage during nights/weekends. Customer satisfaction declining; scaling the team was cost-prohibitive.
+
+SOLUTION:
+Built an intelligent AI chatbot with ChatGPT API + RAG:
+
+- Automated FAQ responses (order tracking, shipping, returns)
+- RAG-based product knowledge from 10,000+ product pages
+- Smart escalation to human agents with full conversation context
+- Admin dashboard with real-time analytics and AI tuning
+
+TECH STACK:
+ChatGPT API, LangChain, RAG (pgvector), Next.js, TypeScript, Supabase, Vercel
+
+RESULTS:
+- Response time: 2 hours -> 30 seconds (73% reduction)
+- CS team workload: 60% decrease
+- 24/7/365 availability achieved
+- Customer satisfaction: 4.2 -> 4.8 / 5.0
+- Annual cost savings: ~$45,000
+
+TIMELINE: 3 weeks | BUDGET: $18,000`
+  },
+  {
+    id:2, icon:'&#x1F4DA;',
+    title_ko:'RAG Legal Document Search AI',
+    title_en:'RAG-Powered Legal Document Search System',
+    tags:['OpenAI Embeddings','pgvector','LangChain','Next.js','Supabase'],
+    stats_ko:'Search Time 85% reduced | Productivity 2x',
+    stats_en:'Search Time 85% reduced | Productivity 2x',
+    desc_ko:`Project: Law Firm AI Document Search System
+
+[Problem]
+Mid-size law firm (30+ attorneys) with 10+ years of accumulated case files, contracts, and legal documents (tens of thousands of files). Finding relevant precedents took 30-60 minutes per search. Junior attorney onboarding required 3+ months.
+
+[Solution]
+RAG-based AI document search system full-stack development
+
+- Document parsing pipeline: PDF, Word, HWP -> text -> chunking -> vector embedding
+- Hybrid search: semantic + keyword search for maximum accuracy
+- Natural language queries -> AI finds relevant docs & provides summary with source citations
+- Department-level RLS-based document access control
+- Admin panel: document upload, search stats, usage analytics
+
+[Tech Stack]
+OpenAI Embeddings, pgvector, LangChain, Next.js, TypeScript, Supabase, PostgreSQL
+
+[Results]
+- Document search time: 30 min -> 30 sec (85% reduction)
+- Attorney productivity: 2x improvement
+- Junior attorney onboarding: 3 months -> 1 month
+- Search accuracy: 99.2% (senior attorney verified)
+- Annual savings: ~50M KRW (~$60,000)
+
+[Timeline] 5 weeks | [Budget] 30M KRW (~$22,000)`,
+    desc_en:`Project: RAG-Powered Legal Document Search System
+
+PROBLEM:
+A law firm (30+ attorneys) had 10+ years of case files, contracts, and legal documents - tens of thousands of files in PDF, Word, HWP. Finding relevant precedents took 30-60 minutes per search. Junior attorney onboarding required 3+ months.
+
+SOLUTION:
+Built a RAG-based AI document search system:
+
+- Multi-format document ingestion pipeline (PDF, Word, HWP)
+- Hybrid search (semantic + keyword) for maximum accuracy
+- Natural language interface with source citations
+- Department-level access control via Row Level Security
+- Admin panel for document management and usage analytics
+
+TECH STACK:
+OpenAI Embeddings, pgvector, LangChain, Next.js, TypeScript, Supabase
+
+RESULTS:
+- Search time: 30 min -> 30 seconds (85% reduction)
+- Attorney productivity: 2x improvement
+- Junior onboarding: 3 months -> 1 month
+- Search accuracy: 99.2% (senior attorney verified)
+- Annual savings: ~$60,000
+
+TIMELINE: 5 weeks | BUDGET: $22,000`
+  },
+  {
+    id:3, icon:'&#x1F4CA;',
+    title_ko:'AI Marketing Analytics SaaS',
+    title_en:'AI-Powered Marketing Analytics SaaS Platform',
+    tags:['Next.js 14','TypeScript','Supabase','Stripe','OpenAI API'],
+    stats_ko:'Reports 100% automated | 50 paying customers in Month 1',
+    stats_en:'Reports fully automated | 50 paying customers in Month 1',
+    desc_ko:`Project: AI-Based Marketing Analytics SaaS Platform
+
+[Problem]
+Digital marketing agency manually compiling ad performance data from dozens of clients. 20+ hours/week on reports. Insights always delayed 24+ hours. No anomaly detection.
+
+[Solution]
+AI-based marketing analytics SaaS full-stack development
+
+- Google Ads, Meta Ads, Naver Search Ads API auto-collection
+- Real-time dashboard: Revenue, ROAS, CPA, CVR, CTR key metrics
+- AI auto-analysis reports: daily/weekly/monthly + key insights summary
+- Anomaly detection alerts: budget overrun, performance changes
+- Multi-tenant architecture + Stripe subscription billing
+- White-label option for agency clients
+
+[Tech Stack]
+Next.js 14, TypeScript, Supabase, Stripe, OpenAI API, Vercel, PostgreSQL
+
+[Results]
+- Report generation: 20 hrs/week -> 0 hrs (fully automated)
+- Anomaly detection saved 30% in wasted ad spend
+- 50 paying subscribers within first month
+- MRR: 5M KRW ($3,500) achieved in month 1
+- 99.9% uptime
+
+[Timeline] 6 weeks (MVP 2 weeks) | [Budget] 50M KRW (~$37,000)`,
+    desc_en:`Project: AI-Powered Marketing Analytics SaaS Platform
+
+PROBLEM:
+A digital marketing agency manually compiled ad performance data from Google Ads, Meta Ads, and local platforms for dozens of clients. Report generation consumed 20+ hours/week with 24+ hour insight delays.
+
+SOLUTION:
+Full-stack AI marketing analytics SaaS:
+
+- Automated data collection from Google Ads, Meta Ads, Naver Ads APIs
+- Real-time dashboard (Revenue, ROAS, CPA, CVR, CTR)
+- AI-generated daily/weekly/monthly reports with actionable insights
+- Anomaly detection with instant alerts
+- Multi-tenant architecture + Stripe subscription billing
+- White-label option for agency clients
+
+TECH STACK:
+Next.js 14, TypeScript, Supabase, Stripe, OpenAI API, Vercel, PostgreSQL
+
+RESULTS:
+- Report generation: 20 hrs/week -> fully automated
+- Anomaly detection saved 30% in wasted ad spend
+- 50 paying subscribers in month 1
+- MRR: $3,500 achieved in month 1
+- 99.9% uptime since launch
+
+TIMELINE: 6 weeks (MVP in 2 weeks) | BUDGET: $37,000`
+  },
+  {
+    id:4, icon:'&#x26A1;',
+    title_ko:'Order Processing Full Automation',
+    title_en:'End-to-End Order Processing Automation',
+    tags:['n8n','Python','Supabase','KakaoTalk API','Next.js'],
+    stats_ko:'4min -> 10sec per order | 300M KRW/month savings',
+    stats_en:'4min -> 10sec per order | $2,200/month savings',
+    desc_ko:`Project: E-commerce Order Processing Full Automation System
+
+[Problem]
+Online shopping mall processing 300+ daily orders with 2 staff members manually. Order confirmation -> inventory check -> invoice -> customer notification -> reconciliation. 4 min per order, 20+ hours/day. 5% error rate.
+
+[Solution]
+AI + Workflow automation system
+
+- Real-time order detection (API webhook based)
+- Auto inventory check + low-stock reorder alerts
+- Carrier API integration for auto shipping labels
+- KakaoTalk notification-based customer auto-alerts (order/shipping/delivery)
+- Auto financial reconciliation + daily/weekly reports
+- AI-based fraud order detection
+- Next.js admin monitoring dashboard
+
+[Tech Stack]
+n8n, Python, Supabase, KakaoTalk Notification API, Next.js, PostgreSQL
+
+[Results]
+- Order processing: 4 min -> 10 seconds (fully automated)
+- Staff: 2 full-time -> 0.5 (monitoring only)
+- Monthly labor savings: 3M KRW ($2,200)
+- Error rate: 5% -> 0.1%
+- 12 fraudulent orders caught in first month
+
+[Timeline] 3 weeks | [Budget] 15M KRW (~$11,000)`,
+    desc_en:`Project: End-to-End E-commerce Order Processing Automation
+
+PROBLEM:
+An online retailer processed 300+ daily orders with 2 staff members handling everything manually: order confirmation -> inventory check -> invoice -> shipping label -> notification -> reconciliation. 4 minutes per order, 40+ hours/week, 5% error rate.
+
+SOLUTION:
+AI-powered workflow automation system:
+
+- Real-time order detection via API webhooks
+- Automated inventory check + low-stock reorder alerts
+- Carrier API integration for automatic shipping labels
+- KakaoTalk/SMS customer notifications at each stage
+- Automated financial reconciliation + daily/weekly reports
+- AI-based fraud detection for suspicious orders
+- Admin monitoring dashboard
+
+TECH STACK:
+n8n, Python, Supabase, KakaoTalk API, Next.js, PostgreSQL
+
+RESULTS:
+- Order processing: 4 min -> 10 seconds (fully automated)
+- Staff: 2 full-time -> 0.5 (monitoring only)
+- Monthly savings: $2,200 in labor
+- Error rate: 5% -> 0.1%
+- 12 fraudulent orders caught in first month
+
+TIMELINE: 3 weeks | BUDGET: $11,000`
+  },
+  {
+    id:5, icon:'&#x1F3E0;',
+    title_ko:'AI Multi-Agent Real Estate Platform',
+    title_en:'AI Multi-Agent Real Estate Analysis Platform',
+    tags:['Claude API','LangChain','Multi-Agent','Next.js','Supabase','Python'],
+    stats_ko:'Analysis: 2hrs -> 5min | 3 investment firms adopted',
+    stats_en:'Analysis: 2hrs -> 5min | Adopted by 3 firms',
+    desc_ko:`Project: AI Multi-Agent Real Estate Analysis Platform
+
+[Problem]
+Real estate investors manually reviewing hundreds of listings, calculating yields, comparing prices, analyzing locations. 2 hours per property, max 10 per day. Inconsistent subjective analysis.
+
+[Solution]
+Claude API based multi-agent AI system design & development
+
+- Data Collection Agent: Auto-scraping from real estate platforms & normalization
+- Yield Analysis Agent: Rental yield, capital gains, price trend prediction
+- Location Analysis Agent: Transit (station proximity), schools, commercial zones, demographics
+- NLP Interface: "Find properties near Gangnam Station within 5 min, yield above 5%"
+- Comparison Dashboard: Side-by-side analysis + AI summaries
+- New listing alerts: Instant notification when criteria match
+
+[Tech Stack]
+Claude API, LangChain, Multi-Agent Orchestration, Next.js, TypeScript, Supabase, Python, Vercel
+
+[Results]
+- Property analysis: 2 hours -> 5 minutes (AI automated)
+- Daily capacity: 10 properties -> 500 properties
+- Investment decision speed: 3x faster
+- User satisfaction: 4.9/5.0
+- Adopted by 3 investment firms
+
+[Timeline] 4 weeks | [Budget] 20M KRW (~$15,000)`,
+    desc_en:`Project: AI Multi-Agent Real Estate Analysis Platform
+
+PROBLEM:
+Real estate investors spent hours manually reviewing hundreds of listings - calculating yields, comparing prices, analyzing locations. Limited to ~10 properties/day. Inconsistent, subjective analysis.
+
+SOLUTION:
+Multi-agent AI system with Claude API:
+
+- Data Collection Agent: Automated listing aggregation & normalization
+- Financial Agent: ROI, rental yield, price trend prediction
+- Location Agent: Transit, schools, commercial zones, demographics
+- NLP Interface: "Find properties near Gangnam, yield >5%"
+- Comparison Dashboard: Side-by-side analysis + AI summaries
+- Alert System: New listings matching criteria -> instant notification
+
+TECH STACK:
+Claude API, LangChain, Multi-Agent, Next.js, TypeScript, Supabase, Python
+
+RESULTS:
+- Analysis time: 2 hours -> 5 minutes per property
+- Daily capacity: 10 -> 500 properties
+- Decision speed: 3x faster
+- User satisfaction: 4.9/5.0
+- Adopted by 3 investment firms
+
+TIMELINE: 4 weeks | BUDGET: $15,000`
+  }
+];
+
+const profilesData = {
+  kmong: {
+    title:'Kmong (kmong.com)',
+    checklist:['Upload professional profile photo','Register expert introduction','Register service 1: AI Chatbot','Register service 2: Data Analysis','Register service 3: Automation','Set package pricing','Add portfolio 5 items','Set response time to "within 1 hour"'],
+    sections:[
+      {title:'Expert Introduction',content:`AI Developer | Chatbot, Automation, SaaS Full-Stack Development
+
+"I don't just talk. I prove with results."
+
+Hello, I am an AI solutions specialist developer.
+
+From chatbot development using the latest AI models like ChatGPT and Claude, to business automation systems and SaaS web platforms -- I am a full-stack AI engineer who takes responsibility for planning, development, deployment, and operations as a one-stop solution.
+
+Why choose me?
+
+- AI + Full-Stack simultaneously -> No need for separate teams, zero communication costs
+- 98% on-time delivery rate -> Promises kept, always
+- 1 month free maintenance -> Stable operations guaranteed after delivery
+- 100% source code handover -> Complete ownership transfer, no vendor lock-in
+- Milestone-based payments -> Pay after verification at each stage, zero risk
+
+Tech Stack:
+AI/LLM: ChatGPT API, Claude API, LangChain, RAG, Embeddings, AI Agent
+Frontend: Next.js, React, TypeScript, Tailwind CSS
+Backend: Node.js, Python, Supabase, PostgreSQL
+Infrastructure: Vercel, AWS, Docker
+Automation: n8n, Make, Zapier, Python scripts
+
+Project Highlights:
+- AI Customer Support Chatbot -> 73% faster response, 60% CS cost reduction
+- RAG Document Search AI -> 85% time savings
+- AI Automation System -> 40hrs/week manual -> 2hrs
+- SaaS Dashboard -> MVP in 2 weeks, 50 paying customers in month 1
+
+Free 30-min video consultation available.
+Message me and I'll respond within 24 hours.`},
+      {title:'Service 1: AI Chatbot Development',content:`ChatGPT/Claude AI Chatbot Custom Development | Customer Support, Business AI Specialist
+
+Business-tailored AI chatbot, custom-built for you.
+
+"Want to implement an AI chatbot but don't know where to start?"
+-> Planning, development, deployment, operations -- all handled one-stop.
+
+Recommended for:
+- E-commerce/service operators wanting automated customer support
+- Enterprise teams needing AI document/manual search
+- Startups wanting custom AI assistants in their services
+- Those unsatisfied with current chatbot performance
+- Those wanting to build services using ChatGPT/Claude APIs
+
+Services:
+- AI Customer Support Chatbot (FAQ auto-response, order/shipping tracking)
+- RAG-based Internal Document Search AI (PDF upload -> AI answers)
+- Custom AI Agents (automated tasks: reservations, analysis, reports)
+- AI Assistant Web Interface (Chat UI + Admin Dashboard)
+- Existing System AI Integration (Slack, KakaoTalk, website widgets)`},
+      {title:'Service 2: AI Data Analysis & Visualization',content:`AI Data Analysis & Visualization Dashboard | Business Insights Automation
+
+Not just viewing data -- AI finds the insights for you.
+
+Still opening dozens of Excel files to write reports?
+-> AI-based auto-analysis + real-time dashboard to make decisions 10x faster.
+
+Services:
+- AI Auto Data Analysis (natural language queries -> AI results)
+- Real-time Dashboard (revenue, KPI, marketing metrics)
+- Data Pipeline (auto-collection -> cleaning -> storage -> visualization)
+- Auto Report Generation (daily/weekly/monthly auto-reports)
+- Predictive Analytics (revenue forecasting, churn prediction, demand forecasting)`},
+      {title:'Service 3: AI Automation System',content:`AI Business Automation / RPA System | Guaranteed 90% Reduction in Repetitive Work
+
+Stop wasting time on repetitive tasks. Let AI handle it.
+
+Repeating the same tasks every day?
+-> AI automation reduces 40 hours/week manual work to 2 hours.
+
+Automation Areas:
+- Data Collection & Organization (web scraping, API integration, Excel auto-processing)
+- Email/Message Auto-Classification & Response (AI-based classification + auto-reply)
+- Document Auto-Generation (contracts, quotes, reports)
+- Workflow Automation (approval processes, notifications, data sync)
+- AI-based Decision Automation (rule-based + AI judgment hybrid)`}
+    ]
+  },
+  soomgo: {
+    title:'Soomgo (soomgo.com)',
+    checklist:['Register expert profile','Set service categories (3 types)','Upload portfolio 5 items','Set availability hours','Enable notification alerts','Set response within 30 minutes'],
+    sections:[
+      {title:'Expert Introduction',content:`AI Developer | Chatbot, Automation, SaaS, Data Analysis
+
+Hello, I am an AI solutions specialist full-stack developer.
+
+From chatbot development using ChatGPT, Claude and latest AI models, to business automation systems and SaaS web platform development -- planning to deployment and operations, all handled one-stop.
+
+Experience: AI/Full-Stack Development 7+ years
+Completed Projects: 100+
+Average On-Time Rate: 98%
+Client Re-order Rate: 65%
+
+Core Competencies:
+
+1. AI Chatbot & Agent Development
+   - ChatGPT, Claude API integrated custom chatbots
+   - RAG-based intelligent document search AI
+   - Multi-agent system design
+
+2. AI Business Automation
+   - Repetitive task automation (data entry, reports, emails)
+   - Workflow automation (n8n, Make, custom)
+   - AI-based decision support systems
+
+3. Web/App Full-Stack Development
+   - Next.js + Supabase SaaS platform development
+   - Admin dashboard & data visualization
+   - Payment integration (Toss Payments, Stripe)
+
+Service Features:
+- Free 30-min technical consultation
+- Milestone-based payments (minimized risk)
+- 100% source code handover
+- 1 month free maintenance included
+- 100% refund guarantee if first milestone unsatisfactory
+
+Available: Weekdays 09:00~21:00 (weekends negotiable)
+Response: Within 30 minutes`},
+      {title:'Category 1: AI Chatbot/Agent Development',content:`Service: AI Chatbot/Agent Custom Development
+
+Custom chatbots using ChatGPT, Claude and latest AI.
+Customer support automation, internal document search AI, business support agents -- implementing AI solutions your business needs.
+
+Price Range: 500K ~ 3M KRW
+Timeline: 1~4 weeks
+Includes: Planning, development, deployment, source code, 1 month maintenance`},
+      {title:'Category 2: AI Automation System',content:`Service: AI Automation / RPA System Build
+
+Replace repetitive manual work with AI automation.
+Data entry, report writing, email handling, document generation -- reduce 40 hours/week manual work to 2 hours.
+
+Price Range: 800K ~ 5M KRW
+Timeline: 1~6 weeks
+Includes: Process analysis, automation design, development, monitoring dashboard`},
+      {title:'Category 3: Web/App SaaS Full-Stack',content:`Service: Next.js + Supabase SaaS/WebApp Full-Stack Development
+
+Full-stack development of SaaS platforms, admin dashboards, web applications based on Next.js + Supabase. AI feature integration available.
+
+Price Range: 1M ~ 8M KRW
+Timeline: 2~8 weeks
+Includes: UI/UX design, frontend, backend, payment integration, deployment`}
+    ]
+  },
+  upwork: {
+    title:'Upwork (upwork.com)',
+    checklist:['Set "Available Now" badge to active','Set hourly rate: $85-$120','Upload professional profile photo','Add all 15 skill tags','Upload 5 portfolio projects with screenshots','Enable email notifications','Purchase monthly Connects package ($50)','Set up RSS alerts for target keywords'],
+    sections:[
+      {title:'Profile Title',content:`Senior AI Engineer & Full-Stack Developer | AI Agents, LLM Integration, RAG Systems | Next.js + Supabase`},
+      {title:'Hourly Rate',content:`$85 - $120/hr`},
+      {title:'Profile Overview',content:`I help businesses turn complex AI ideas into production-ready systems that deliver measurable ROI.
+
+Over the past 7+ years, I've built AI-powered solutions that have saved companies thousands of hours and millions in operational costs. My recent work includes an AI customer support chatbot that reduced response times by 73% and a RAG-based document search system that cut research time by 85%.
+
+WHAT I BUILD:
+
+-> AI Agents & Chatbots
+  Custom conversational AI using ChatGPT, Claude, and LangChain. From simple FAQ bots to multi-agent systems that handle complex business workflows autonomously.
+
+-> RAG Systems & Knowledge Bases
+  Enterprise-grade document search powered by vector databases (pgvector, Pinecone). Your team asks questions in plain English -- the AI finds answers from your documents instantly.
+
+-> AI-Powered SaaS & Web Applications
+  Full-stack development with Next.js, TypeScript, and Supabase. I build complete products: frontend, backend, auth, payments, deployment -- all production-ready.
+
+-> AI Workflow Automation
+  Replace 40 hours/week of manual work with intelligent automation. Data pipelines, report generation, email processing, and decision support systems.
+
+MY TECH STACK:
+AI/LLM: ChatGPT API, Claude API, LangChain, RAG, Embeddings, AI Agents, Function Calling
+Frontend: Next.js 14+, React, TypeScript, Tailwind CSS
+Backend: Node.js, Python, Supabase, PostgreSQL, pgvector
+Infrastructure: Vercel, AWS, Docker
+Automation: n8n, Make, Custom Python scripts
+
+WHY CLIENTS CHOOSE ME:
+- AI-Native Development -- 2-3x faster than traditional development
+- Full-Stack AI Engineer -- No need to hire separate specialists
+- Prototype in 48 Hours -- Working proof-of-concept before contract starts
+- Milestone-Based Payments -- Pay only when satisfied
+
+RESULTS I'VE DELIVERED:
+- AI customer support bot -> 73% faster response times, 60% CS cost reduction
+- RAG document search system -> 85% reduction in document lookup time
+- AI marketing analytics SaaS -> 50 paying customers within first month
+- Automated order processing -> 40 hours/week -> 2 hours/week
+
+Send me a message for a free 15-minute technical consultation. Immediate availability.`},
+      {title:'Skill Tags (15)',content:`1. Artificial Intelligence
+2. Machine Learning
+3. LLM (Large Language Models)
+4. GPT API / OpenAI API
+5. Claude API / Anthropic
+6. LangChain
+7. RAG (Retrieval-Augmented Generation)
+8. TypeScript
+9. Next.js
+10. React
+11. Node.js
+12. Supabase
+13. PostgreSQL
+14. Python
+15. API Development`}
+    ]
+  },
+  wishket: {
+    title:'Wishket (wishket.com)',
+    checklist:['Register developer/team profile','Add technology stack details','Upload 5 project histories','Set bidding alerts for target keywords','Prepare bid templates','Set available for immediate start'],
+    sections:[
+      {title:'Developer/Team Introduction',content:`AI Solutions Specialist Full-Stack Development Team
+
+Hello, we are an AI + Full-Stack specialist development team.
+
+We combine the latest AI technologies (ChatGPT, Claude) with full-stack development capabilities based on Next.js and Supabase to solve business problems with technology.
+
+Not just coding -- we pursue development that creates business impact.
+
+Team:
+Team Composition: AI Engineer 1 + Full-Stack Developer 1 + UI/UX Designer (external collaboration)
+Total Experience: AI/Full-Stack Development 7+ years
+Projects Completed: 100+
+Average On-Time Rate: 98%
+Re-order Rate: 65%
+
+Core Strengths:
+
+1. AI + Full-Stack One-Stop Development
+   -> No need to separately find AI specialist and full-stack developer
+   -> Consistent architecture and code quality guaranteed by one team
+
+2. Fast Prototype -> Stable Production
+   -> Working prototype within 2 weeks
+   -> Iterative improvement to production level
+
+3. Business Impact-Driven Development
+   -> Every project targets concrete business metrics: cost reduction, efficiency improvement, revenue growth
+
+4. Transparent Communication
+   -> Progress reports 2x/week
+   -> Milestone demos and feedback collection
+   -> Slack/KakaoTalk/Email real-time communication
+
+Service Areas:
+- AI Chatbot & Agent Development (ChatGPT, Claude API integration)
+- RAG-based Internal Document Search AI System
+- AI Automation & RPA System Build
+- SaaS Platform Full-Stack Development (Next.js + Supabase)
+- AI Data Analysis & Visualization Dashboard
+- AI MVP Fast Development (Idea -> Prototype in 2 weeks)
+- Existing System AI Feature Integration
+
+Contract Terms:
+- Milestone-based staged payments
+- 100% source code handover
+- 1 month free maintenance included
+- NDA (confidentiality agreement) available
+- Tax invoice issuable`},
+      {title:'Technology Stack Detail',content:`AI / Machine Learning:
+- ChatGPT API (GPT-4/4o): Conversational AI, function calling, streaming, Assistants API
+- Claude API (Claude 4): Long context, structured output, multimodal
+- LangChain: Chain composition, agents, memory, tool integration
+- RAG: Document embeddings, vector search, chunking strategies
+- Embeddings: Text embeddings, semantic search, similarity analysis
+- AI Agent / Multi-Agent: Autonomous agent design, multi-agent orchestration
+- Prompt Engineering: System prompt design, few-shot, chain-of-thought
+
+Frontend:
+- Next.js 14+ (App Router): SSR, SSG, ISR, server components, middleware
+- React 18+: Hooks, Context, Suspense, state management
+- TypeScript: Strict types, generics, utility types
+- Tailwind CSS: Responsive design, custom design systems
+
+Backend:
+- Node.js: Express, Fastify, API design, middleware
+- Python: FastAPI, data processing, automation scripts
+- Supabase: Auth, Database, Storage, Realtime, Edge Functions
+- PostgreSQL: Query optimization, pgvector, RLS, migrations
+
+Infrastructure & DevOps:
+- Vercel: Deployment, domains, env vars, Edge Functions
+- AWS (EC2, S3, Lambda): Server ops, file storage, serverless
+- Docker: Containerization, Docker Compose
+- GitHub Actions: CI/CD pipelines, auto test/deploy
+
+Automation:
+- n8n: Workflow automation, API integration, scheduling
+- Make (Integromat): Business process automation
+- Python Automation: Web scraping, data processing, API automation
+
+Payment & Integration:
+- Toss Payments: Domestic payment, recurring billing
+- Stripe: Global payments, subscriptions, invoices
+- KakaoTalk API: Notification, friend messages, channel messages
+- Slack API: Bot development, webhooks, workflows`}
+    ]
+  }
+};
+
+const proposalsData = [
+  {type:'chatbot',platforms:['kmong','soomgo'],title:'AI Chatbot - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+
+Requested [AI Chatbot/Agent Project] has been thoroughly reviewed.
+
+Project Understanding:
+1. [Core Requirement 1 - e.g., "24/7 AI chatbot for customer inquiries"]
+2. [Core Requirement 2 - e.g., "Learn existing product data for accurate recommendations"]
+3. [Core Requirement 3 - e.g., "Auto-escalation to agents for complex inquiries"]
+
+Technical Approach:
+1. LLM-based Natural Language Understanding - ChatGPT/Claude API for accurate intent detection
+2. RAG Knowledge Learning - Your data embedded in vector DB for accurate sourced answers
+3. Workflow Automation - Order lookup, shipping tracking via API integration
+4. Admin Dashboard - Real-time conversation monitoring & statistics
+
+Similar Projects:
+- E-commerce AI Chatbot: 73% faster response, 60% CS cost reduction
+- Legal RAG Document Search: 85% time savings, 2x productivity
+
+Timeline: 1-4 weeks depending on scope
+Packages: Basic 500K / Standard 1.2M / Premium 3M KRW
+
+Free 30-min video consultation available.
+[Name]`},
+  {type:'chatbot',platforms:['upwork'],title:'AI Chatbot - English (Upwork)',content:`Hi [Client Name],
+
+I read your project description carefully -- you need [1-line summary of chatbot requirements]. This is exactly the type of project I specialize in.
+
+WHY I'M THE RIGHT FIT:
+I recently built an AI customer support chatbot for an e-commerce company that:
+- Reduced response time from 2 hours to 30 seconds (73% improvement)
+- Decreased CS team workload by 60%
+- Improved customer satisfaction from 4.2 to 4.8/5.0
+
+MY TECHNICAL APPROACH:
+1. LLM Integration -- [ChatGPT/Claude] API with function calling for reliable, structured responses
+2. RAG Pipeline -- Your [product data/documents/FAQ] embedded in vector database (pgvector) for accurate, sourced answers
+3. Workflow Automation -- [order lookup/booking/escalation] API integration for actionable tasks
+4. Admin Dashboard -- Next.js dashboard for monitoring, KPI tracking, AI tuning
+
+TIMELINE:
+- Week 1: Requirements + Architecture Design
+- Week 2: Core AI chatbot engine + basic UI (working prototype demo)
+- Week 3: Integrations + Admin dashboard
+- Week 4: Testing + Deployment + Handoff
+
+BUDGET: $[X,000] - $[Y,000]
+
+I can prepare a quick proof-of-concept within 48 hours.
+Immediate availability -- can start today.
+
+Best,
+[Name]
+
+P.S. I guarantee satisfaction on the first milestone -- full refund if not happy.`},
+  {type:'data',platforms:['kmong','soomgo'],title:'Data Analysis - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+
+Requested [Data Analysis/Visualization Project] has been thoroughly reviewed.
+
+Project Understanding:
+1. [Core Requirement 1 - e.g., "Dashboard to view scattered revenue/marketing data at a glance"]
+2. [Core Requirement 2 - e.g., "AI auto-generates reports instead of manual work"]
+3. [Core Requirement 3 - e.g., "Data-driven insights for decision making"]
+
+Technical Approach:
+1. Data Pipeline - Multi-source auto-collection (DB, API, Excel, CSV), ETL pipeline
+2. AI Analysis Engine - Natural language queries, trend detection, anomaly alerts, prediction
+3. Interactive Dashboard - Real-time charts, drill-down, filters, mobile responsive
+4. Auto Reports - Daily/weekly/monthly AI reports via email/Slack
+
+Similar Projects:
+- Marketing Analytics SaaS: 20hrs/week -> fully automated, 30% ad spend savings
+- E-commerce Revenue Dashboard: Real-time trends, AI prediction 92% accuracy
+
+Timeline: 2-6 weeks
+Packages: Basic 800K / Standard 2M / Premium 5M KRW
+
+Free 30-min consultation available.
+[Name]`},
+  {type:'data',platforms:['upwork'],title:'Data Analysis - English (Upwork)',content:`Hi [Client Name],
+
+I carefully reviewed your project -- you need [1-line summary, e.g., "a real-time analytics dashboard with AI-powered insights"]. I've built several similar systems.
+
+WHY I'M THE RIGHT FIT:
+I recently built an AI marketing analytics SaaS platform that:
+- Automated 20+ hours/week of manual report generation
+- Detected anomalies that saved 30% in wasted ad spend
+- Attracted 50 paying customers within the first month
+
+MY TECHNICAL APPROACH:
+1. Data Pipeline -- Automated ETL from your data sources into a clean, queryable database
+2. Interactive Dashboard -- Real-time charts with drill-down, custom date ranges, filters. Mobile-responsive.
+3. AI Analysis Engine -- Natural language queries, trend detection, anomaly alerts, predictive models
+4. Automated Reports -- AI-generated daily/weekly/monthly reports via email or Slack
+
+TIMELINE:
+- Week 1: Data assessment + Dashboard wireframes
+- Week 2: Data pipeline + Core dashboard (prototype demo)
+- Week 3: AI analysis features + Alert system
+- Week 4: Testing + Deployment + Documentation
+
+BUDGET: $[X,000] - $[Y,000]
+
+I can prepare a sample dashboard mockup within 48 hours.
+Available to start immediately.
+
+Best,
+[Name]`},
+  {type:'webapp',platforms:['kmong','soomgo'],title:'Web App / SaaS - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+
+Requested [Web/App Project] has been thoroughly reviewed.
+
+Project Understanding:
+1. [Core Requirement 1 - e.g., "SaaS web platform with auth and payment"]
+2. [Core Requirement 2 - e.g., "User dashboard + Admin dashboard"]
+3. [Core Requirement 3 - e.g., "Mobile responsive + SEO optimization"]
+
+Technical Approach:
+1. Frontend (Next.js + TypeScript) - SSR/SSG for fast loading + SEO, Tailwind CSS modern UI
+2. Backend (Supabase) - Auth, PostgreSQL DB, file storage, realtime, Row Level Security
+3. Payment System - Toss Payments (domestic) / Stripe (global), subscription support
+4. Deployment - Vercel auto CI/CD, global CDN, 99.9% uptime
+5. AI Features (optional) - Chatbot, recommendations, auto-analysis
+
+Similar Projects:
+- Marketing Analytics SaaS: 50 paying customers in month 1, Stripe subscriptions
+- Real Estate AI Platform: MVP in 2 weeks, adopted by 3 investment firms
+
+Timeline: 2-8 weeks
+Packages: Basic 1M / Standard 3M / Premium 8M KRW
+
+Free 30-min consultation available.
+[Name]`},
+  {type:'webapp',platforms:['upwork'],title:'Web App / SaaS - English (Upwork)',content:`Hi [Client Name],
+
+I've carefully reviewed your project -- you need [1-line summary, e.g., "a full-stack SaaS platform with auth, billing, and admin dashboard"]. I've built multiple production SaaS platforms.
+
+WHY I'M THE RIGHT FIT:
+My recent SaaS project went from zero to 50 paying customers in month 1:
+- Full-stack Next.js + Supabase architecture
+- Stripe subscription billing system
+- Real-time admin dashboard with analytics
+- AI-powered features integrated seamlessly
+
+MY TECHNICAL APPROACH:
+1. Frontend -- Next.js 14 with TypeScript for type safety and SEO. Tailwind CSS for modern UI.
+2. Backend -- Supabase for auth, PostgreSQL, file storage, and real-time. Row-level security.
+3. Payments -- [Stripe/Toss] integration for subscription/one-time payments.
+4. Infrastructure -- Vercel with automatic CI/CD, global CDN, 99.9%+ uptime.
+
+TIMELINE:
+- Week 1: Requirements + UI design + DB schema
+- Week 2-3: Core features development (working demo)
+- Week 4-5: Additional features + integrations
+- Week 6: Testing + deployment + handoff
+
+BUDGET: $[X,000] - $[Y,000]
+
+Working prototype within 2 weeks. Available to start immediately.
+
+Best,
+[Name]`},
+  {type:'automation',platforms:['kmong','soomgo'],title:'Automation - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+
+Requested [Automation Project] has been thoroughly reviewed.
+
+Project Understanding:
+1. [Core Requirement 1 - e.g., "Automate daily repetitive data entry with AI"]
+2. [Core Requirement 2 - e.g., "Auto-sync data between systems"]
+3. [Core Requirement 3 - e.g., "Auto-generate and send periodic reports"]
+
+Current State (Before):
+- Data entry: [N] hours/day manual -> error-prone
+- System data transfer: copy/paste repetition -> risk of missing data
+- Report writing: [N] hours/week -> always delayed
+Estimated savings: [N] hours/week, [N]M KRW/month in labor costs
+
+Technical Approach:
+1. Process Analysis & Automation Design - Current workflow mapping, ROI-based prioritization
+2. Workflow Engine - n8n/Make visual workflows, API integration, event-driven triggers
+3. AI Intelligent Processing - AI classification/judgment, auto document generation, anomaly detection
+4. Monitoring Dashboard - Real-time execution status, success/failure tracking, auto-alerts
+
+Similar Projects:
+- E-commerce Order Automation: 4min -> 10sec per order, 3M KRW/month savings
+- HR Recruitment Automation: 70% recruiter workload reduction
+- Marketing Report Automation: 10hrs/week -> fully automated
+
+Timeline: 1-6 weeks
+Packages: Basic 800K / Standard 2M / Premium 5M KRW
+
+Free 30-min process analysis consultation available.
+[Name]`},
+  {type:'automation',platforms:['upwork'],title:'Automation - English (Upwork)',content:`Hi [Client Name],
+
+I reviewed your project in detail -- you need [1-line summary, e.g., "an automated workflow that eliminates manual data entry"]. I've built similar automation systems that saved clients 40+ hours/week.
+
+WHY I'M THE RIGHT FIT:
+I recently automated an e-commerce order processing pipeline:
+- Processing time: 4 minutes/order -> 10 seconds (fully automated)
+- Staff: 2 full-time -> monitoring only
+- Error rate: 5% -> 0.1%
+- Monthly savings: $2,200 in labor costs
+
+MY TECHNICAL APPROACH:
+1. Process Analysis -- Map current workflow, identify automation opportunities, prioritize by ROI
+2. Workflow Engine -- n8n/Make or custom code for reliable, event-driven workflows
+3. AI-Powered Processing -- Intelligent classification, document generation, anomaly detection
+4. Monitoring Dashboard -- Real-time visibility, auto-retry, instant alerts
+
+EXPECTED ROI:
+- Time saved: [X] hours/week
+- Cost savings: $[X]/month
+- Payback period: [X] months
+
+TIMELINE:
+- Week 1: Process analysis + automation design
+- Week 2: Core workflows + API integrations
+- Week 3: AI features + error handling + monitoring
+- Week 4: Testing + deployment + documentation
+
+BUDGET: $[X,000] - $[Y,000]
+
+Let's do a free 15-minute call to map your process. Available to start today.
+
+Best,
+[Name]`},
+  {type:'consulting',platforms:['kmong','soomgo'],title:'AI Consulting - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+
+Requested [Consulting/Advisory Topic] has been thoroughly reviewed.
+
+Project Understanding:
+1. [Core Requirement 1 - e.g., "Expert opinion on how to implement AI in our company"]
+2. [Core Requirement 2 - e.g., "Current system architecture review and improvement direction"]
+3. [Core Requirement 3 - e.g., "AI project execution roadmap and budget plan"]
+
+"I know we need AI, but don't know what or how to do it"
+-> I'll turn this concern into a clear action plan.
+
+Consulting Framework:
+1. Discovery - Business process analysis, tech infrastructure assessment, team capability evaluation
+2. Opportunity Mapping - AI application areas, ROI estimation, technical feasibility evaluation
+3. Architecture Design - Recommended tech stack, system integration plan, data pipeline design
+4. Execution Roadmap - Phased plan (3/6/12 months), budgets, resource requirements, risk mitigation
+5. Pilot Support (optional) - PoC development, performance measurement
+
+Similar Consulting:
+- Manufacturing AI Consulting: 5 high-ROI areas identified, 30% defect reduction, 200M KRW annual savings
+- Startup CTO Advisory: Architecture redesign, doubled dev team productivity
+- E-commerce AI Consulting: CS 60% cost reduction, 3x ROI plan
+
+Packages:
+- Spot Consulting: 500K-1M KRW (2-hour intensive session)
+- Basic Package: 3M-5M KRW (diagnosis + analysis + 3-month roadmap)
+- Full Package: 5M-15M KRW (full + pilot PoC)
+- CTO-as-a-Service: 3M-8M KRW/month (ongoing advisory)
+
+Free 30-min preliminary consultation available.
+[Name]`},
+  {type:'consulting',platforms:['upwork'],title:'AI Consulting - English (Upwork)',content:`Hi [Client Name],
+
+I see you're looking for [1-line summary, e.g., "expert guidance on integrating AI into your business"]. Having built and deployed AI systems across multiple industries, I can help.
+
+WHY I'M THE RIGHT FIT:
+I don't just advise -- I've built the systems myself:
+- Manufacturing AI adoption -> 5 high-ROI opportunities, PoC in 3 weeks, $150K projected savings
+- Fractional CTO for startup -> architected AI platform, doubled engineering productivity
+- E-commerce AI transformation -> 60% CS cost reduction, marketing analytics, logistics automation
+
+MY CONSULTING APPROACH:
+1. Discovery (Week 1) -- Deep-dive into processes, tech stack, data assets, team capabilities
+2. Opportunity Analysis (Week 1-2) -- Map every AI opportunity, estimate ROI, create prioritized matrix
+3. Architecture Design (Week 2) -- Technical architecture, integration points, data pipeline, security
+4. Execution Roadmap (Week 3) -- Concrete plan with milestones, budgets, resources, risk mitigation
+5. Pilot Support (Week 4, optional) -- Working proof-of-concept for #1 priority
+
+DELIVERABLES:
+- Current State Assessment Report
+- AI Opportunity Analysis with ROI estimates
+- Technical Architecture Document
+- 3/6/12-month Execution Roadmap
+- (Optional) Working PoC/Pilot
+
+BUDGET: $[X,000] - $[Y,000]
+
+Free 30-minute consultation -- no obligation.
+
+Best,
+[Name]`},
+  {type:'chatbot',platforms:['kmong','soomgo','upwork'],title:'General Proposal - Korean (All Platforms)',content:`[Client Name] nim, annyeonghaseyo.
+
+Requested [Project Summary] has been thoroughly reviewed.
+
+Core Understanding:
+- Requirement 1
+- Requirement 2
+- Requirement 3
+
+Similar Project Experience:
+- [Project 1]: [Achievement metrics]
+- [Project 2]: [Achievement metrics]
+
+Proposed Approach:
+1. [Technical approach 1 - e.g., "ChatGPT API + RAG for accurate answers"]
+2. [Technical approach 2 - e.g., "Next.js responsive UI for PC/mobile"]
+3. [Technical approach 3 - e.g., "Supabase realtime DB for instant data sync"]
+
+Development Plan:
+Phase 1 (Week 1): Planning & Design
+Phase 2 (Week 2): Core Feature Development
+Phase 3 (Week 3): Enhancement & Testing
+Phase 4 (Week 4): Deployment & Handover
+
+Differentiation:
+- AI + Full-Stack one-stop -> Zero communication cost
+- 48-hour prototype -> Prove with results first
+- First milestone 100% refund guarantee -> Zero risk
+- 98% on-time delivery -> Schedule promises kept
+
+Free 30-min video consultation available.
+[Name]`}
+];
+
+const quickRepliesData = [
+  {id:1,icon:'&#x1F4E9;',cat:'Inquiry',title:'First Inquiry Response',content:`Hello [Client Name]! Thank you for your inquiry.
+
+I've reviewed your request regarding [project/service type].
+[Core requirement 1-line summary] -- is that correct?
+
+I am an AI specialist full-stack developer with extensive experience in similar projects.
+
+To provide an accurate quote, I'd like to clarify a few things:
+
+1. [Confirmation Q1 - e.g., "Do you have an existing system in use?"]
+2. [Confirmation Q2 - e.g., "Do you have a desired completion date?"]
+3. [Confirmation Q3 - e.g., "If you share your budget range, I can provide a tailored proposal"]
+
+Alternatively, we can discuss directly via a free 30-min video/phone consultation.
+Please let me know your preference!
+
+Thank you.
+[Name]`},
+  {id:2,icon:'&#x1F4B0;',cat:'Quote',title:'Quote Response',content:`Hello [Client Name]! Thank you for your quote inquiry.
+
+Here's the quote for [project type]:
+
+Quote:
+- Basic: [Price] / [Included items] / Est. [N] weeks
+- Advanced: [Price] / Basic + [Additional features] / Est. [N] weeks
+- Premium: [Price] / Advanced + [Premium features] / Est. [N] weeks
+
+* All packages include 100% source code handover
+* Milestone-based installment payments available
+* 1 month free maintenance included
+
+Exact quote will be finalized after detailed requirement review.
+Shall we schedule a free 30-min consultation to confirm scope and pricing?
+
+Thank you.
+[Name]`},
+  {id:3,icon:'&#x1F4C5;',cat:'Schedule',title:'Schedule Coordination',content:`Hello [Client Name]!
+
+Regarding the consultation/meeting schedule:
+
+Available times:
+- [Date 1] [Time] (e.g., 3/4 Tue 14:00~15:00)
+- [Date 2] [Time] (e.g., 3/5 Wed 10:00~11:00)
+- [Date 3] [Time] (e.g., 3/5 Wed 16:00~17:00)
+
+Please let me know which works for you. If you need a different time, I'll do my best to accommodate.
+
+Meeting format:
+- Video call (Zoom/Google Meet)
+- Phone call
+- KakaoTalk chat
+
+Please let me know your preference!
+
+Thank you.
+[Name]`},
+  {id:4,icon:'&#x2795;',cat:'Additional',title:'Additional Requirements Response',content:`Hello [Client Name]!
+
+Additional requirements confirmed.
+
+Summary:
+1. [Additional requirement 1]
+2. [Additional requirement 2]
+3. [Additional requirement 3]
+
+Please confirm if the above is correct.
+
+Can be included within existing scope:
+- [Applicable items]
+
+Requires additional cost/timeline:
+- [Item]: Additional [Price], Additional [Timeline]
+- [Item]: Additional [Price], Additional [Timeline]
+
+Updated total quote: [Amount]
+Updated total timeline: [Duration]
+
+Shall we proceed with this? Feel free to ask any questions.
+
+Thank you.
+[Name]`},
+  {id:5,icon:'&#x1F680;',cat:'Kickoff',title:'Project Kickoff Notice',content:`Hello [Client Name]!
+
+Project kickoff information:
+
+Project Info:
+- Project Name: [Project Name]
+- Start Date: [Date]
+- Expected Completion: [Date]
+- Contract Amount: [Amount]
+
+Process:
+- Communication: [Slack/KakaoTalk/Email] for ongoing communication
+- Progress Reports: [N]x per week
+- Milestone Demos: Provided at each phase completion
+
+Milestone Schedule:
+Milestone 1 ([Date]): [Content]
+Milestone 2 ([Date]): [Content]
+Milestone 3 ([Date]): [Content]
+Final Delivery ([Date]): [Content]
+
+Required Materials:
+1. [Required material 1 - e.g., "Current system access credentials"]
+2. [Required material 2 - e.g., "Logo, brand guidelines"]
+3. [Required material 3 - e.g., "Reference sites/apps list"]
+
+Please send whenever convenient and I'll begin immediately!
+
+Thank you.
+[Name]`},
+  {id:6,icon:'&#x1F4CB;',cat:'Progress',title:'Progress Report',content:`Hello [Client Name]!
+
+[Project Name] progress update:
+
+This Week's Progress:
+
+Completed:
+- [Completed item 1]
+- [Completed item 2]
+- [Completed item 3]
+
+In Progress:
+- [Item 1] (approx. [N]% complete)
+- [Item 2] (approx. [N]% complete)
+
+Next Week's Plan:
+- [Planned item 1]
+- [Planned item 2]
+
+Overall Progress:
+- Total: [N]% complete
+- Expected completion: [Date] (on schedule)
+
+[Demo link/screenshots if available]
+
+Please share any feedback or revision requests!
+
+Thank you.
+[Name]`},
+  {id:7,icon:'&#x1F527;',cat:'Revision',title:'Feedback/Revision Response',content:`Hello [Client Name]!
+
+Thank you for the feedback. Revision requests confirmed.
+
+Revision Summary:
+1. [Revision 1] -> [Response plan]
+2. [Revision 2] -> [Response plan]
+3. [Revision 3] -> [Response plan]
+
+Estimated revision time: [N] days
+Expected completion: [Date]
+
+[If within free revision scope]
+These revisions are within existing scope -- no additional cost.
+
+[If additional cost needed]
+[Item] exceeds existing scope. Additional [Price] / [Timeline] required.
+Please confirm if you'd like to proceed.
+
+Thank you.
+[Name]`},
+  {id:8,icon:'&#x2705;',cat:'Completion',title:'Completion Report & Delivery',content:`Hello [Client Name]!
+
+[Project Name] is now complete.
+
+Deliverables:
+1. [Deliverable 1 - e.g., "Production deployment (URL: ...)"]
+2. [Deliverable 2 - e.g., "Source code (GitHub repo access granted)"]
+3. [Deliverable 3 - e.g., "Operations manual (attached)"]
+4. [Deliverable 4 - e.g., "Admin account info (sent separately)"]
+
+Key Features:
+- [Feature 1]: [Brief description]
+- [Feature 2]: [Brief description]
+- [Feature 3]: [Brief description]
+
+Maintenance Info:
+- Free maintenance period: [Date] ~ [Date] ([N] months)
+  - Bug fixes
+  - Minor revisions
+  - Technical inquiries
+- Extended maintenance: Monthly [Price]
+
+Please review and share any questions or additional revision needs.
+
+If satisfied, a review would be greatly appreciated! :)
+
+Thank you for working together!
+[Name]`},
+  {id:9,icon:'&#x2B50;',cat:'Review Request',title:'Review Request',content:`Hello [Client Name]!
+
+How is [Project Name] working for you?
+If there's anything inconvenient or if you need additional help, please let me know anytime.
+
+I have one request --
+If you were satisfied with the project, would you mind leaving a review on [Platform Name]?
+
+A single line of review means a lot to me.
+Here are some points you could mention:
+
+- What service you received
+- Satisfaction with the deliverable
+- Communication/schedule adherence
+
+[Review link or instructions]
+
+Even a simple "Thank you, great work!" is more than enough!
+
+For any future development/AI work, please feel free to reach out.
+I'll prioritize your projects.
+
+Thank you!
+[Name]`},
+  {id:10,icon:'&#x1F504;',cat:'Re-order',title:'Re-order / Additional Project Proposal',content:`Hello [Client Name]!
+
+I've been wondering how things are going since [Previous Project Name].
+
+While working on the previous project, I noticed some additional areas that could benefit your business.
+
+Additional Proposals:
+
+Proposal 1: [Additional feature/project]
+- [Expected benefit in 1 line]
+- Est. cost: [Price], Timeline: [N] weeks
+
+Proposal 2: [Additional feature/project]
+- [Expected benefit in 1 line]
+- Est. cost: [Price], Timeline: [N] weeks
+
+As a returning client, here are your benefits:
+
+- 10% returning client discount
+- Priority start (no wait queue)
+- Existing system familiarity -> faster execution
+
+If any of these interest you, please feel free to reach out.
+Even a quick consultation can help set direction.
+
+Thank you!
+[Name]`}
+];
+
+const servicesData = [
+  {
+    title:'Service 1: AI Chatbot/Agent Custom Development',
+    subtitle:'ChatGPT/Claude AI Chatbot | Customer Support, Business AI, Internal AI Specialist',
+    packages:[
+      {name:'Basic',price:'500K KRW',items:['Simple FAQ chatbot','GPT-3.5 Turbo','5 basic scenarios','No RAG','No admin dashboard','No external integration','Basic template UI','1 revision','Source code included','2 weeks maintenance','5-7 days']},
+      {name:'Standard',price:'1.2M KRW',items:['RAG intelligent chatbot','GPT-4 / Claude','15 custom scenarios','100 pages RAG','Basic admin dashboard','1 platform integration','Custom design','3 revisions','Source code included','1 month maintenance','2-3 weeks']},
+      {name:'Premium',price:'3M KRW',items:['Multi-agent AI system','GPT-4 + Claude multi-model','Unlimited custom scenarios','Unlimited RAG','Advanced dashboard (analytics)','3 platform integrations','Premium custom design','Unlimited revisions','Source code included','2 months maintenance','3-4 weeks']}
+    ]
+  },
+  {
+    title:'Service 2: AI Business Automation / RPA System',
+    subtitle:'AI Business Automation | Guaranteed 90% Reduction in Repetitive Work',
+    packages:[
+      {name:'Basic',price:'800K KRW',items:['Single process (1)','Basic rule-based','2 external integrations','n8n/Make basic','Daily scheduling','No monitoring dashboard','Basic error alerts','1 revision','2 weeks maintenance','1 week']},
+      {name:'Standard',price:'2M KRW',items:['Complex processes (3)','AI classification/judgment','5 external integrations','n8n + custom code','Real-time capable','Basic monitoring','Auto-retry + alerts','3 revisions','1 month maintenance','2-3 weeks']},
+      {name:'Premium',price:'5M KRW',items:['Enterprise automation (unlimited)','Advanced AI agents','Unlimited integrations','Full custom system','Real-time + event triggers','Advanced monitoring (alerts)','Auto-recovery + escalation','Unlimited revisions','2 months maintenance','4-6 weeks']}
+    ]
+  },
+  {
+    title:'Service 3: Next.js + Supabase SaaS / Web App Development',
+    subtitle:'Full-Stack SaaS/WebApp Development | AI Feature Integration Available',
+    packages:[
+      {name:'Basic',price:'1M KRW',items:['5-8 pages','Email auth','Basic CRUD','No payment system','No admin panel','No AI features','Basic template','Responsive','1 revision','2 weeks maintenance','1-2 weeks']},
+      {name:'Standard',price:'3M KRW',items:['10-15 pages','Social login included','CRUD + search/filter/sort','Toss/Stripe basic','Basic admin panel','1 basic AI feature','Custom design','Responsive','3 revisions','1 month maintenance','3-4 weeks']},
+      {name:'Premium',price:'8M KRW',items:['20+ pages','Social + SSO','Complex business logic','Subscription + one-time','Advanced admin (stats/permissions)','Full AI integration','Premium custom design','Responsive (PWA)','Unlimited revisions','2 months maintenance','6-8 weeks']}
+    ]
+  },
+  {
+    title:'Service 4: RAG Internal Document Search AI',
+    subtitle:'RAG Document Search AI System | PDF, Manuals, Knowledge Base AI',
+    packages:[
+      {name:'Basic',price:'1M KRW',items:['100 pages','PDF, TXT','Basic semantic search','Simple Q&A','No permissions','No admin panel','Web UI only','1 revision','2 weeks maintenance','1-2 weeks']},
+      {name:'Standard',price:'2.5M KRW',items:['1,000 pages','PDF, Word, HWP, Excel','Hybrid (semantic+keyword)','Multi-turn conversation','Basic (2-level)','Basic admin panel','Slack integration','3 revisions','1 month maintenance','2-3 weeks']},
+      {name:'Premium',price:'5M KRW',items:['Unlimited pages','All formats + web pages','Hybrid + AI summary','Advanced conversation + analysis','Advanced (dept/role)','Advanced admin (stats)','Slack + KakaoTalk + API','Unlimited revisions','2 months maintenance','4-5 weeks']}
+    ]
+  },
+  {
+    title:'Service 5: AI MVP Fast Development',
+    subtitle:'Idea to Prototype in 2 Weeks | Startup Specialist',
+    packages:[
+      {name:'Basic',price:'1.5M KRW',items:['1 core feature','1 basic AI','3-5 pages','Email auth','No payment','Basic template','Vercel deploy','1 demo scenario','1 revision','1 week maintenance','1 week']},
+      {name:'Standard',price:'4M KRW',items:['3 core features','2 advanced AI','8-12 pages','Social login','1 payment type','Custom design','Domain setup','3 demo scenarios','3 revisions','2 weeks maintenance','2 weeks']},
+      {name:'Premium',price:'10M KRW',items:['5+ core features','Multi AI agent','15+ pages','Social + permissions','Complex payment system','Premium UI/UX','Domain + monitoring','5 demos + presentation','5 revisions','1 month maintenance','3-4 weeks']}
+    ]
+  }
+];
+
+// ===================== RENDER FUNCTIONS =====================
+let currentLang = 'ko';
+let currentProposalType = 'all';
+let currentProposalPlatform = 'all';
+
+function renderPortfolio() {
+  const grid = document.getElementById('portfolioGrid');
+  grid.innerHTML = portfolioData.map(p => `
+    <div class="glass rounded-xl overflow-hidden card-hover cursor-pointer" onclick="openProjectModal(${p.id})">
+      <div class="h-40 bg-gradient-to-br from-accent-700/30 to-dark-800 flex items-center justify-center text-5xl">${p.icon}</div>
+      <div class="p-5">
+        <h3 class="font-bold text-white mb-2 text-sm">${currentLang==='ko'?p.title_ko:p.title_en}</h3>
+        <p class="text-xs text-accent-400 mb-3 font-medium">${currentLang==='ko'?p.stats_ko:p.stats_en}</p>
+        <div class="flex flex-wrap gap-1 mb-3">${p.tags.map(t=>`<span class="px-2 py-0.5 text-[10px] rounded bg-dark-700 text-gray-400">${t}</span>`).join('')}</div>
+        <div class="flex gap-2">
+          <button onclick="event.stopPropagation();openProjectModal(${p.id})" class="text-xs text-accent-400 hover:text-accent-300 font-medium">View Details &rarr;</button>
+          <button onclick="event.stopPropagation();copyText('${currentLang==='ko'?'desc_ko':'desc_en'}',${p.id})" class="ml-auto text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-2 py-1 rounded transition">Copy</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openProjectModal(id) {
+  const p = portfolioData.find(x=>x.id===id);
+  document.getElementById('modalTitle').textContent = currentLang==='ko'?p.title_ko:p.title_en;
+  const content = currentLang==='ko'?p.desc_ko:p.desc_en;
+  document.getElementById('modalBody').innerHTML = `<pre class="text-gray-300">${highlightVars(content)}</pre>`;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal(){document.getElementById('modalOverlay').classList.remove('active')}
+
+function copyText(field,id){
+  const p=portfolioData.find(x=>x.id===id);
+  navigator.clipboard.writeText(p[field]).then(()=>showToast());
+}
+
+function renderProfiles(platform){
+  const data=profilesData[platform];
+  const container=document.getElementById('prof-content');
+  container.innerHTML=`
+    <div class="mb-6 glass rounded-xl p-5">
+      <h3 class="text-lg font-bold text-accent-400 mb-3">${data.title} -- Registration Checklist</h3>
+      <div class="grid sm:grid-cols-2 gap-2">${data.checklist.map(c=>`<label class="flex items-center gap-2 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="accent-violet-500 rounded">${c}</label>`).join('')}</div>
+    </div>
+    ${data.sections.map((s,i)=>`
+      <div class="glass rounded-xl mb-4 overflow-hidden" data-searchable>
+        <div class="flex items-center justify-between p-4 cursor-pointer" onclick="toggleSection(this)">
+          <h4 class="font-semibold text-white text-sm">${s.title}</h4>
+          <div class="flex items-center gap-2">
+            <button onclick="event.stopPropagation();copySection('prof-section-${platform}-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">Copy</button>
+            <svg class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </div>
+        <div class="px-4 pb-4 hidden" id="prof-section-${platform}-${i}">
+          <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(s.content)}</pre>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderProposals(){
+  const container=document.getElementById('proposalsList');
+  const filtered=proposalsData.filter(p=>{
+    const typeMatch=currentProposalType==='all'||p.type===currentProposalType;
+    const platMatch=currentProposalPlatform==='all'||p.platforms.includes(currentProposalPlatform);
+    return typeMatch&&platMatch;
+  });
+  container.innerHTML=filtered.length===0?'<p class="text-gray-500 text-sm">No proposals match the selected filters.</p>':filtered.map((p,i)=>`
+    <div class="glass rounded-xl mb-4 overflow-hidden" data-searchable>
+      <div class="flex items-center justify-between p-4 cursor-pointer" onclick="toggleSection(this)">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-0.5 text-[10px] rounded font-medium ${p.type==='chatbot'?'bg-blue-600/20 text-blue-400':p.type==='data'?'bg-green-600/20 text-green-400':p.type==='webapp'?'bg-purple-600/20 text-purple-400':p.type==='automation'?'bg-orange-600/20 text-orange-400':'bg-pink-600/20 text-pink-400'}">${p.type}</span>
+          <h4 class="font-semibold text-white text-sm">${p.title}</h4>
+          <div class="flex gap-1">${p.platforms.map(pl=>`<span class="px-1.5 py-0.5 text-[9px] rounded bg-dark-600 text-gray-500">${pl}</span>`).join('')}</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="event.stopPropagation();copySection('prop-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">Copy</button>
+          <svg class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </div>
+      <div class="px-4 pb-4 hidden" id="prop-${i}">
+        <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(p.content)}</pre>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderQuickReplies(){
+  const grid=document.getElementById('quickRepliesGrid');
+  grid.innerHTML=quickRepliesData.map((q,i)=>`
+    <div class="glass rounded-xl overflow-hidden card-hover" data-searchable>
+      <div class="flex items-center justify-between p-4 cursor-pointer" onclick="toggleSection(this)">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">${q.icon}</span>
+          <div>
+            <span class="text-[10px] text-accent-400 font-medium">${q.cat}</span>
+            <h4 class="font-semibold text-white text-sm">${q.title}</h4>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="event.stopPropagation();copySection('qr-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">Copy</button>
+          <svg class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </div>
+      <div class="px-4 pb-4 hidden" id="qr-${i}">
+        <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(q.content)}</pre>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderServices(){
+  const container=document.getElementById('servicesContent');
+  container.innerHTML=servicesData.map(s=>`
+    <div class="glass rounded-xl mb-6 p-5" data-searchable>
+      <h3 class="text-lg font-bold text-white mb-1">${s.title}</h3>
+      <p class="text-xs text-gray-400 mb-4">${s.subtitle}</p>
+      <div class="overflow-x-auto">
+        <table class="pkg-table">
+          <thead><tr><th class="w-1/4">Item</th><th>${s.packages[0].name}<br><span class="text-accent-400 font-bold">${s.packages[0].price}</span></th><th>${s.packages[1].name}<br><span class="text-accent-400 font-bold">${s.packages[1].price}</span></th><th>${s.packages[2].name}<br><span class="text-accent-400 font-bold">${s.packages[2].price}</span></th></tr></thead>
+          <tbody>${s.packages[0].items.map((item,idx)=>`<tr><td class="text-gray-400">${item}</td><td class="text-gray-300">${s.packages[0].items[idx]}</td><td class="text-gray-300">${s.packages[1].items[idx]||'-'}</td><td class="text-gray-300">${s.packages[2].items[idx]||'-'}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <button onclick="copyServiceTable(this)" class="mt-3 text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1.5 rounded transition">Copy Service Info</button>
+    </div>
+  `).join('');
+}
+
+// ===================== UTILITY FUNCTIONS =====================
+function highlightVars(text){
+  return text.replace(/\[([^\]]+)\]/g,'<span class="var-highlight">[$1]</span>');
+}
+
+function showToast(msg='Copied!'){
+  const t=document.getElementById('copyToast');
+  t.textContent=msg;t.style.display='block';
+  setTimeout(()=>{t.style.display='none'},1500);
+}
+
+function copySection(id){
+  const el=document.getElementById(id);
+  if(el){
+    const text=el.innerText||el.textContent;
+    navigator.clipboard.writeText(text).then(()=>showToast());
+  }
+}
+
+function copyModalContent(){
+  const el=document.getElementById('modalBody');
+  navigator.clipboard.writeText(el.innerText).then(()=>showToast());
+}
+
+function copyServiceTable(btn){
+  const card=btn.closest('[data-searchable]');
+  navigator.clipboard.writeText(card.innerText).then(()=>showToast());
+}
+
+function toggleSection(header){
+  const content=header.nextElementSibling;
+  const arrow=header.querySelector('svg');
+  content.classList.toggle('hidden');
+  if(arrow)arrow.style.transform=content.classList.contains('hidden')?'':'rotate(180deg)';
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('tab-active');b.classList.add('bg-dark-700')});
+  document.getElementById('sec-'+tab).classList.remove('hidden');
+  const btn=document.getElementById('tab-'+tab);
+  btn.classList.add('tab-active');btn.classList.remove('bg-dark-700');
+  if(tab==='portfolio')renderPortfolio();
+  if(tab==='profiles')renderProfiles('kmong');
+  if(tab==='proposals')renderProposals();
+  if(tab==='quickreplies')renderQuickReplies();
+  if(tab==='services')renderServices();
+}
+
+function switchSubTab(prefix,sub){
+  document.querySelectorAll('.sub-tab').forEach(b=>{b.classList.remove('sub-tab-active');b.classList.add('border-transparent','text-gray-400');b.classList.remove('border-accent-500','text-accent-400')});
+  const btn=document.getElementById(prefix+'-'+sub);
+  btn.classList.add('sub-tab-active','border-accent-500','text-accent-400');
+  btn.classList.remove('border-transparent','text-gray-400');
+  if(prefix==='prof')renderProfiles(sub);
+}
+
+function toggleLang(lang){
+  currentLang=lang;
+  document.getElementById('lang-ko').className='px-3 py-1 text-xs rounded-lg font-medium '+(lang==='ko'?'bg-accent-600 text-white':'bg-dark-700 text-gray-400');
+  document.getElementById('lang-en').className='px-3 py-1 text-xs rounded-lg font-medium '+(lang==='en'?'bg-accent-600 text-white':'bg-dark-700 text-gray-400');
+  renderPortfolio();
+}
+
+function filterProposals(type){
+  currentProposalType=type;
+  document.querySelectorAll('.prop-type-btn').forEach(b=>{b.className='prop-type-btn px-3 py-1 text-xs rounded-lg font-medium '+(b.dataset.type===type?'bg-accent-600 text-white':'bg-dark-700 text-gray-400')});
+  renderProposals();
+}
+
+function filterProposalsPlatform(plat){
+  currentProposalPlatform=plat;
+  document.querySelectorAll('.prop-plat-btn').forEach(b=>{b.className='prop-plat-btn px-3 py-1 text-xs rounded-lg font-medium '+(b.dataset.plat===plat?'bg-accent-600 text-white':'bg-dark-700 text-gray-400')});
+  renderProposals();
+}
+
+function applyVariables(){
+  const name=document.getElementById('varName').value;
+  const client=document.getElementById('varClient').value;
+  const project=document.getElementById('varProject').value;
+  document.querySelectorAll('.var-highlight').forEach(el=>{
+    let t=el.textContent;
+    if(name&&(t.includes('[Name]')||t.includes('[이름]')))el.textContent=name;
+    if(client&&(t.includes('[Client Name]')||t.includes('[의뢰인명]')||t.includes('[Client]')))el.textContent=client;
+    if(project&&(t.includes('[Project Name]')||t.includes('[프로젝트명]')||t.includes('[Project]')))el.textContent=project;
+    if(el.textContent!==t){el.style.background='rgba(34,197,94,0.3)';el.style.borderColor='#22c55e';el.style.color='#86efac'}
+  });
+  showToast('Variables applied!');
+}
+
+function handleSearch(query){
+  if(!query){document.querySelectorAll('[data-searchable]').forEach(el=>el.style.display='');return}
+  const q=query.toLowerCase();
+  document.querySelectorAll('[data-searchable]').forEach(el=>{
+    const text=el.textContent.toLowerCase();
+    el.style.display=text.includes(q)?'':'none';
+  });
+}
+
+// ===================== INIT =====================
+renderPortfolio();
+</script>
+</body>
+</html>

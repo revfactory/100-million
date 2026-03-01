@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth dark" style="background:#000">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1억원 수익 실행 시스템 | 통합 대시보드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', system-ui, sans-serif; }
+        html { background: #000000 !important; }
+        body { background: #000000 !important; color: #e2e8f0; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(16px); border: 1px solid rgba(148, 163, 184, 0.1); }
+        .glass-strong { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); border: 1px solid rgba(148, 163, 184, 0.15); }
+        .glow-blue { box-shadow: 0 0 30px rgba(59, 130, 246, 0.15); }
+        .glow-emerald { box-shadow: 0 0 30px rgba(16, 185, 129, 0.15); }
+        .glow-purple { box-shadow: 0 0 30px rgba(139, 92, 246, 0.15); }
+        .glow-amber { box-shadow: 0 0 30px rgba(245, 158, 11, 0.15); }
+        .glow-rose { box-shadow: 0 0 30px rgba(244, 63, 94, 0.15); }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-4px); }
+        .pipeline-tab { transition: all 0.2s; }
+        .pipeline-tab.active { border-bottom: 3px solid; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .progress-fill { transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .pulse-dot { animation: pulse-dot 2s infinite; }
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .timeline-line { background: linear-gradient(180deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        .checklist-item input:checked + span { text-decoration: line-through; color: #64748b; }
+        .search-input:focus { box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); }
+        @media (max-width: 768px) {
+            .kpi-grid { grid-template-columns: 1fr !important; }
+            .tab-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        }
+        .bg-grid {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .hero-gradient {
+            background: #000000;
+            background-image: radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 20% 80%, rgba(244, 63, 94, 0.03) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-grid hero-gradient min-h-screen" style="background-color:#000 !important">
+
+<!-- ==================== HEADER ==================== -->
+<header class="sticky top-0 z-50 glass-strong border-b border-slate-700/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight">
+                    <span class="gradient-text">1억원 수익 실행 시스템</span>
+                </h1>
+                <p class="text-slate-400 text-sm mt-1">2026.03.02 | 5대 파이프라인 통합 대시보드</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <div class="text-xs text-slate-500 uppercase tracking-wider">목표 금액</div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">&#8361;100,000,000</div>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-4">
+            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+                <span>전체 준비 진행률</span>
+                <span class="text-blue-400 font-semibold">100% 완료</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div class="progress-fill h-full rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" style="width: 0%" id="mainProgress"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ==================== NAV ==================== -->
+<nav class="sticky top-[140px] sm:top-[132px] z-40 glass border-b border-slate-700/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex gap-1 overflow-x-auto py-2 tab-scroll" id="sectionNav">
+            <a href="#kpi" class="px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-700/50 whitespace-nowrap transition-colors">KPI</a>
+            <a href="#pipelines" class="px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-700/50 whitespace-nowrap transition-colors">파이프라인</a>
+            <a href="#assets" class="px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-700/50 whitespace-nowrap transition-colors">산출물</a>
+            <a href="#checklist" class="px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-700/50 whitespace-nowrap transition-colors">체크리스트</a>
+            <a href="#timeline" class="px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white rounded-lg hover:bg-slate-700/50 whitespace-nowrap transition-colors">타임라인</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+<!-- ==================== DONUT CHART ==================== -->
+<section class="fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 flex flex-col items-center justify-center">
+            <canvas id="goalChart" width="220" height="220"></canvas>
+            <p class="text-sm text-slate-400 mt-3">파이프라인별 목표 배분</p>
+        </div>
+        <div class="lg:col-span-2 glass rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-white mb-4">파이프라인 수익 목표 구성</h3>
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-blue-500 flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm"><span class="text-slate-300">AI SaaS (MeetingDocs)</span><span class="text-white font-semibold">&#8361;30,000,000</span></div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full mt-1"><div class="h-full bg-blue-500 rounded-full" style="width:30%"></div></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-emerald-500 flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm"><span class="text-slate-300">AI 컨설팅</span><span class="text-white font-semibold">&#8361;30,000,000</span></div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full mt-1"><div class="h-full bg-emerald-500 rounded-full" style="width:30%"></div></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-purple-500 flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm"><span class="text-slate-300">B2B 솔루션 제안</span><span class="text-white font-semibold">&#8361;20,000,000</span></div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full mt-1"><div class="h-full bg-purple-500 rounded-full" style="width:20%"></div></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-amber-500 flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm"><span class="text-slate-300">디지털 제품</span><span class="text-white font-semibold">&#8361;10,000,000</span></div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full mt-1"><div class="h-full bg-amber-500 rounded-full" style="width:10%"></div></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-rose-500 flex-shrink-0"></div>
+                    <div class="flex-1">
+                        <div class="flex justify-between text-sm"><span class="text-slate-300">기술 외주</span><span class="text-white font-semibold">&#8361;10,000,000</span></div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full mt-1"><div class="h-full bg-rose-500 rounded-full" style="width:10%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== KPI CARDS ==================== -->
+<section id="kpi" class="fade-in">
+    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        5대 파이프라인 KPI
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 kpi-grid" style="grid-template-columns: repeat(5, 1fr);">
+        <!-- Pipeline 1 -->
+        <div class="glass rounded-2xl p-5 card-hover glow-blue border-t-2 border-blue-500">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-blue-400 bg-blue-500/10 px-2 py-1 rounded-full">P1</span>
+                <span class="flex items-center gap-1 text-xs font-medium text-green-400">
+                    <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span> 라이브
+                </span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">AI SaaS</h3>
+            <p class="text-xs text-slate-400 mb-3">MeetingDocs AI</p>
+            <div class="text-lg font-black text-blue-400">&#8361;30,000,000</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2">
+                <div class="h-full bg-blue-500 rounded-full" style="width:100%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">준비 100%</p>
+        </div>
+        <!-- Pipeline 2 -->
+        <div class="glass rounded-2xl p-5 card-hover glow-emerald border-t-2 border-emerald-500">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full">P2</span>
+                <span class="flex items-center gap-1 text-xs font-medium text-emerald-400">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full pulse-dot"></span> 아웃리치 준비 완료
+                </span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">AI 컨설팅</h3>
+            <p class="text-xs text-slate-400 mb-3">에이전틱 AI 컨설팅</p>
+            <div class="text-lg font-black text-emerald-400">&#8361;30,000,000</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2">
+                <div class="h-full bg-emerald-500 rounded-full" style="width:100%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">준비 100%</p>
+        </div>
+        <!-- Pipeline 3 -->
+        <div class="glass rounded-2xl p-5 card-hover glow-purple border-t-2 border-purple-500">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-purple-400 bg-purple-500/10 px-2 py-1 rounded-full">P3</span>
+                <span class="flex items-center gap-1 text-xs font-medium text-purple-400">
+                    <span class="w-2 h-2 bg-purple-400 rounded-full pulse-dot"></span> 제안서 완료
+                </span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">B2B 제안</h3>
+            <p class="text-xs text-slate-400 mb-3">AI 솔루션 B2B</p>
+            <div class="text-lg font-black text-purple-400">&#8361;20,000,000</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2">
+                <div class="h-full bg-purple-500 rounded-full" style="width:100%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">준비 100%</p>
+        </div>
+        <!-- Pipeline 4 -->
+        <div class="glass rounded-2xl p-5 card-hover glow-amber border-t-2 border-amber-500">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-1 rounded-full">P4</span>
+                <span class="flex items-center gap-1 text-xs font-medium text-amber-400">
+                    <span class="w-2 h-2 bg-amber-400 rounded-full pulse-dot"></span> 콘텐츠 완료
+                </span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">디지털 제품</h3>
+            <p class="text-xs text-slate-400 mb-3">AI 프롬프트 바이블</p>
+            <div class="text-lg font-black text-amber-400">&#8361;10,000,000</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2">
+                <div class="h-full bg-amber-500 rounded-full" style="width:100%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">준비 100%</p>
+        </div>
+        <!-- Pipeline 5 -->
+        <div class="glass rounded-2xl p-5 card-hover glow-rose border-t-2 border-rose-500">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold text-rose-400 bg-rose-500/10 px-2 py-1 rounded-full">P5</span>
+                <span class="flex items-center gap-1 text-xs font-medium text-rose-400">
+                    <span class="w-2 h-2 bg-rose-400 rounded-full pulse-dot"></span> 프로필 완료
+                </span>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-1">기술 외주</h3>
+            <p class="text-xs text-slate-400 mb-3">프리랜서 플랫폼</p>
+            <div class="text-lg font-black text-rose-400">&#8361;10,000,000</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2">
+                <div class="h-full bg-rose-500 rounded-full" style="width:100%"></div>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">준비 100%</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PIPELINE DETAILS (TABS) ==================== -->
+<section id="pipelines" class="fade-in">
+    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        파이프라인 상세
+    </h2>
+
+    <!-- Tab Navigation -->
+    <div class="flex gap-1 mb-6 overflow-x-auto tab-scroll pb-2">
+        <button onclick="switchTab(1)" id="tab-1" class="pipeline-tab active px-4 py-2.5 text-sm font-semibold rounded-xl whitespace-nowrap transition-all bg-blue-500/10 text-blue-400 border-blue-400">
+            P1: AI SaaS
+        </button>
+        <button onclick="switchTab(2)" id="tab-2" class="pipeline-tab px-4 py-2.5 text-sm font-semibold rounded-xl whitespace-nowrap transition-all text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10">
+            P2: AI 컨설팅
+        </button>
+        <button onclick="switchTab(3)" id="tab-3" class="pipeline-tab px-4 py-2.5 text-sm font-semibold rounded-xl whitespace-nowrap transition-all text-slate-400 hover:text-purple-400 hover:bg-purple-500/10">
+            P3: B2B 솔루션
+        </button>
+        <button onclick="switchTab(4)" id="tab-4" class="pipeline-tab px-4 py-2.5 text-sm font-semibold rounded-xl whitespace-nowrap transition-all text-slate-400 hover:text-amber-400 hover:bg-amber-500/10">
+            P4: 디지털 제품
+        </button>
+        <button onclick="switchTab(5)" id="tab-5" class="pipeline-tab px-4 py-2.5 text-sm font-semibold rounded-xl whitespace-nowrap transition-all text-slate-400 hover:text-rose-400 hover:bg-rose-500/10">
+            P5: 기술 외주
+        </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="glass rounded-2xl overflow-hidden">
+
+        <!-- P1: AI SaaS -->
+        <div id="panel-1" class="tab-panel p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-2xl font-black text-white">MeetingDocs AI</h3>
+                    <p class="text-slate-400 mt-1">회의록 &rarr; 컴플라이언스 문서 30초 자동 변환</p>
+                </div>
+                <a href="https://meetingdocs.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition-colors text-sm flex-shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    라이브 사이트 열기
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-slate-800/50 rounded-xl p-4">
+                    <div class="text-xs text-slate-500 mb-1">점수</div>
+                    <div class="text-lg font-bold text-blue-400">23/25</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4">
+                    <div class="text-xs text-slate-500 mb-1">가격</div>
+                    <div class="text-sm font-bold text-white">무료(3회) / 프로 &#8361;29,000/월</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4">
+                    <div class="text-xs text-slate-500 mb-1">팀 요금</div>
+                    <div class="text-sm font-bold text-white">&#8361;19,000/인/월</div>
+                </div>
+            </div>
+            <h4 class="text-sm font-bold text-slate-300 mb-3">핵심 기능</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
+                <div class="flex items-center gap-2 text-sm text-slate-300">
+                    <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    데모 모드 (즉시 체험)
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300">
+                    <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    마크다운 렌더링
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300">
+                    <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Stripe 결제 시스템
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300">
+                    <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    Vercel 배포 완료
+                </div>
+            </div>
+            <h4 class="text-sm font-bold text-slate-300 mb-3">다음 액션</h4>
+            <div class="space-y-2">
+                <div class="flex items-center gap-2 text-sm text-amber-300">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+                    Vercel에 OPENAI_API_KEY 환경변수 설정
+                </div>
+                <div class="flex items-center gap-2 text-sm text-amber-300">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+                    Stripe 키 설정 &rarr; 실결제 활성화
+                </div>
+                <div class="flex items-center gap-2 text-sm text-amber-300">
+                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+                    마케팅 캠페인 시작
+                </div>
+            </div>
+        </div>
+
+        <!-- P2: AI 컨설팅 -->
+        <div id="panel-2" class="tab-panel hidden p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-2xl font-black text-white">AI 컨설팅 &amp; 개발 수주</h3>
+                    <p class="text-slate-400 mt-1">에이전틱 AI 컨설팅 서비스 &mdash; 아웃리치 자료 완비</p>
+                </div>
+                <div class="flex gap-2 flex-shrink-0 flex-wrap">
+                    <a href="outreach-hub.html" class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-colors text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        아웃리치 허브 열기
+                    </a>
+                    <a href="consulting-landing.html" class="inline-flex items-center gap-2 px-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl transition-colors text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        랜딩페이지 열기
+                    </a>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">산출물 목록 (총 8종)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">이메일 템플릿 5종</div>
+                        <div class="text-xs text-slate-400">금융/제조/유통/헬스케어/IT 업종별</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">DM 템플릿 5종</div>
+                        <div class="text-xs text-slate-400">업종별 맞춤 콜드 DM</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">통합 이메일 3종 + 후속 9통</div>
+                        <div class="text-xs text-slate-400">초기 + 팔로업 시퀀스</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">링크드인 DM 5종</div>
+                        <div class="text-xs text-slate-400">의사결정자 타겟 메시지</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">카카오톡 메시지 2종</div>
+                        <div class="text-xs text-slate-400">국내 메신저 아웃리치</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">서비스 소개서</div>
+                        <div class="text-xs text-slate-400">브로슈어 형식</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">패키지 상세 소개서</div>
+                        <div class="text-xs text-slate-400">A/B/C 3종 패키지</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-white">컨설팅 랜딩페이지</div>
+                        <div class="text-xs text-slate-400">consulting-landing.html</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- P3: B2B 솔루션 -->
+        <div id="panel-3" class="tab-panel hidden p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-2xl font-black text-white">B2B AI 솔루션 제안</h3>
+                    <p class="text-slate-400 mt-1">5대 산업별 맞춤 제안서 + 솔루션별 1-Pager</p>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">산업별 상세 제안서 5종</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+                <div class="bg-slate-800/50 rounded-xl p-4 border-l-4 border-purple-500">
+                    <div class="text-sm font-bold text-white mb-1">금융 산업</div>
+                    <div class="text-xs text-slate-400 mb-2">AI 고객 서비스 챗봇</div>
+                    <div class="text-xs font-semibold text-green-400">ROI: 1,237%</div>
+                    <div class="text-xs text-slate-500">finance-proposal.md</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 border-l-4 border-purple-500">
+                    <div class="text-sm font-bold text-white mb-1">제조 산업</div>
+                    <div class="text-xs text-slate-400 mb-2">AI 데이터 분석 대시보드</div>
+                    <div class="text-xs font-semibold text-green-400">ROI: 174%</div>
+                    <div class="text-xs text-slate-500">manufacturing-proposal.md</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 border-l-4 border-purple-500">
+                    <div class="text-sm font-bold text-white mb-1">유통/이커머스</div>
+                    <div class="text-xs text-slate-400 mb-2">AI 콘텐츠 생성 시스템</div>
+                    <div class="text-xs font-semibold text-green-400">ROI: 472%</div>
+                    <div class="text-xs text-slate-500">retail-proposal.md</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 border-l-4 border-purple-500">
+                    <div class="text-sm font-bold text-white mb-1">헬스케어</div>
+                    <div class="text-xs text-slate-400 mb-2">AI 문서/계약서 분석</div>
+                    <div class="text-xs font-semibold text-green-400">ROI: 131%</div>
+                    <div class="text-xs text-slate-500">healthcare-proposal.md</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 border-l-4 border-purple-500">
+                    <div class="text-sm font-bold text-white mb-1">교육</div>
+                    <div class="text-xs text-slate-400 mb-2">AI 업무 자동화 에이전트</div>
+                    <div class="text-xs font-semibold text-green-400">ROI: 125%</div>
+                    <div class="text-xs text-slate-500">education-proposal.md</div>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">솔루션별 1-Pager 5종</h4>
+            <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-3 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-purple-400 font-mono text-xs">01</span>
+                    <span>AI 고객 서비스 챗봇 &mdash; 금융사 타겟</span>
+                    <span class="ml-auto text-xs text-green-400">200~1,000만 원/월</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-purple-400 font-mono text-xs">02</span>
+                    <span>AI 문서/계약서 분석 &mdash; 법무 타겟</span>
+                    <span class="ml-auto text-xs text-green-400">300~2,000만 원/월</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-purple-400 font-mono text-xs">03</span>
+                    <span>AI 데이터 분석 대시보드 &mdash; 제조 타겟</span>
+                    <span class="ml-auto text-xs text-green-400">300~3,000만 원/월</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-purple-400 font-mono text-xs">04</span>
+                    <span>AI 업무 자동화 에이전트 &mdash; 중견기업 타겟</span>
+                    <span class="ml-auto text-xs text-green-400">200~2,000만 원/월</span>
+                </div>
+                <div class="flex items-center gap-3 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-purple-400 font-mono text-xs">05</span>
+                    <span>AI 콘텐츠 생성 시스템 &mdash; 유통/이커머스 타겟</span>
+                    <span class="ml-auto text-xs text-green-400">100~1,000만 원/월</span>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">Executive Summary</h4>
+            <div class="bg-slate-800/50 rounded-xl p-4">
+                <p class="text-sm text-slate-300">한국 AI 시장 $7.17B &rarr; $53.87B (CAGR 33.4%) 급성장. 중소기업 AI 도입률 4% &mdash; 거대한 미개척 시장. 정부 2026년 AI 예산 $12.3B 편성.</p>
+                <div class="text-xs text-slate-500 mt-2">b2b-executive-summary.md</div>
+            </div>
+        </div>
+
+        <!-- P4: 디지털 제품 -->
+        <div id="panel-4" class="tab-panel hidden p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-2xl font-black text-white">AI 프롬프트 바이블 2026</h3>
+                    <p class="text-slate-400 mt-1">비전문가를 위한 ChatGPT/Claude 완벽 활용 가이드</p>
+                </div>
+                <a href="prompt-bible-landing.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-semibold rounded-xl transition-colors text-sm flex-shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg>
+                    판매 페이지 열기
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-3xl font-black text-amber-400">105</div>
+                    <div class="text-xs text-slate-400 mt-1">총 프롬프트 수</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-3xl font-black text-amber-400">6</div>
+                    <div class="text-xs text-slate-400 mt-1">카테고리</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-3xl font-black text-amber-400">8</div>
+                    <div class="text-xs text-slate-400 mt-1">챕터 파일</div>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">카테고리별 프롬프트 수</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-white">비즈니스/마케팅</div>
+                        <div class="text-xs text-slate-500">business-prompts.md</div>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400">20</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-white">개발자</div>
+                        <div class="text-xs text-slate-500">developer-prompts.md</div>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400">20</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-white">크리에이터</div>
+                        <div class="text-xs text-slate-500">creator-prompts.md</div>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400">15</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-white">데이터 분석</div>
+                        <div class="text-xs text-slate-500">data-prompts.md</div>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400">15</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-white">교육/학습</div>
+                        <div class="text-xs text-slate-500">education-prompts.md</div>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400">15</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-white">생산성/자동화</div>
+                        <div class="text-xs text-slate-500">productivity-prompts.md</div>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400">20</div>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">파일 목록</h4>
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">01</span>
+                    <span class="text-slate-300">intro.md</span>
+                    <span class="ml-auto text-xs text-slate-500">도입부 &amp; 프레임워크</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">02</span>
+                    <span class="text-slate-300">business-prompts.md</span>
+                    <span class="ml-auto text-xs text-slate-500">비즈니스/마케팅</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">03</span>
+                    <span class="text-slate-300">developer-prompts.md</span>
+                    <span class="ml-auto text-xs text-slate-500">개발자 프롬프트</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">04</span>
+                    <span class="text-slate-300">creator-prompts.md</span>
+                    <span class="ml-auto text-xs text-slate-500">크리에이터 프롬프트</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">05</span>
+                    <span class="text-slate-300">data-prompts.md</span>
+                    <span class="ml-auto text-xs text-slate-500">데이터 분석</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">06</span>
+                    <span class="text-slate-300">education-prompts.md</span>
+                    <span class="ml-auto text-xs text-slate-500">교육/학습</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">07</span>
+                    <span class="text-slate-300">productivity-prompts.md</span>
+                    <span class="ml-auto text-xs text-slate-500">생산성/자동화</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm bg-slate-800/30 rounded-lg px-4 py-2">
+                    <span class="text-amber-400 font-mono text-xs w-6">08</span>
+                    <span class="text-slate-300">appendix.md</span>
+                    <span class="ml-auto text-xs text-slate-500">부록 &amp; 참고자료</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- P5: 기술 외주 -->
+        <div id="panel-5" class="tab-panel hidden p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-2xl font-black text-white">기술 외주 수주</h3>
+                    <p class="text-slate-400 mt-1">4대 프리랜서 플랫폼 동시 공략</p>
+                </div>
+                <a href="freelance-hub.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-semibold rounded-xl transition-colors text-sm flex-shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    프리랜서 허브 열기
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-2xl font-black text-rose-400">4</div>
+                    <div class="text-xs text-slate-400 mt-1">플랫폼 프로필</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-2xl font-black text-rose-400">8</div>
+                    <div class="text-xs text-slate-400 mt-1">제안서 템플릿</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-2xl font-black text-rose-400">5</div>
+                    <div class="text-xs text-slate-400 mt-1">포트폴리오</div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 text-center">
+                    <div class="text-2xl font-black text-rose-400">10</div>
+                    <div class="text-xs text-slate-400 mt-1">빠른 응답</div>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">플랫폼 프로필</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 font-bold text-sm">KM</div>
+                    <div>
+                        <div class="text-sm font-bold text-white">크몽</div>
+                        <div class="text-xs text-slate-400">kmong-profile.md</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 font-bold text-sm">SG</div>
+                    <div>
+                        <div class="text-sm font-bold text-white">숨고</div>
+                        <div class="text-xs text-slate-400">soomgo-profile.md</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 font-bold text-sm">UW</div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Upwork</div>
+                        <div class="text-xs text-slate-400">upwork-profile.md</div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-rose-500/20 rounded-xl flex items-center justify-center text-rose-400 font-bold text-sm">WK</div>
+                    <div>
+                        <div class="text-sm font-bold text-white">위시켓</div>
+                        <div class="text-xs text-slate-400">wishket-profile.md</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">제안서 템플릿 8종</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">01</span> AI 챗봇 개발 제안서
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">02</span> 데이터 분석 제안서
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">03</span> 웹앱 개발 제안서
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">04</span> 업무 자동화 제안서
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">05</span> AI 컨설팅 제안서
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">06</span> 크몽 서비스 등록용
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">07</span> Upwork 제안서
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">08</span> 범용 프리랜서 제안서
+                </div>
+            </div>
+
+            <h4 class="text-sm font-bold text-slate-300 mb-3">포트폴리오 5종</h4>
+            <div class="space-y-2">
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">01</span> AI 고객 상담 챗봇 시스템
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">02</span> 데이터 분석 자동화 플랫폼
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">03</span> SaaS 웹 애플리케이션
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">04</span> 업무 자동화 RPA 시스템
+                </div>
+                <div class="flex items-center gap-2 text-sm text-slate-300 bg-slate-800/30 rounded-lg px-4 py-2.5">
+                    <span class="text-rose-400 font-mono text-xs">05</span> AI 컨설팅 프로젝트
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==================== ASSETS TABLE ==================== -->
+<section id="assets" class="fade-in">
+    <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+        산출물 총괄 (<span id="assetCount">0</span>개 파일)
+    </h2>
+
+    <!-- Search & Filter -->
+    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="assetSearch" placeholder="파일명 또는 설명 검색..." class="search-input w-full bg-slate-800/80 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+        </div>
+        <select id="assetFilter" class="bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors">
+            <option value="all">전체 파이프라인</option>
+            <option value="P1">P1: AI SaaS</option>
+            <option value="P2">P2: AI 컨설팅</option>
+            <option value="P3">P3: B2B 솔루션</option>
+            <option value="P4">P4: 디지털 제품</option>
+            <option value="P5">P5: 기술 외주</option>
+        </select>
+    </div>
+
+    <div class="glass rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-slate-800/80 border-b border-slate-700">
+                        <th class="text-left px-4 py-3 text-xs font-bold text-slate-400 uppercase tracking-wider">파일명</th>
+                        <th class="text-left px-4 py-3 text-xs font-bold text-slate-400 uppercase tracking-wider">파이프라인</th>
+                        <th class="text-left px-4 py-3 text-xs font-bold text-slate-400 uppercase tracking-wider hidden sm:table-cell">유형</th>
+                        <th class="text-left px-4 py-3 text-xs font-bold text-slate-400 uppercase tracking-wider">설명</th>
+                    </tr>
+                </thead>
+                <tbody id="assetTableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CHECKLIST ==================== -->
+<section id="checklist" class="fade-in">
+    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        즉시 실행 체크리스트
+        <span id="checkProgress" class="text-sm font-normal text-slate-400 ml-2">(0/10)</span>
+    </h2>
+
+    <div class="glass rounded-2xl p-6 sm:p-8">
+        <div class="space-y-3" id="checklistContainer">
+            <!-- Checklist items will be injected by JS -->
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-700">
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-slate-400">완료율</span>
+                <span id="checkPercent" class="text-sm font-bold text-blue-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full mt-2">
+                <div id="checkBar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-500" style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TIMELINE ==================== -->
+<section id="timeline" class="fade-in">
+    <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+        <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        실행 타임라인 &mdash; 2026.03.02
+    </h2>
+
+    <div class="glass rounded-2xl p-6 sm:p-8">
+        <div class="relative">
+            <!-- Vertical Line -->
+            <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-0.5 timeline-line"></div>
+
+            <!-- Timeline Events -->
+            <div class="space-y-8">
+                <!-- Phase 1 -->
+                <div class="relative pl-12 sm:pl-16">
+                    <div class="absolute left-2 sm:left-4 top-1 w-5 h-5 rounded-full bg-blue-500 border-4 border-slate-900 z-10"></div>
+                    <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-bold text-blue-400 bg-blue-500/20 px-2 py-0.5 rounded-full">Phase 1</span>
+                            <span class="text-xs text-slate-500">09:00 - 09:30</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">전략 수립</h4>
+                        <p class="text-xs text-slate-400">5대 파이프라인 전략 확정 / MeetingDocs AI SaaS 아이디어 선정 (23/25점) / pipeline-status.json 생성 / 목표 금액 1억원 배분 완료</p>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative pl-12 sm:pl-16">
+                    <div class="absolute left-2 sm:left-4 top-1 w-5 h-5 rounded-full bg-purple-500 border-4 border-slate-900 z-10"></div>
+                    <div class="bg-purple-500/10 border border-purple-500/20 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-bold text-purple-400 bg-purple-500/20 px-2 py-0.5 rounded-full">Phase 2</span>
+                            <span class="text-xs text-slate-500">09:30 - 14:00</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">콘텐츠 제작</h4>
+                        <ul class="text-xs text-slate-400 space-y-1 mt-2">
+                            <li>- 아웃리치 이메일/DM 템플릿 (5업종 x 이메일+DM)</li>
+                            <li>- 통합 이메일 3종 + 후속 시퀀스 9통</li>
+                            <li>- 링크드인 DM 5종 + 카카오톡 2종</li>
+                            <li>- B2B 제안서 5산업 + 1-Pager 5종 + Executive Summary</li>
+                            <li>- 프리랜서 프로필 4개 + 제안서 8종 + 포트폴리오 5개 + 빠른 응답 10종</li>
+                            <li>- AI 프롬프트 바이블 105개 프롬프트 (6카테고리, 8챕터)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="relative pl-12 sm:pl-16">
+                    <div class="absolute left-2 sm:left-4 top-1 w-5 h-5 rounded-full bg-emerald-500 border-4 border-slate-900 z-10"></div>
+                    <div class="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded-full">Phase 3</span>
+                            <span class="text-xs text-slate-500">14:00 - 16:00</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">배포 / 런칭</h4>
+                        <ul class="text-xs text-slate-400 space-y-1 mt-2">
+                            <li>- MeetingDocs AI &rarr; Vercel 라이브 배포 완료</li>
+                            <li>- 컨설팅 랜딩페이지 (consulting-landing.html) 완성</li>
+                            <li>- 프롬프트 바이블 판매 페이지 (prompt-bible-landing.html) 완성</li>
+                            <li>- 서비스 소개서 / 패키지 상세 문서 완성</li>
+                            <li>- 통합 대시보드 구축</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="relative pl-12 sm:pl-16">
+                    <div class="absolute left-2 sm:left-4 top-1 w-5 h-5 rounded-full bg-amber-500 border-4 border-slate-900 z-10"></div>
+                    <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-bold text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-full">Phase 4</span>
+                            <span class="text-xs text-slate-500">16:00 ~</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">아웃리치 시작</h4>
+                        <ul class="text-xs text-slate-400 space-y-1 mt-2">
+                            <li>- 이메일 아웃리치 발송 시작 (5업종 타겟)</li>
+                            <li>- 링크드인 DM 발송 시작</li>
+                            <li>- 크몽/숨고/Upwork/위시켓 프로필 등록</li>
+                            <li>- Gumroad 프롬프트 바이블 등록</li>
+                            <li>- Stripe/API 키 설정으로 실결제 활성화</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Completion -->
+                <div class="relative pl-12 sm:pl-16">
+                    <div class="absolute left-2 sm:left-4 top-1 w-5 h-5 rounded-full bg-rose-500 border-4 border-slate-900 z-10 pulse-dot"></div>
+                    <div class="bg-gradient-to-r from-rose-500/10 to-purple-500/10 border border-rose-500/20 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xs font-bold text-rose-400 bg-rose-500/20 px-2 py-0.5 rounded-full">NOW</span>
+                            <span class="text-xs text-slate-500">현재 시점</span>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">모든 준비 완료 &mdash; 실행 대기</h4>
+                        <p class="text-xs text-slate-400">5대 파이프라인의 모든 산출물이 완성되었습니다. 체크리스트 항목을 순서대로 실행하면 수익화가 시작됩니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="text-center py-8 mt-8 border-t border-slate-800">
+    <p class="text-sm text-slate-500">1억원 수익 실행 시스템 &mdash; 2026.03.02 &mdash; 5대 파이프라인 통합 대시보드</p>
+    <p class="text-xs text-slate-600 mt-1">Built with AI-powered multi-pipeline execution system</p>
+</footer>
+
+</main>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ===== ASSETS DATA =====
+const assets = [
+    // P1: AI SaaS
+    { file: 'pipeline-1-saas-plan.md', pipeline: 'P1', type: '전략', desc: 'AI SaaS (MeetingDocs) 전략 수립 문서' },
+    { file: 'meetingdocs.vercel.app', pipeline: 'P1', type: '라이브', desc: 'MeetingDocs AI 웹 서비스 (배포 완료)' },
+
+    // P2: AI 컨설팅
+    { file: 'pipeline-2-consulting-plan.md', pipeline: 'P2', type: '전략', desc: 'AI 컨설팅 전략 수립 문서' },
+    { file: 'consulting-outreach/finance-email.md', pipeline: 'P2', type: '이메일', desc: '금융 업종 아웃리치 이메일 템플릿' },
+    { file: 'consulting-outreach/manufacturing-email.md', pipeline: 'P2', type: '이메일', desc: '제조 업종 아웃리치 이메일 템플릿' },
+    { file: 'consulting-outreach/retail-email.md', pipeline: 'P2', type: '이메일', desc: '유통 업종 아웃리치 이메일 템플릿' },
+    { file: 'consulting-outreach/healthcare-email.md', pipeline: 'P2', type: '이메일', desc: '헬스케어 업종 아웃리치 이메일 템플릿' },
+    { file: 'consulting-outreach/it-tech-email.md', pipeline: 'P2', type: '이메일', desc: 'IT/테크 업종 아웃리치 이메일 템플릿' },
+    { file: 'consulting-outreach/finance-dm.md', pipeline: 'P2', type: 'DM', desc: '금융 업종 DM 템플릿' },
+    { file: 'consulting-outreach/manufacturing-dm.md', pipeline: 'P2', type: 'DM', desc: '제조 업종 DM 템플릿' },
+    { file: 'consulting-outreach/retail-dm.md', pipeline: 'P2', type: 'DM', desc: '유통 업종 DM 템플릿' },
+    { file: 'consulting-outreach/healthcare-dm.md', pipeline: 'P2', type: 'DM', desc: '헬스케어 업종 DM 템플릿' },
+    { file: 'consulting-outreach/it-tech-dm.md', pipeline: 'P2', type: 'DM', desc: 'IT/테크 업종 DM 템플릿' },
+    { file: 'outreach-emails.md', pipeline: 'P2', type: '이메일', desc: '통합 이메일 3종 + 후속 시퀀스 9통' },
+    { file: 'outreach-linkedin.md', pipeline: 'P2', type: 'DM', desc: '링크드인 DM 템플릿 5종' },
+    { file: 'outreach-kakao.md', pipeline: 'P2', type: 'DM', desc: '카카오톡 메시지 템플릿 2종' },
+    { file: 'consulting-outreach/service-brochure.md', pipeline: 'P2', type: '소개서', desc: 'AI 컨설팅 서비스 소개서 (브로슈어)' },
+    { file: 'consulting-packages.md', pipeline: 'P2', type: '소개서', desc: '컨설팅 패키지 상세 (A/B/C)' },
+    { file: 'consulting-landing.html', pipeline: 'P2', type: '웹페이지', desc: '컨설팅 서비스 랜딩페이지' },
+
+    // P3: B2B 솔루션
+    { file: 'pipeline-3-b2b-plan.md', pipeline: 'P3', type: '전략', desc: 'B2B AI 솔루션 전략 수립 문서' },
+    { file: 'b2b-proposals/finance-proposal.md', pipeline: 'P3', type: '제안서', desc: '금융 산업 AI 솔루션 상세 제안서' },
+    { file: 'b2b-proposals/manufacturing-proposal.md', pipeline: 'P3', type: '제안서', desc: '제조 산업 AI 솔루션 상세 제안서' },
+    { file: 'b2b-proposals/retail-proposal.md', pipeline: 'P3', type: '제안서', desc: '유통/이커머스 AI 솔루션 상세 제안서' },
+    { file: 'b2b-proposals/healthcare-proposal.md', pipeline: 'P3', type: '제안서', desc: '헬스케어 AI 솔루션 상세 제안서' },
+    { file: 'b2b-proposals/education-proposal.md', pipeline: 'P3', type: '제안서', desc: '교육 산업 AI 솔루션 상세 제안서' },
+    { file: 'b2b-proposals.md', pipeline: 'P3', type: '1-Pager', desc: '솔루션별 1-Pager 제안서 5종' },
+    { file: 'b2b-executive-summary.md', pipeline: 'P3', type: '요약', desc: 'B2B AI 솔루션 Executive Summary' },
+
+    // P4: 디지털 제품
+    { file: 'pipeline-4-digital-plan.md', pipeline: 'P4', type: '전략', desc: '디지털 제품 전략 수립 문서' },
+    { file: 'prompt-bible/intro.md', pipeline: 'P4', type: '콘텐츠', desc: 'AI 프롬프트 바이블 - 도입부' },
+    { file: 'prompt-bible/business-prompts.md', pipeline: 'P4', type: '콘텐츠', desc: '비즈니스/마케팅 프롬프트 20개' },
+    { file: 'prompt-bible/developer-prompts.md', pipeline: 'P4', type: '콘텐츠', desc: '개발자 프롬프트 20개' },
+    { file: 'prompt-bible/creator-prompts.md', pipeline: 'P4', type: '콘텐츠', desc: '크리에이터 프롬프트 15개' },
+    { file: 'prompt-bible/data-prompts.md', pipeline: 'P4', type: '콘텐츠', desc: '데이터 분석 프롬프트 15개' },
+    { file: 'prompt-bible/education-prompts.md', pipeline: 'P4', type: '콘텐츠', desc: '교육/학습 프롬프트 15개' },
+    { file: 'prompt-bible/productivity-prompts.md', pipeline: 'P4', type: '콘텐츠', desc: '생산성/자동화 프롬프트 20개' },
+    { file: 'prompt-bible/appendix.md', pipeline: 'P4', type: '콘텐츠', desc: '부록 및 참고자료' },
+    { file: 'product-sales-copy.md', pipeline: 'P4', type: '마케팅', desc: '프롬프트 바이블 판매 카피' },
+    { file: 'product-listing.md', pipeline: 'P4', type: '마케팅', desc: '플랫폼 등록용 제품 설명' },
+    { file: 'prompt-bible-landing.html', pipeline: 'P4', type: '웹페이지', desc: '프롬프트 바이블 판매 랜딩페이지' },
+
+    // P5: 기술 외주
+    { file: 'pipeline-5-freelance-plan.md', pipeline: 'P5', type: '전략', desc: '기술 외주 전략 수립 문서' },
+    { file: 'freelance-profiles/kmong-profile.md', pipeline: 'P5', type: '프로필', desc: '크몽 프리랜서 프로필' },
+    { file: 'freelance-profiles/soomgo-profile.md', pipeline: 'P5', type: '프로필', desc: '숨고 프리랜서 프로필' },
+    { file: 'freelance-profiles/upwork-profile.md', pipeline: 'P5', type: '프로필', desc: 'Upwork 프리랜서 프로필' },
+    { file: 'freelance-profiles/wishket-profile.md', pipeline: 'P5', type: '프로필', desc: '위시켓 프리랜서 프로필' },
+    { file: 'freelance-profiles/chatbot-proposal.md', pipeline: 'P5', type: '제안서', desc: 'AI 챗봇 개발 제안서 템플릿' },
+    { file: 'freelance-profiles/data-analysis-proposal.md', pipeline: 'P5', type: '제안서', desc: '데이터 분석 제안서 템플릿' },
+    { file: 'freelance-profiles/web-app-proposal.md', pipeline: 'P5', type: '제안서', desc: '웹앱 개발 제안서 템플릿' },
+    { file: 'freelance-profiles/automation-proposal.md', pipeline: 'P5', type: '제안서', desc: '업무 자동화 제안서 템플릿' },
+    { file: 'freelance-profiles/consulting-proposal.md', pipeline: 'P5', type: '제안서', desc: 'AI 컨설팅 제안서 템플릿' },
+    { file: 'freelance-kmong-services.md', pipeline: 'P5', type: '서비스', desc: '크몽 서비스 등록용 설명' },
+    { file: 'freelance-upwork-profile.md', pipeline: 'P5', type: '프로필', desc: 'Upwork 상세 프로필' },
+    { file: 'freelance-proposals.md', pipeline: 'P5', type: '제안서', desc: '범용 프리랜서 제안서 모음' },
+    { file: 'freelance-portfolio.md', pipeline: 'P5', type: '포트폴리오', desc: '포트폴리오 프로젝트 5종' },
+    { file: 'freelance-profiles/quick-replies.md', pipeline: 'P5', type: '응답', desc: '빠른 응답 템플릿 10종' },
+
+    // Shared
+    { file: 'pipeline-status.json', pipeline: 'ALL', type: '시스템', desc: '파이프라인 상태 추적 JSON' },
+    { file: 'leads.json', pipeline: 'ALL', type: '시스템', desc: '리드 관리 데이터' },
+];
+
+const pipelineColors = {
+    'P1': { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
+    'P2': { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/30' },
+    'P3': { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/30' },
+    'P4': { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/30' },
+    'P5': { bg: 'bg-rose-500/10', text: 'text-rose-400', border: 'border-rose-500/30' },
+    'ALL': { bg: 'bg-slate-500/10', text: 'text-slate-400', border: 'border-slate-500/30' },
+};
+
+const pipelineNames = {
+    'P1': 'AI SaaS',
+    'P2': 'AI 컨설팅',
+    'P3': 'B2B 솔루션',
+    'P4': '디지털 제품',
+    'P5': '기술 외주',
+    'ALL': '공통',
+};
+
+// ===== RENDER ASSETS TABLE =====
+function renderAssets() {
+    const search = document.getElementById('assetSearch').value.toLowerCase();
+    const filter = document.getElementById('assetFilter').value;
+
+    const filtered = assets.filter(a => {
+        const matchSearch = !search || a.file.toLowerCase().includes(search) || a.desc.toLowerCase().includes(search) || a.type.toLowerCase().includes(search);
+        const matchFilter = filter === 'all' || a.pipeline === filter;
+        return matchSearch && matchFilter;
+    });
+
+    const tbody = document.getElementById('assetTableBody');
+    tbody.innerHTML = filtered.map((a, i) => {
+        const c = pipelineColors[a.pipeline];
+        return `
+        <tr class="border-b border-slate-800/50 hover:bg-slate-800/30 transition-colors ${i % 2 === 0 ? '' : 'bg-slate-800/10'}">
+            <td class="px-4 py-2.5 font-mono text-xs text-slate-300">${a.file}</td>
+            <td class="px-4 py-2.5"><span class="text-xs font-semibold px-2 py-0.5 rounded-full ${c.bg} ${c.text}">${a.pipeline}: ${pipelineNames[a.pipeline]}</span></td>
+            <td class="px-4 py-2.5 text-xs text-slate-400 hidden sm:table-cell">${a.type}</td>
+            <td class="px-4 py-2.5 text-xs text-slate-400">${a.desc}</td>
+        </tr>`;
+    }).join('');
+
+    document.getElementById('assetCount').textContent = filtered.length;
+}
+
+document.getElementById('assetSearch').addEventListener('input', renderAssets);
+document.getElementById('assetFilter').addEventListener('change', renderAssets);
+
+// ===== CHECKLIST =====
+const checklistItems = [
+    { id: 'ck1', label: 'Vercel에 OPENAI_API_KEY 설정', pipeline: 'P1' },
+    { id: 'ck2', label: 'Stripe 키 설정 → 결제 활성화', pipeline: 'P1' },
+    { id: 'ck3', label: '크몽 프로필 등록', pipeline: 'P5' },
+    { id: 'ck4', label: '숨고 프로필 등록', pipeline: 'P5' },
+    { id: 'ck5', label: 'Upwork 프로필 등록', pipeline: 'P5' },
+    { id: 'ck6', label: '위시켓 프로필 등록', pipeline: 'P5' },
+    { id: 'ck7', label: 'Gumroad에 프롬프트 바이블 등록', pipeline: 'P4' },
+    { id: 'ck8', label: '컨설팅 랜딩페이지 호스팅', pipeline: 'P2' },
+    { id: 'ck9', label: '이메일 아웃리치 발송 시작', pipeline: 'P2' },
+    { id: 'ck10', label: '링크드인 DM 발송 시작', pipeline: 'P2' },
+];
+
+function renderChecklist() {
+    const container = document.getElementById('checklistContainer');
+    const saved = JSON.parse(localStorage.getItem('dashboard_checklist') || '{}');
+
+    container.innerHTML = checklistItems.map(item => {
+        const checked = saved[item.id] || false;
+        const c = pipelineColors[item.pipeline];
+        return `
+        <label class="checklist-item flex items-center gap-3 bg-slate-800/30 rounded-xl px-4 py-3 cursor-pointer hover:bg-slate-800/50 transition-colors">
+            <input type="checkbox" ${checked ? 'checked' : ''} data-id="${item.id}" class="w-5 h-5 rounded border-slate-600 bg-slate-800 text-blue-500 focus:ring-blue-500 focus:ring-offset-0 transition-colors cursor-pointer" style="accent-color: #3b82f6;">
+            <span class="text-sm text-slate-300 flex-1">${item.label}</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${c.bg} ${c.text}">${item.pipeline}</span>
+        </label>`;
+    }).join('');
+
+    container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', function() {
+            const saved = JSON.parse(localStorage.getItem('dashboard_checklist') || '{}');
+            saved[this.dataset.id] = this.checked;
+            localStorage.setItem('dashboard_checklist', JSON.stringify(saved));
+            updateCheckProgress();
+        });
+    });
+
+    updateCheckProgress();
+}
+
+function updateCheckProgress() {
+    const saved = JSON.parse(localStorage.getItem('dashboard_checklist') || '{}');
+    const total = checklistItems.length;
+    const done = checklistItems.filter(i => saved[i.id]).length;
+    const pct = Math.round((done / total) * 100);
+
+    document.getElementById('checkProgress').textContent = `(${done}/${total})`;
+    document.getElementById('checkPercent').textContent = `${pct}%`;
+    document.getElementById('checkBar').style.width = `${pct}%`;
+}
+
+// ===== TABS =====
+const tabColors = {
+    1: { active: 'bg-blue-500/10 text-blue-400 border-blue-400', hover: 'hover:text-blue-400 hover:bg-blue-500/10' },
+    2: { active: 'bg-emerald-500/10 text-emerald-400 border-emerald-400', hover: 'hover:text-emerald-400 hover:bg-emerald-500/10' },
+    3: { active: 'bg-purple-500/10 text-purple-400 border-purple-400', hover: 'hover:text-purple-400 hover:bg-purple-500/10' },
+    4: { active: 'bg-amber-500/10 text-amber-400 border-amber-400', hover: 'hover:text-amber-400 hover:bg-amber-500/10' },
+    5: { active: 'bg-rose-500/10 text-rose-400 border-rose-400', hover: 'hover:text-rose-400 hover:bg-rose-500/10' },
+};
+
+function switchTab(n) {
+    // Hide all panels
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    // Show target panel
+    document.getElementById(`panel-${n}`).classList.remove('hidden');
+
+    // Update tab styles
+    for (let i = 1; i <= 5; i++) {
+        const tab = document.getElementById(`tab-${i}`);
+        tab.className = 'pipeline-tab px-4 py-2.5 text-sm font-semibold rounded-xl whitespace-nowrap transition-all';
+        if (i === n) {
+            tab.classList.add('active', ...tabColors[i].active.split(' '));
+        } else {
+            tab.classList.add('text-slate-400', ...tabColors[i].hover.split(' '));
+        }
+    }
+}
+
+// ===== DONUT CHART =====
+function initChart() {
+    const ctx = document.getElementById('goalChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['AI SaaS', 'AI 컨설팅', 'B2B 솔루션', '디지털 제품', '기술 외주'],
+            datasets: [{
+                data: [30, 30, 20, 10, 10],
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.8)',
+                    'rgba(16, 185, 129, 0.8)',
+                    'rgba(139, 92, 246, 0.8)',
+                    'rgba(245, 158, 11, 0.8)',
+                    'rgba(244, 63, 94, 0.8)',
+                ],
+                borderColor: [
+                    'rgba(59, 130, 246, 1)',
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(139, 92, 246, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(244, 63, 94, 1)',
+                ],
+                borderWidth: 2,
+                hoverOffset: 10,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '65%',
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                    titleColor: '#e2e8f0',
+                    bodyColor: '#94a3b8',
+                    borderColor: 'rgba(148, 163, 184, 0.2)',
+                    borderWidth: 1,
+                    cornerRadius: 12,
+                    padding: 12,
+                    callbacks: {
+                        label: function(context) {
+                            const val = context.parsed;
+                            return ` ${context.label}: ₩${val * 1000000 / 10 * 10}백만 (${val}%)`;
+                        }
+                    }
+                }
+            }
+        },
+        plugins: [{
+            id: 'centerText',
+            beforeDraw: function(chart) {
+                const { width, height, ctx } = chart;
+                ctx.save();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const centerX = width / 2;
+                const centerY = height / 2;
+                ctx.font = '700 22px Inter, sans-serif';
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText('₩1억', centerX, centerY - 8);
+                ctx.font = '400 11px Inter, sans-serif';
+                ctx.fillStyle = '#64748b';
+                ctx.fillText('목표 금액', centerX, centerY + 14);
+                ctx.restore();
+            }
+        }]
+    });
+}
+
+// ===== SCROLL ANIMATIONS =====
+function initScrollAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// ===== PROGRESS BAR ANIMATION =====
+function animateProgress() {
+    setTimeout(() => {
+        document.getElementById('mainProgress').style.width = '100%';
+    }, 300);
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+    renderAssets();
+    renderChecklist();
+    initChart();
+    initScrollAnimations();
+    animateProgress();
+    switchTab(1);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 프롬프트 바이블 2026 — AI를 10배 더 똑똑하게 쓰는 비밀</title>
+    <meta name="description" content="복사-붙여넣기만 하면 끝. 검증된 100+ 실전 프롬프트로 업무 시간 60% 절감. 비즈니스, 개발, 콘텐츠, 데이터, 교육, 생산성 6대 카테고리 완벽 수록.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        'primary-dark': '#5B21B6',
+                        'primary-light': '#A78BFA',
+                        accent: '#3B82F6',
+                        'accent-dark': '#1D4ED8',
+                        surface: '#0F0B1A',
+                        'surface-light': '#1A1328',
+                        'surface-card': '#231B33',
+                    },
+                    fontFamily: {
+                        sans: ['"Pretendard"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #0F0B1A; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 30%, #3B82F6 70%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse at top center, rgba(124, 58, 237, 0.25) 0%, rgba(59, 130, 246, 0.1) 40%, transparent 70%);
+        }
+
+        .card-glow {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(59, 130, 246, 0.06));
+            border: 1px solid rgba(124, 58, 237, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-glow:hover {
+            border-color: rgba(124, 58, 237, 0.35);
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.1);
+        }
+
+        .price-card-pro {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(59, 130, 246, 0.1));
+            border: 2px solid rgba(124, 58, 237, 0.5);
+            box-shadow: 0 0 40px rgba(124, 58, 237, 0.15);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #7C3AED, #3B82F6);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 25px rgba(124, 58, 237, 0.35);
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 35px rgba(124, 58, 237, 0.5);
+        }
+
+        .cta-button-outline {
+            border: 2px solid rgba(124, 58, 237, 0.5);
+            transition: all 0.3s ease;
+        }
+        .cta-button-outline:hover {
+            background: rgba(124, 58, 237, 0.1);
+            border-color: rgba(124, 58, 237, 0.8);
+        }
+
+        .prompt-card {
+            background: linear-gradient(135deg, #1a1230 0%, #151025 100%);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+        .prompt-card pre {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(124, 58, 237, 0.1);
+        }
+
+        .stat-number {
+            background: linear-gradient(135deg, #A78BFA, #3B82F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge-earlybird {
+            background: linear-gradient(135deg, #F59E0B, #EF4444);
+            animation: pulse-badge 2s infinite;
+        }
+        @keyframes pulse-badge {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 20px 5px rgba(245, 158, 11, 0.15); }
+        }
+
+        .countdown-box {
+            background: rgba(124, 58, 237, 0.15);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        .divider-glow {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.3), transparent);
+        }
+
+        .category-icon {
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+        .faq-answer.open { max-height: 500px; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-icon.open { transform: rotate(45deg); }
+
+        .price-original { text-decoration: line-through; color: #9CA3AF; }
+
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .floating-particles span {
+            position: absolute;
+            width: 4px; height: 4px;
+            background: rgba(124, 58, 237, 0.3);
+            border-radius: 50%;
+            animation: float-up 8s infinite;
+        }
+        @keyframes float-up {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        .copy-btn:hover {
+            background: rgba(124, 58, 237, 0.3);
+        }
+        .copy-btn.copied {
+            color: #10B981;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.75rem !important; line-height: 1.3 !important; }
+        }
+    </style>
+</head>
+<body class="text-gray-200 overflow-x-hidden">
+
+    <!-- Floating Particles -->
+    <div class="floating-particles" id="particles"></div>
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================= -->
+    <section class="relative min-h-screen flex items-center hero-gradient pt-8 pb-16 md:pt-0 md:pb-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 badge-earlybird text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-6 sm:mb-8">
+                <span>🔥</span> 3월 한정 얼리버드 40% 할인 중
+            </div>
+
+            <!-- Main Title -->
+            <h1 class="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-5 sm:mb-6">
+                AI를 <span class="gradient-text">10배 더 똑똑하게</span> 쓰는 비밀<br class="hidden sm:block">
+                <span class="text-white">프롬프트 바이블 2026</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+                복사-붙여넣기만 하면 끝.<br>
+                <span class="text-white font-semibold">검증된 100+ 실전 프롬프트</span>로<br class="sm:hidden">
+                업무 시간을 <span class="text-primary-light font-semibold">60% 절감</span>하세요.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10 sm:mb-12">
+                <a href="#pricing" class="cta-button text-white font-bold text-lg px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2">
+                    지금 할인가로 구매하기
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="#preview" class="cta-button-outline text-gray-300 font-semibold text-lg px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2">
+                    무료 샘플 보기
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </a>
+            </div>
+
+            <!-- Social Proof -->
+            <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-sm text-gray-500">
+                <div class="flex items-center gap-2">
+                    <span class="text-yellow-400">★★★★★</span>
+                    <span>4.9/5 평점</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-primary-light font-bold">3,000+</span>
+                    <span>사전 등록</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-green-400 font-bold">30일</span>
+                    <span>환불 보장</span>
+                </div>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="mt-10 sm:mt-12">
+                <p class="text-sm text-gray-500 mb-3">얼리버드 할인 마감까지</p>
+                <div class="flex justify-center gap-3" id="countdown">
+                    <div class="countdown-box rounded-lg px-3 py-2 sm:px-4 sm:py-3 text-center min-w-[60px]">
+                        <div class="text-xl sm:text-2xl font-black text-white" id="days">00</div>
+                        <div class="text-[10px] sm:text-xs text-gray-500 mt-0.5">일</div>
+                    </div>
+                    <div class="countdown-box rounded-lg px-3 py-2 sm:px-4 sm:py-3 text-center min-w-[60px]">
+                        <div class="text-xl sm:text-2xl font-black text-white" id="hours">00</div>
+                        <div class="text-[10px] sm:text-xs text-gray-500 mt-0.5">시간</div>
+                    </div>
+                    <div class="countdown-box rounded-lg px-3 py-2 sm:px-4 sm:py-3 text-center min-w-[60px]">
+                        <div class="text-xl sm:text-2xl font-black text-white" id="minutes">00</div>
+                        <div class="text-[10px] sm:text-xs text-gray-500 mt-0.5">분</div>
+                    </div>
+                    <div class="countdown-box rounded-lg px-3 py-2 sm:px-4 sm:py-3 text-center min-w-[60px]">
+                        <div class="text-xl sm:text-2xl font-black text-white" id="seconds">00</div>
+                        <div class="text-[10px] sm:text-xs text-gray-500 mt-0.5">초</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         PROBLEM SECTION
+    ========================================= -->
+    <section class="py-20 sm:py-28 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade text-center">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-6">
+                    왜 같은 AI를 써도<br><span class="gradient-text">결과가 다를까?</span>
+                </h2>
+                <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
+                    ChatGPT, Claude, Gemini... 모두가 같은 AI를 사용하지만,<br>
+                    <span class="text-white font-semibold">상위 5%만이 10배 이상의 결과</span>를 얻습니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Before -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 sm:p-8">
+                    <div class="text-red-400 text-sm font-bold mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-red-400/10 rounded-lg flex items-center justify-center">✗</span>
+                        일반적인 AI 사용
+                    </div>
+                    <ul class="space-y-3 text-gray-400 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400/60 mt-1 shrink-0">●</span>
+                            <span>"마케팅 이메일 써줘" — 뻔하고 일반적인 결과</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400/60 mt-1 shrink-0">●</span>
+                            <span>매번 처음부터 프롬프트를 새로 작성</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400/60 mt-1 shrink-0">●</span>
+                            <span>결과물을 대폭 수정해야 해서 시간 절약 효과 미미</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-red-400/60 mt-1 shrink-0">●</span>
+                            <span>"AI가 별로 도움이 안 된다"는 결론</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- After -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 sm:p-8" style="transition-delay: 0.15s">
+                    <div class="text-green-400 text-sm font-bold mb-4 flex items-center gap-2">
+                        <span class="w-8 h-8 bg-green-400/10 rounded-lg flex items-center justify-center">✓</span>
+                        프롬프트 바이블 사용 후
+                    </div>
+                    <ul class="space-y-3 text-gray-300 text-sm sm:text-base">
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-400 mt-1 shrink-0">●</span>
+                            <span>검증된 프롬프트를 복사 — <strong class="text-white">즉시 전문가급 결과</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-400 mt-1 shrink-0">●</span>
+                            <span>상황별 프롬프트 라이브러리에서 <strong class="text-white">3초 만에 검색</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-400 mt-1 shrink-0">●</span>
+                            <span>결과물 바로 실전 투입 — <strong class="text-white">업무 시간 60% 절감</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-400 mt-1 shrink-0">●</span>
+                            <span>"AI가 최고의 업무 파트너"가 된 경험</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         PRODUCT INTRO SECTION
+    ========================================= -->
+    <section class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade text-center mb-14 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
+                    <span class="gradient-text">프롬프트 바이블 2026</span>에는<br>무엇이 들어있나요?
+                </h2>
+                <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto">
+                    6대 카테고리, 100+ 실전 프롬프트.<br>
+                    복사해서 붙여넣기만 하면 바로 결과가 나옵니다.
+                </p>
+            </div>
+
+            <!-- Categories Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Business -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 hover:scale-[1.02] transition-transform duration-300">
+                    <div class="category-icon bg-purple-500/15 text-purple-400 mb-4">💼</div>
+                    <h3 class="text-lg font-bold text-white mb-2">비즈니스</h3>
+                    <p class="text-sm text-gray-400 mb-3">마케팅 카피, 제안서, 보고서, 경쟁 분석, 가격 전략</p>
+                    <span class="text-xs text-primary-light font-semibold">20개 프롬프트</span>
+                </div>
+                <!-- Developer -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 hover:scale-[1.02] transition-transform duration-300" style="transition-delay: 0.08s">
+                    <div class="category-icon bg-blue-500/15 text-blue-400 mb-4">⌨️</div>
+                    <h3 class="text-lg font-bold text-white mb-2">개발</h3>
+                    <p class="text-sm text-gray-400 mb-3">코드 리뷰, 디버깅, 아키텍처, API 설계, 테스트</p>
+                    <span class="text-xs text-primary-light font-semibold">20개 프롬프트</span>
+                </div>
+                <!-- Content -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 hover:scale-[1.02] transition-transform duration-300" style="transition-delay: 0.16s">
+                    <div class="category-icon bg-pink-500/15 text-pink-400 mb-4">✍️</div>
+                    <h3 class="text-lg font-bold text-white mb-2">콘텐츠</h3>
+                    <p class="text-sm text-gray-400 mb-3">블로그, 유튜브, SNS, 뉴스레터, 광고 카피</p>
+                    <span class="text-xs text-primary-light font-semibold">20개 프롬프트</span>
+                </div>
+                <!-- Data -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 hover:scale-[1.02] transition-transform duration-300" style="transition-delay: 0.24s">
+                    <div class="category-icon bg-cyan-500/15 text-cyan-400 mb-4">📊</div>
+                    <h3 class="text-lg font-bold text-white mb-2">데이터 분석</h3>
+                    <p class="text-sm text-gray-400 mb-3">데이터 분석, 시각화, 리포트, 시장 조사</p>
+                    <span class="text-xs text-primary-light font-semibold">15개 프롬프트</span>
+                </div>
+                <!-- Education -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 hover:scale-[1.02] transition-transform duration-300" style="transition-delay: 0.32s">
+                    <div class="category-icon bg-green-500/15 text-green-400 mb-4">🎓</div>
+                    <h3 class="text-lg font-bold text-white mb-2">교육 / 학습</h3>
+                    <p class="text-sm text-gray-400 mb-3">커리큘럼 설계, 학습 가이드, 퀴즈, 피드백</p>
+                    <span class="text-xs text-primary-light font-semibold">15개 프롬프트</span>
+                </div>
+                <!-- Productivity -->
+                <div class="scroll-fade card-glow rounded-2xl p-6 hover:scale-[1.02] transition-transform duration-300" style="transition-delay: 0.4s">
+                    <div class="category-icon bg-amber-500/15 text-amber-400 mb-4">⚡</div>
+                    <h3 class="text-lg font-bold text-white mb-2">생산성</h3>
+                    <p class="text-sm text-gray-400 mb-3">문서 작성, 의사결정, 시간 관리, 학습 최적화</p>
+                    <span class="text-xs text-primary-light font-semibold">15개 프롬프트</span>
+                </div>
+            </div>
+
+            <!-- Bonus -->
+            <div class="scroll-fade mt-10 card-glow rounded-2xl p-6 sm:p-8 text-center">
+                <div class="text-sm text-primary-light font-bold mb-3">🎁 보너스 포함</div>
+                <div class="grid sm:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-black/20 rounded-xl p-4">
+                        <div class="text-white font-bold mb-1">CRAFT 프레임워크</div>
+                        <div class="text-gray-500">나만의 프롬프트를 만드는 5단계 공식</div>
+                    </div>
+                    <div class="bg-black/20 rounded-xl p-4">
+                        <div class="text-white font-bold mb-1">프롬프트 체이닝 10선</div>
+                        <div class="text-gray-500">복잡한 작업을 단계별로 자동화</div>
+                    </div>
+                    <div class="bg-black/20 rounded-xl p-4">
+                        <div class="text-white font-bold mb-1">모델별 최적화 가이드</div>
+                        <div class="text-gray-500">ChatGPT / Claude / Gemini 활용법</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         PREVIEW (SAMPLE PROMPTS) SECTION
+    ========================================= -->
+    <section id="preview" class="py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade text-center mb-14">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
+                    <span class="gradient-text">실제 프롬프트</span> 미리보기
+                </h2>
+                <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto">
+                    이런 수준의 프롬프트 100개 이상이 준비되어 있습니다.<br>
+                    복사 버튼을 눌러 직접 테스트해보세요.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Sample 1 -->
+                <div class="scroll-fade prompt-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs text-purple-400 font-bold bg-purple-400/10 px-2.5 py-1 rounded-full">비즈니스</span>
+                            <h3 class="text-lg font-bold text-white mt-2">BP-01. 킬러 마케팅 카피 생성기</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">랜딩 페이지, 광고, 이메일 등에 사용할 강력한 마케팅 카피가 필요할 때</p>
+                    <div class="relative">
+                        <pre class="text-xs sm:text-sm text-gray-300 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed" id="prompt-1">당신은 15년 경력의 다이렉트 리스폰스 카피라이터입니다.
+전환율 최적화에 특화되어 있으며, AIDA 프레임워크의 전문가입니다.
+
+다음 제품/서비스에 대한 마케팅 카피를 작성해주세요:
+
+[제품/서비스 정보]
+- 이름: [제품명]
+- 핵심 가치 제안: [USP]
+- 타겟 고객: [타겟 페르소나]
+- 고객의 주요 고통점: [3가지 나열]
+
+다음 항목을 모두 생성해주세요:
+1. 헤드라인 5개 (고통점/이익/호기심/사회적증명/긴급성)
+2. 서브헤드라인 3개
+3. 불릿포인트 7개 (특징 → 이익 변환)
+4. CTA 문구 3개
+5. 보증/안심 문구 1개</pre>
+                        <button onclick="copyPrompt('prompt-1', this)" class="copy-btn absolute top-3 right-3 text-gray-500 hover:text-white bg-black/40 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            복사
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sample 2 -->
+                <div class="scroll-fade prompt-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs text-blue-400 font-bold bg-blue-400/10 px-2.5 py-1 rounded-full">개발</span>
+                            <h3 class="text-lg font-bold text-white mt-2">DP-01. 시니어 코드 리뷰어</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">작성한 코드의 품질, 보안, 성능을 전문가 수준으로 리뷰받고 싶을 때</p>
+                    <div class="relative">
+                        <pre class="text-xs sm:text-sm text-gray-300 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed" id="prompt-2">당신은 FAANG 출신 시니어 소프트웨어 엔지니어이며,
+코드 리뷰에서 버그, 보안 취약점, 성능 이슈를 잡아내는 전문가입니다.
+
+다음 코드를 리뷰해주세요:
+언어: [언어명] / 프레임워크: [프레임워크명]
+
+[리뷰 항목]
+1. 🔴 Critical: 버그, 보안 취약점, 데이터 유실 위험
+2. 🟡 Warning: 성능 이슈, 메모리 누수, 잠재적 문제
+3. 🔵 Suggestion: 코드 스타일, 가독성, 모범 사례
+4. ✅ Good: 잘 작성된 부분 (왜 좋은지 설명)
+
+각 이슈: 줄 번호, 문제 설명, 수정 코드(Before → After)
+추가: 전체 품질 점수 (10점) + 리팩토링 우선순위</pre>
+                        <button onclick="copyPrompt('prompt-2', this)" class="copy-btn absolute top-3 right-3 text-gray-500 hover:text-white bg-black/40 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            복사
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sample 3 -->
+                <div class="scroll-fade prompt-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs text-pink-400 font-bold bg-pink-400/10 px-2.5 py-1 rounded-full">콘텐츠</span>
+                            <h3 class="text-lg font-bold text-white mt-2">CP-01. 바이럴 블로그 포스트 생성기</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">SEO 최적화되고 공유하고 싶어지는 블로그 포스트를 작성할 때</p>
+                    <div class="relative">
+                        <pre class="text-xs sm:text-sm text-gray-300 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed" id="prompt-3">당신은 월 100만 PV 블로그의 수석 에디터이며,
+SEO와 독자 참여를 모두 잡는 콘텐츠 전략가입니다.
+
+[콘텐츠 정보]
+- 주제: [블로그 주제]
+- 타겟 키워드: [SEO 키워드 1-3개]
+- 타겟 독자: [누구를 위한 글인지]
+- 원하는 길이: [1,500자/3,000자/5,000자]
+
+생성해주세요:
+1. 제목 5개 (숫자/질문/방법/비교/충격 접근)
+2. 메타 디스크립션 (155자)
+3. 도입부 (훅 + 읽어야 하는 이유)
+4. 본문 (H2, H3 구조, 예시+데이터+액션팁)
+5. 결론 (핵심 요약 + CTA)
+6. SNS 공유용 요약 (Twitter 280자)</pre>
+                        <button onclick="copyPrompt('prompt-3', this)" class="copy-btn absolute top-3 right-3 text-gray-500 hover:text-white bg-black/40 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            복사
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sample 4 (collapsed) -->
+                <div class="scroll-fade prompt-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs text-cyan-400 font-bold bg-cyan-400/10 px-2.5 py-1 rounded-full">생산성</span>
+                            <h3 class="text-lg font-bold text-white mt-2">CRAFT 프레임워크 - 나만의 프롬프트 공식</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mb-4">어떤 상황에서든 완벽한 프롬프트를 쓸 수 있는 5단계 공식</p>
+                    <div class="relative">
+                        <pre class="text-xs sm:text-sm text-gray-300 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed" id="prompt-4">[C - Context] 맥락
+나는 [산업/분야]에서 [역할]로 일하고 있습니다.
+현재 [상황/문제]를 겪고 있으며, [대상]을 위한 결과물이 필요합니다.
+
+[R - Role] 역할
+당신은 [경력/배경]을 가진 [전문 분야] 전문가입니다.
+
+[A - Action] 행동
+다음을 수행해주세요:
+1. [첫 번째 행동]
+2. [두 번째 행동]
+3. [세 번째 행동]
+
+[F - Format] 형식
+출력 형식: [표/리스트/문서] | 길이: [제한] | 섹션: [구조]
+
+[T - Tone] 톤
+분위기: [전문적/캐주얼] | 수준: [전문가/초보 대상]</pre>
+                        <button onclick="copyPrompt('prompt-4', this)" class="copy-btn absolute top-3 right-3 text-gray-500 hover:text-white bg-black/40 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            복사
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-10">
+                <p class="text-gray-500 text-sm mb-4">이것은 100개+ 프롬프트 중 일부입니다</p>
+                <a href="#pricing" class="cta-button text-white font-bold text-base px-8 py-3.5 rounded-xl inline-flex items-center gap-2">
+                    전체 프롬프트 받기
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         STATS SECTION
+    ========================================= -->
+    <section class="py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade text-center mb-14">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
+                    <span class="gradient-text">숫자</span>로 증명합니다
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                <div class="scroll-fade card-glow rounded-2xl p-6 text-center">
+                    <div class="stat-number text-3xl sm:text-4xl font-black mb-2">60%</div>
+                    <div class="text-sm text-gray-400">평균 업무 시간<br>절감</div>
+                </div>
+                <div class="scroll-fade card-glow rounded-2xl p-6 text-center" style="transition-delay: 0.1s">
+                    <div class="stat-number text-3xl sm:text-4xl font-black mb-2">100+</div>
+                    <div class="text-sm text-gray-400">실전 검증<br>프롬프트</div>
+                </div>
+                <div class="scroll-fade card-glow rounded-2xl p-6 text-center" style="transition-delay: 0.2s">
+                    <div class="stat-number text-3xl sm:text-4xl font-black mb-2">6</div>
+                    <div class="text-sm text-gray-400">대 카테고리<br>완전 수록</div>
+                </div>
+                <div class="scroll-fade card-glow rounded-2xl p-6 text-center" style="transition-delay: 0.3s">
+                    <div class="stat-number text-3xl sm:text-4xl font-black mb-2">3초</div>
+                    <div class="text-sm text-gray-400">만에 원하는<br>프롬프트 검색</div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="grid sm:grid-cols-3 gap-5 mt-10">
+                <div class="scroll-fade card-glow rounded-2xl p-6">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-3 text-sm">★★★★★</div>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">"이 프롬프트 하나로 블로그 포스트 작성 시간이 3시간에서 30분으로 줄었습니다."</p>
+                    <div class="text-xs text-gray-500">— 마케팅 매니저 K</div>
+                </div>
+                <div class="scroll-fade card-glow rounded-2xl p-6" style="transition-delay: 0.1s">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-3 text-sm">★★★★★</div>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">"코드 리뷰 프롬프트로 시니어급 리뷰를 받으니 코드 품질이 확 올라갔어요."</p>
+                    <div class="text-xs text-gray-500">— 프론트엔드 개발자 L</div>
+                </div>
+                <div class="scroll-fade card-glow rounded-2xl p-6" style="transition-delay: 0.2s">
+                    <div class="flex items-center gap-1 text-yellow-400 mb-3 text-sm">★★★★★</div>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">"CRAFT 프레임워크를 배운 후 AI 활용 능력이 완전히 달라졌습니다. 강력 추천!"</p>
+                    <div class="text-xs text-gray-500">— 1인 사업자 P</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         PRICING SECTION
+    ========================================= -->
+    <section id="pricing" class="py-20 sm:py-28">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade text-center mb-14">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
+                    <span class="gradient-text">3월 한정</span> 얼리버드 가격
+                </h2>
+                <p class="text-gray-400 text-base sm:text-lg">
+                    지금 구매하시면 <span class="text-white font-bold">40% 할인</span>이 적용됩니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
+                <!-- Basic -->
+                <div class="scroll-fade card-glow rounded-2xl p-7 sm:p-8 flex flex-col">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-white mb-1">Basic</h3>
+                        <p class="text-sm text-gray-500">핵심 프롬프트만 빠르게</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="price-original text-lg">₩29,000</span>
+                        <div class="flex items-end gap-1 mt-1">
+                            <span class="text-4xl font-black text-white">₩17,400</span>
+                            <span class="text-sm text-gray-500 mb-1">/1회 결제</span>
+                        </div>
+                        <div class="inline-block mt-2 text-xs font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full">40% OFF</div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8 flex-grow">
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 100+ 실전 프롬프트 전체</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 6대 카테고리 완전 수록</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> CRAFT 프레임워크 가이드</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 프롬프트 체이닝 10선</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> PDF 가이드 (200p+)</li>
+                        <li class="flex items-center gap-2.5 text-gray-600"><span>—</span> 영상 가이드</li>
+                        <li class="flex items-center gap-2.5 text-gray-600"><span>—</span> 평생 업데이트</li>
+                    </ul>
+                    <a href="https://gumroad.com" target="_blank" class="cta-button-outline text-center text-white font-bold py-3.5 rounded-xl block">
+                        Basic 구매하기
+                    </a>
+                </div>
+
+                <!-- Pro -->
+                <div class="scroll-fade price-card-pro rounded-2xl p-7 sm:p-8 flex flex-col relative" style="transition-delay: 0.1s">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                        <span class="badge-earlybird text-white text-xs font-bold px-4 py-1 rounded-full">BEST VALUE</span>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-white mb-1">Pro</h3>
+                        <p class="text-sm text-gray-400">풀 패키지 + 평생 업데이트</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="price-original text-lg">₩79,000</span>
+                        <div class="flex items-end gap-1 mt-1">
+                            <span class="text-4xl font-black text-white">₩47,400</span>
+                            <span class="text-sm text-gray-400 mb-1">/1회 결제</span>
+                        </div>
+                        <div class="inline-block mt-2 text-xs font-bold text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full">40% OFF</div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-gray-200 mb-8 flex-grow">
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> <strong>Basic의 모든 것</strong> 포함</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 영상 해설 가이드 (5편)</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> Notion 프롬프트 데이터베이스</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> <strong class="text-primary-light">평생 무료 업데이트</strong></li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 신규 프롬프트 매달 추가</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 구매자 전용 커뮤니티</li>
+                        <li class="flex items-center gap-2.5"><span class="text-green-400">✓</span> 1:1 질문 (이메일)</li>
+                    </ul>
+                    <a href="https://gumroad.com" target="_blank" class="cta-button text-center text-white font-bold py-3.5 rounded-xl block">
+                        Pro 구매하기 — 가장 인기
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         GUARANTEE SECTION
+    ========================================= -->
+    <section class="py-20 sm:py-28">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade card-glow rounded-2xl p-8 sm:p-10 text-center">
+                <div class="text-5xl mb-5">🛡️</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">30일 100% 환불 보장</h2>
+                <p class="text-gray-400 text-base sm:text-lg leading-relaxed max-w-lg mx-auto">
+                    프롬프트 바이블을 사용해보시고, 만족하지 않으시면 구매 후 30일 이내에
+                    <span class="text-white font-semibold">이유를 묻지 않고 전액 환불</span>해드립니다.
+                    리스크는 저희가 감수합니다.
+                </p>
+                <div class="mt-6 text-sm text-gray-500">
+                    이메일 한 통이면 환불 완료. 복잡한 절차 없습니다.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         FAQ SECTION
+    ========================================= -->
+    <section class="py-20 sm:py-28">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="scroll-fade text-center mb-14">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-4">
+                    자주 묻는 <span class="gradient-text">질문</span>
+                </h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <!-- FAQ 1 -->
+                <div class="scroll-fade card-glow rounded-xl">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 text-left">
+                        <span class="font-semibold text-white text-sm sm:text-base pr-4">어떤 AI 모델에서 사용할 수 있나요?</span>
+                        <span class="faq-icon text-primary-light text-xl font-light shrink-0">+</span>
+                    </button>
+                    <div class="faq-answer px-5 sm:px-6">
+                        <p class="text-sm text-gray-400 pb-5 leading-relaxed">ChatGPT, Claude, Gemini 등 모든 주요 AI 모델에서 사용 가능합니다. 프롬프트는 범용적으로 설계되어 있으며, 각 모델별 최적화 팁도 함께 제공됩니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="scroll-fade card-glow rounded-xl">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 text-left">
+                        <span class="font-semibold text-white text-sm sm:text-base pr-4">AI 초보자도 사용할 수 있나요?</span>
+                        <span class="faq-icon text-primary-light text-xl font-light shrink-0">+</span>
+                    </button>
+                    <div class="faq-answer px-5 sm:px-6">
+                        <p class="text-sm text-gray-400 pb-5 leading-relaxed">물론입니다! 프롬프트 바이블은 AI 초보자를 위해 설계되었습니다. 대괄호 [ ] 안의 내용만 자신의 상황에 맞게 수정한 후 복사-붙여넣기하면 됩니다. Part 1의 기초 가이드와 CRAFT 프레임워크가 처음부터 안내합니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="scroll-fade card-glow rounded-xl">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 text-left">
+                        <span class="font-semibold text-white text-sm sm:text-base pr-4">Basic과 Pro의 차이점은 무엇인가요?</span>
+                        <span class="faq-icon text-primary-light text-xl font-light shrink-0">+</span>
+                    </button>
+                    <div class="faq-answer px-5 sm:px-6">
+                        <p class="text-sm text-gray-400 pb-5 leading-relaxed">Basic에는 100+ 프롬프트와 PDF 가이드가 포함됩니다. Pro는 Basic의 모든 것에 더해 영상 해설 가이드 5편, Notion 프롬프트 데이터베이스, 평생 무료 업데이트(매달 새 프롬프트 추가), 구매자 전용 커뮤니티, 1:1 이메일 질문 지원이 포함됩니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="scroll-fade card-glow rounded-xl">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 text-left">
+                        <span class="font-semibold text-white text-sm sm:text-base pr-4">얼리버드 할인은 언제까지인가요?</span>
+                        <span class="faq-icon text-primary-light text-xl font-light shrink-0">+</span>
+                    </button>
+                    <div class="faq-answer px-5 sm:px-6">
+                        <p class="text-sm text-gray-400 pb-5 leading-relaxed">40% 얼리버드 할인은 2026년 3월 31일 자정까지 적용됩니다. 이후에는 정상가로 복원되며, 같은 가격의 할인은 다시 제공되지 않습니다.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="scroll-fade card-glow rounded-xl">
+                    <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 sm:p-6 text-left">
+                        <span class="font-semibold text-white text-sm sm:text-base pr-4">구매 후 바로 받을 수 있나요?</span>
+                        <span class="faq-icon text-primary-light text-xl font-light shrink-0">+</span>
+                    </button>
+                    <div class="faq-answer px-5 sm:px-6">
+                        <p class="text-sm text-gray-400 pb-5 leading-relaxed">네, 결제 즉시 이메일로 다운로드 링크가 발송됩니다. PDF 가이드, Notion 템플릿(Pro), 영상 가이드(Pro) 모두 즉시 접근 가능합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider-glow max-w-4xl mx-auto"></div>
+
+    <!-- =========================================
+         FINAL CTA SECTION
+    ========================================= -->
+    <section class="py-20 sm:py-28 relative hero-gradient">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+            <div class="scroll-fade">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black mb-5">
+                    AI를 <span class="gradient-text">10배 더 똑똑하게</span><br>쓸 준비가 되셨나요?
+                </h2>
+                <p class="text-gray-400 text-base sm:text-lg max-w-lg mx-auto mb-8 leading-relaxed">
+                    3,000명 이상이 사전 등록한 프롬프트 바이블.<br>
+                    3월 한정 40% 할인이 끝나기 전에 시작하세요.
+                </p>
+
+                <a href="#pricing" class="cta-button text-white font-bold text-lg px-10 py-4 rounded-xl inline-flex items-center gap-2 mb-6">
+                    지금 구매하기 — 40% 할인
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-500">
+                    <span class="flex items-center gap-1.5">🛡️ 30일 환불 보장</span>
+                    <span class="flex items-center gap-1.5">⚡ 즉시 다운로드</span>
+                    <span class="flex items-center gap-1.5">🔒 안전한 결제</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+    <footer class="py-10 border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-gray-600 text-sm mb-2">AI 프롬프트 바이블 2026</p>
+            <p class="text-gray-700 text-xs">&copy; 2026 All Rights Reserved. 문의: support@promptbible.com</p>
+        </div>
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+    <script>
+        // ── Countdown Timer ──
+        function updateCountdown() {
+            const endDate = new Date('2026-03-31T23:59:59+09:00');
+            const now = new Date();
+            const diff = endDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ── Scroll Animations ──
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.scroll-fade').forEach(el => scrollObserver.observe(el));
+
+        // ── FAQ Toggle ──
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        // ── Copy Prompt ──
+        function copyPrompt(id, btn) {
+            const text = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.add('copied');
+                btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> 복사됨!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> 복사';
+                }, 2000);
+            });
+        }
+
+        // ── Floating Particles ──
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const span = document.createElement('span');
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDelay = Math.random() * 8 + 's';
+                span.style.animationDuration = (6 + Math.random() * 6) + 's';
+                span.style.width = span.style.height = (2 + Math.random() * 4) + 'px';
+                container.appendChild(span);
+            }
+        })();
+    </script>
+
+</body>
+</html>

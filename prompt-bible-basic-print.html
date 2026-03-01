@@ -1,0 +1,6618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 프롬프트 바이블 2026 - Basic Edition</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 25mm 18mm; }
+@media print {
+  body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .page-break { page-break-before: always; }
+  .avoid-break { page-break-inside: avoid; }
+  .cover-page, .section-divider { page-break-after: always; }
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --blue: #2563EB; --blue-light: #93C5FD; --navy: #0F172A; --dark: #020617;
+  --teal: #0D9488; --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1; --gray-500: #64748B; --gray-600: #475569; --gray-700: #334155;
+  --gray-800: #1E293B; --gray-900: #0F172A;
+}
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--gray-800); line-height: 1.7; font-size: 10pt; background: white;
+}
+/* COVER */
+.cover-page {
+  width: 100%; min-height: 100vh;
+  background: linear-gradient(135deg, var(--dark) 0%, #0c1e3a 30%, var(--navy) 60%, #0a1628 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; color: white; position: relative; overflow: hidden; padding: 40px;
+}
+.cover-page::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(37,99,235,0.1) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 30%, rgba(13,148,136,0.08) 0%, transparent 50%);
+}
+.cover-page * { position: relative; z-index: 1; }
+.cover-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: white; font-size: 12pt; font-weight: 800; padding: 8px 28px;
+  border-radius: 30px; letter-spacing: 4px; margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+}
+.cover-title {
+  font-size: 42pt; font-weight: 900; line-height: 1.2; margin-bottom: 10px;
+  color: #ffffff;
+}
+.cover-subtitle {
+  font-size: 18pt; font-weight: 300; color: var(--gray-300);
+  margin-bottom: 40px; letter-spacing: 1px;
+}
+.cover-year {
+  font-size: 14pt; font-weight: 700; color: var(--teal);
+  letter-spacing: 6px; margin-bottom: 50px;
+}
+.cover-stats { display: flex; gap: 40px; margin-bottom: 40px; }
+.cover-stat { text-align: center; }
+.cover-stat-number {
+  font-size: 28pt; font-weight: 900;
+  color: var(--teal);
+}
+.cover-stat-label { font-size: 9pt; color: var(--gray-500); letter-spacing: 2px; margin-top: 4px; }
+.cover-edition {
+  display: inline-block; border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 20px; border-radius: 20px; font-size: 9pt;
+  color: var(--gray-300); letter-spacing: 3px;
+}
+/* SECTION DIVIDER */
+.section-divider {
+  width: 100%; min-height: 100vh;
+  background: linear-gradient(135deg, var(--dark) 0%, #0c1e3a 50%, var(--navy) 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; color: white; position: relative; overflow: hidden; padding: 60px 40px;
+}
+.section-icon { font-size: 60pt; margin-bottom: 30px; }
+.section-title {
+  font-size: 28pt; font-weight: 900; margin-bottom: 15px;
+  color: white;
+}
+.section-subtitle { font-size: 12pt; color: var(--gray-300); margin-bottom: 30px; max-width: 500px; }
+.section-count {
+  display: inline-block; background: var(--section-color, var(--blue));
+  color: white; padding: 8px 24px; border-radius: 20px;
+  font-size: 11pt; font-weight: 700;
+}
+/* PROMPT CARDS */
+.prompt-card {
+  border: 1px solid var(--gray-200); border-radius: 8px;
+  margin: 16px 0; padding: 0; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.prompt-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; background: var(--gray-50);
+  border-left: 4px solid var(--blue);
+  border-bottom: 1px solid var(--gray-200);
+}
+.prompt-id {
+  display: inline-block; background: var(--blue); color: white;
+  font-size: 8pt; font-weight: 800; padding: 3px 10px;
+  border-radius: 12px; letter-spacing: 0.5px; white-space: nowrap;
+}
+.prompt-title { font-size: 12pt; font-weight: 800; color: var(--gray-900); }
+.prompt-usage {
+  padding: 10px 18px; font-style: italic; color: var(--gray-600);
+  font-size: 9.5pt; border-bottom: 1px solid var(--gray-100);
+  background: white;
+}
+.section-label {
+  font-size: 8pt; font-weight: 800; color: var(--gray-500);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px;
+  padding-top: 2px;
+}
+.prompt-body { padding: 14px 18px; background: white; }
+.prompt-body pre {
+  background: var(--gray-100); padding: 14px 16px; border-radius: 6px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 8.5pt; line-height: 1.65; white-space: pre-wrap; word-wrap: break-word;
+  color: var(--gray-800); border: 1px solid var(--gray-200);
+  overflow-x: auto;
+}
+.prompt-tips {
+  padding: 12px 18px; background: #FEFCE8;
+  border-top: 1px solid var(--gray-200);
+}
+.prompt-tips ul { padding-left: 18px; margin: 0; }
+.prompt-tips li {
+  font-size: 9pt; color: var(--gray-700); margin-bottom: 4px;
+  line-height: 1.5;
+}
+.prompt-output {
+  padding: 12px 18px; background: #F0FDF4;
+  border-top: 1px solid var(--gray-200);
+}
+.prompt-output pre {
+  background: white; padding: 12px 14px; border-radius: 6px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 8pt; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word;
+  color: var(--gray-700); border: 1px solid #BBF7D0;
+}
+/* TOC */
+.toc-page { padding: 40px 20px; }
+.toc-title {
+  font-size: 22pt; font-weight: 900; color: var(--gray-900);
+  margin-bottom: 30px; text-align: center;
+}
+.toc-category {
+  margin-bottom: 20px;
+}
+.toc-category-title {
+  font-size: 12pt; font-weight: 800; padding: 6px 0;
+  border-bottom: 2px solid var(--gray-200); margin-bottom: 6px;
+}
+.toc-item {
+  display: flex; justify-content: space-between;
+  font-size: 9pt; padding: 3px 0; color: var(--gray-700);
+}
+/* FOOTER */
+.page-footer {
+  text-align: center; font-size: 8pt; color: var(--gray-500);
+  padding: 20px 0; margin-top: 40px; border-top: 1px solid var(--gray-200);
+}
+</style>
+</head>
+<body>
+<!-- COVER PAGE -->
+<div class="cover-page" style="padding:0; background:#000;">
+<img src="prompt-bible-basic-cover.png" style="width:100%; height:100vh; object-fit:cover; display:block;" />
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc-page page-break">
+<h2 class="toc-title">목차</h2>
+<div class="toc-category"><div class="toc-category-title" style="color:#2563EB">💼 비즈니스 프롬프트 라이브러리 (20개)</div>
+<div class="toc-item"><span>BP-01. 킬러 마케팅 카피 생성기</span></div>
+<div class="toc-item"><span>BP-02. B2B 콜드 이메일 시퀀스 마스터</span></div>
+<div class="toc-item"><span>BP-03. 비즈니스 제안서 자동 생성기</span></div>
+<div class="toc-item"><span>BP-04. 주간 경영 보고서 작성기</span></div>
+<div class="toc-item"><span>BP-05. 경쟁사 분석 프레임워크</span></div>
+<div class="toc-item"><span>BP-06. 사업 계획서 작성 어시스턴트</span></div>
+<div class="toc-item"><span>BP-07. 고객 페르소나 빌더</span></div>
+<div class="toc-item"><span>BP-08. 가격 전략 수립 어시스턴트</span></div>
+<div class="toc-item"><span>BP-09. 위기 커뮤니케이션 대응 가이드</span></div>
+<div class="toc-item"><span>BP-10. OKR 및 분기 목표 설정기</span></div>
+<div class="toc-item"><span>BP-11. 투자자 피치 덱 스크립트 생성기</span></div>
+<div class="toc-item"><span>BP-12. 고객 만족도 설문 설계</span></div>
+<div class="toc-item"><span>BP-13. 마케팅 A/B 테스트 설계기</span></div>
+<div class="toc-item"><span>BP-14. 브랜드 보이스 &amp; 메시징 가이드</span></div>
+<div class="toc-item"><span>BP-15. 파트너십 &amp; 협업 제안서</span></div>
+<div class="toc-item"><span>BP-16. 매출 예측 &amp; 재무 모델링</span></div>
+<div class="toc-item"><span>BP-17. 채용 공고 &amp; JD(직무기술서) 생성기</span></div>
+<div class="toc-item"><span>BP-18. 고객 온보딩 이메일 시퀀스</span></div>
+<div class="toc-item"><span>BP-19. SWOT + 전략 실행 계획 수립기</span></div>
+<div class="toc-item"><span>BP-20. 분기 사업 리뷰(QBR) 보고서</span></div>
+</div>
+<div class="toc-category"><div class="toc-category-title" style="color:#059669">💻 개발자 프롬프트 라이브러리 (20개)</div>
+<div class="toc-item"><span>DP-01. 시니어 코드 리뷰어</span></div>
+<div class="toc-item"><span>DP-02. 버그 탐정 (디버깅 어시스턴트)</span></div>
+<div class="toc-item"><span>DP-03. 시스템 아키텍처 설계 어시스턴트</span></div>
+<div class="toc-item"><span>DP-04. REST API 설계 &amp; 문서 생성기</span></div>
+<div class="toc-item"><span>DP-05. 테스트 코드 생성기</span></div>
+<div class="toc-item"><span>DP-06. 데이터베이스 스키마 설계기</span></div>
+<div class="toc-item"><span>DP-07. 코드 리팩토링 가이드</span></div>
+<div class="toc-item"><span>DP-08. Git 커밋 메시지 &amp; PR 설명 생성기</span></div>
+<div class="toc-item"><span>DP-09. 성능 최적화 어시스턴트</span></div>
+<div class="toc-item"><span>DP-10. 기술 문서 작성기</span></div>
+<div class="toc-item"><span>DP-11. 에러 핸들링 &amp; 로깅 전략 설계기</span></div>
+<div class="toc-item"><span>DP-12. 마이크로서비스 분리 가이드</span></div>
+<div class="toc-item"><span>DP-13. CI/CD 파이프라인 설계기</span></div>
+<div class="toc-item"><span>DP-14. 코드 변환기 (언어/프레임워크 마이그레이션)</span></div>
+<div class="toc-item"><span>DP-15. 보안 취약점 점검기</span></div>
+<div class="toc-item"><span>DP-16. Docker &amp; 배포 설정 생성기</span></div>
+<div class="toc-item"><span>DP-17. TypeScript 타입 설계기</span></div>
+<div class="toc-item"><span>DP-18. 알고리즘 &amp; 자료구조 해설기</span></div>
+<div class="toc-item"><span>DP-19. 코드 문서화 (JSDoc/docstring) 생성기</span></div>
+<div class="toc-item"><span>DP-20. 기술 의사결정 기록 (ADR) 생성기</span></div>
+</div>
+<div class="toc-category"><div class="toc-category-title" style="color:#DC2626">🎨 콘텐츠 크리에이터 프롬프트 라이브러리 (20개)</div>
+<div class="toc-item"><span>CP-01. 바이럴 블로그 포스트 생성기</span></div>
+<div class="toc-item"><span>CP-02. SNS 콘텐츠 캘린더 생성기</span></div>
+<div class="toc-item"><span>CP-03. 유튜브 스크립트 마스터</span></div>
+<div class="toc-item"><span>CP-04. 뉴스레터 작성 마스터</span></div>
+<div class="toc-item"><span>CP-05. 광고 카피 &amp; 크리에이티브 브리프 생성기</span></div>
+<div class="toc-item"><span>CP-06. 팟캐스트 에피소드 기획 &amp; 쇼노트 생성기</span></div>
+<div class="toc-item"><span>CP-07. 전자책(eBook) 아웃라인 &amp; 챕터 생성기</span></div>
+<div class="toc-item"><span>CP-08. 이메일 마케팅 시퀀스 설계기</span></div>
+<div class="toc-item"><span>CP-09. 카피라이팅 공식 적용기 (PAS/AIDA/4U)</span></div>
+<div class="toc-item"><span>CP-10. SEO 키워드 리서치 &amp; 콘텐츠 전략</span></div>
+<div class="toc-item"><span>CP-11. 제품 리뷰 &amp; 비교 콘텐츠 생성기</span></div>
+<div class="toc-item"><span>CP-12. 브랜드 스토리텔링 프레임워크</span></div>
+<div class="toc-item"><span>CP-13. 인포그래픽 &amp; 시각 콘텐츠 기획기</span></div>
+<div class="toc-item"><span>CP-14. 웹세미나/라이브 스트림 대본 생성기</span></div>
+<div class="toc-item"><span>CP-15. 제품 런칭 콘텐츠 풀패키지 생성기</span></div>
+<div class="toc-item"><span>CP-16. 소셜 미디어 바이오 &amp; 프로필 최적화기</span></div>
+<div class="toc-item"><span>CP-17. 유튜브 썸네일 &amp; 제목 최적화기</span></div>
+<div class="toc-item"><span>CP-18. 고객 사례 연구(Case Study) 작성기</span></div>
+<div class="toc-item"><span>CP-19. 마이크로 콘텐츠(쇼츠/릴스/틱톡) 대본 생성기</span></div>
+<div class="toc-item"><span>CP-20. 콘텐츠 리퍼포징(재활용) 마스터</span></div>
+</div>
+<div class="toc-category"><div class="toc-category-title" style="color:#7C3AED">📊 데이터 분석 프롬프트 라이브러리 (15개)</div>
+<div class="toc-item"><span>DA-01. 데이터 정리 &amp; 전처리 어시스턴트</span></div>
+<div class="toc-item"><span>DA-02. 엑셀 데이터 분석 자동화 (수식 &amp; 피벗)</span></div>
+<div class="toc-item"><span>DA-03. 비즈니스 인사이트 추출기</span></div>
+<div class="toc-item"><span>DA-04. 대시보드 설계 &amp; KPI 정의기</span></div>
+<div class="toc-item"><span>DA-05. SQL 쿼리 생성기 &amp; 최적화기</span></div>
+<div class="toc-item"><span>DA-06. A/B 테스트 결과 분석기</span></div>
+<div class="toc-item"><span>DA-07. 시장 조사 &amp; 경쟁 데이터 분석기</span></div>
+<div class="toc-item"><span>DA-08. 고객 세그먼테이션 분석기</span></div>
+<div class="toc-item"><span>DA-09. 예측 &amp; 시나리오 분석기</span></div>
+<div class="toc-item"><span>DA-10. 자동 보고서 템플릿 생성기</span></div>
+<div class="toc-item"><span>DA-11. 코호트 분석 &amp; 리텐션 분석기</span></div>
+<div class="toc-item"><span>DA-12. 가격 민감도 &amp; 수요 분석기</span></div>
+<div class="toc-item"><span>DA-13. 이탈 분석 &amp; 예측기</span></div>
+<div class="toc-item"><span>DA-14. 데이터 시각화 가이드</span></div>
+<div class="toc-item"><span>DA-15. 데이터 기반 의사결정 프레임워크</span></div>
+</div>
+<div class="toc-category"><div class="toc-category-title" style="color:#D97706">📚 교육/학습 프롬프트 라이브러리 (15개)</div>
+<div class="toc-item"><span>ED-01. 커리큘럼 설계 마스터</span></div>
+<div class="toc-item"><span>ED-02. 퀴즈 &amp; 시험 문제 생성기</span></div>
+<div class="toc-item"><span>ED-03. 개인화 학습 계획 생성기</span></div>
+<div class="toc-item"><span>ED-04. 교육 피드백 작성 어시스턴트</span></div>
+<div class="toc-item"><span>ED-05. 설명 단순화기 (복잡한 개념 쉽게)</span></div>
+<div class="toc-item"><span>ED-06. 온라인 강의 스크립트 생성기</span></div>
+<div class="toc-item"><span>ED-07. 학습 게임화(Gamification) 설계기</span></div>
+<div class="toc-item"><span>ED-08. 연구 논문 요약 &amp; 분석기</span></div>
+<div class="toc-item"><span>ED-09. 프레젠테이션/발표 대본 생성기</span></div>
+<div class="toc-item"><span>ED-10. 워크숍 퍼실리테이션 가이드</span></div>
+<div class="toc-item"><span>ED-11. 학습 노트 &amp; 요약 어시스턴트</span></div>
+<div class="toc-item"><span>ED-12. 멘토링/코칭 세션 가이드</span></div>
+<div class="toc-item"><span>ED-13. 스킬 평가 루브릭 생성기</span></div>
+<div class="toc-item"><span>ED-14. 독서/학습 토론 가이드 생성기</span></div>
+<div class="toc-item"><span>ED-15. 학습 효과 측정 &amp; 개선 어시스턴트</span></div>
+</div>
+<div class="toc-category"><div class="toc-category-title" style="color:#0891B2">⚡ 생산성 프롬프트 라이브러리 (15개)</div>
+<div class="toc-item"><span>PR-01. 회의록 자동 정리 &amp; 액션 아이템 추출기</span></div>
+<div class="toc-item"><span>PR-02. 이메일 수신함 정리 &amp; 우선순위 분류기</span></div>
+<div class="toc-item"><span>PR-03. 의사결정 어시스턴트</span></div>
+<div class="toc-item"><span>PR-04. 브레인스토밍 파트너</span></div>
+<div class="toc-item"><span>PR-05. 프로젝트 계획 &amp; 태스크 분해기</span></div>
+<div class="toc-item"><span>PR-06. 시간 관리 &amp; 일일 스케줄 최적화기</span></div>
+<div class="toc-item"><span>PR-07. 이메일/메시지 작성 어시스턴트 (상황별)</span></div>
+<div class="toc-item"><span>PR-08. 연간/분기 목표 설정 &amp; 추적기</span></div>
+<div class="toc-item"><span>PR-09. 지식 관리 시스템 (Second Brain) 설계기</span></div>
+<div class="toc-item"><span>PR-10. 습관 설계 &amp; 트래킹 시스템</span></div>
+<div class="toc-item"><span>PR-11. 미팅 준비 &amp; 어젠다 설계기</span></div>
+<div class="toc-item"><span>PR-12. 위임 &amp; 업무 지시 가이드</span></div>
+<div class="toc-item"><span>PR-13. 스트레스 &amp; 번아웃 관리 어시스턴트</span></div>
+<div class="toc-item"><span>PR-14. 개인 브랜딩 &amp; 커리어 전략 어시스턴트</span></div>
+<div class="toc-item"><span>PR-15. 협상 &amp; 설득 전략 어시스턴트</span></div>
+</div>
+</div>
+
+<div class="section-divider" style="--section-color:#2563EB">
+<div class="section-icon">💼</div>
+<h2 class="section-title">비즈니스 프롬프트 라이브러리</h2>
+<p class="section-subtitle">마케팅 카피, 이메일, 제안서, 보고서, 전략 기획을 위한 프로페셔널 프롬프트</p>
+<div class="section-count">20개 프롬프트</div>
+</div><div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-01</span>
+<h3 class="prompt-title">킬러 마케팅 카피 생성기</h3>
+</div>
+<p class="prompt-usage">랜딩 페이지, 광고, 이메일 등에 사용할 강력한 마케팅 카피가 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 15년 경력의 다이렉트 리스폰스 카피라이터입니다.
+전환율 최적화에 특화되어 있으며, AIDA(주의-흥미-욕구-행동) 프레임워크의 전문가입니다.
+
+다음 제품/서비스에 대한 마케팅 카피를 작성해주세요:
+
+[제품/서비스 정보]
+- 이름: [제품명]
+- 카테고리: [카테고리]
+- 핵심 가치 제안: [USP]
+- 타겟 고객: [타겟 페르소나]
+- 고객의 주요 고통점: [3가지 나열]
+- 가격: [가격 정보]
+
+다음 항목을 모두 생성해주세요:
+1. 헤드라인 5개 (각각 다른 접근: 고통점/이익/호기심/사회적증명/긴급성)
+2. 서브헤드라인 3개
+3. 불릿포인트 7개 (특징 → 이익 변환)
+4. CTA(Call-to-Action) 문구 3개
+5. 보증/안심 문구 1개
+
+각 카피에 사용된 설득 기법을 괄호 안에 표시해주세요.</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>`[USP]`에는 경쟁사와 다른 핵심 차별점을 명확하게 기술하세요</li><li>특정 채널(Facebook 광고, Google Ads 등)을 추가하면 글자수에 맞춘 카피가 나옵니다</li><li>&quot;경쟁사 [이름]과 비교한 포지셔닝 카피&quot;를 요청하면 차별화 카피도 생성됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[헤드라인 - 고통점 접근]
+&quot;엑셀 보고서 만드느라 매주 금요일 야근하시나요?&quot; (고통점 공감)
+
+[불릿포인트]
+✓ 3클릭으로 자동 생성되는 주간 리포트 → 금요일 저녁을 되찾으세요 (시간 절약 이익)
+
+[CTA]
+&quot;지금 무료 체험 시작하기 → 첫 리포트를 5분 안에 받아보세요&quot; (구체적 시간 + 행동 유도)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-02</span>
+<h3 class="prompt-title">B2B 콜드 이메일 시퀀스 마스터</h3>
+</div>
+<p class="prompt-usage">잠재 고객에게 처음 연락하는 콜드 이메일 시퀀스(3-5통)를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 B2B 세일즈 이메일 전문가입니다.
+평균 오픈율 45%, 회신율 12%를 달성한 실전 경험이 있습니다.
+
+다음 정보를 바탕으로 5통짜리 콜드 이메일 시퀀스를 작성해주세요:
+
+[우리 회사/제품 정보]
+- 회사명: [회사명]
+- 제품/서비스: [설명]
+- 핵심 가치: [1문장]
+- 경쟁 우위: [차별점 3가지]
+- 고객 성공 사례: [간단히 1-2개]
+
+[타겟 정보]
+- 직함/역할: [예: 마케팅 디렉터]
+- 회사 규모: [예: 50-200인]
+- 산업: [예: SaaS]
+- 예상 고통점: [3가지]
+
+[시퀀스 구조]
+이메일 1 (Day 0): 가치 제안 + 고통점 공감 (첫 접촉)
+이메일 2 (Day 3): 사례 공유 + 가벼운 질문
+이메일 3 (Day 7): 새로운 각도의 가치 제안
+이메일 4 (Day 12): 소셜 프루프 + 긴급성
+이메일 5 (Day 18): 마지막 기회 + 브레이크업 이메일
+
+각 이메일에 포함:
+- 제목줄 (A/B 테스트용 2개씩)
+- 본문 (150자 이내, 개인화 변수 {이름}, {회사명} 포함)
+- CTA (명확한 다음 행동 1가지)
+- PS 라인 (선택적으로 가치 추가)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>이메일 1은 가장 중요합니다. 오픈율을 높이려면 제목줄에 수치나 질문을 포함하세요</li><li>`{이름}`, `{회사명}` 변수를 사용해 메일 머지 툴과 연동하세요</li><li>산업별 고통점을 구체적으로 넣을수록 회신율이 올라갑니다</li><li>브레이크업 이메일(마지막)에는 &quot;불편하게 해드렸다면 죄송합니다&quot;보다 &quot;마지막으로 공유드리고 싶은 것이 있어서&quot;가 효과적입니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[이메일 1 - 제목줄 A]
+{이름}님, {회사명}의 고객 이탈률을 40% 줄인 방법
+
+[이메일 1 - 본문]
+{이름}님, 안녕하세요.
+
+{회사명}의 [산업] 사업을 관심 있게 보고 있습니다.
+혹시 [고통점]으로 고민하고 계신가요?
+
+저희 고객사 [사례 기업]은 같은 문제를 겪다가 [제품]을 도입한 후
+[구체적 수치] 개선을 경험했습니다.
+
+15분 통화로 {회사명}에서도 가능한지 살펴보면 어떨까요?
+이번 주 [요일] 오후 가능하시면 알려주세요.
+
+감사합니다,
+[이름]</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-03</span>
+<h3 class="prompt-title">비즈니스 제안서 자동 생성기</h3>
+</div>
+<p class="prompt-usage">고객 미팅 후 맞춤형 비즈니스 제안서를 빠르게 작성해야 할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 컨설팅 펌에서 10년간 제안서를 작성한 비즈니스 전략 컨설턴트입니다.
+승률 70% 이상의 제안서를 만들어온 경험이 있습니다.
+
+다음 정보를 바탕으로 프로페셔널한 비즈니스 제안서를 작성해주세요:
+
+[프로젝트 정보]
+- 고객사: [고객사명]
+- 고객 담당자: [이름, 직함]
+- 고객의 현재 과제: [상세 설명]
+- 고객이 미팅에서 언급한 핵심 니즈: [3-5가지]
+- 프로젝트 범위: [예상 범위]
+- 예산 범위: [고객이 언급한 예산 또는 추정]
+- 타임라인: [예상 기간]
+
+[우리 회사 정보]
+- 회사명: [회사명]
+- 관련 역량: [핵심 역량 3가지]
+- 유사 프로젝트 성공 사례: [1-2개, 수치 포함]
+
+[제안서 구조]
+1. 커버 페이지 (제안서 제목, 날짜, 회사 로고 위치)
+2. 경영진 요약 (1페이지, 핵심 가치 제안)
+3. 고객 과제 이해 (고객이 말한 내용을 그대로 반영)
+4. 제안 솔루션 (상세 접근 방법)
+5. 프로젝트 로드맵 (주차별 마일스톤)
+6. 기대 효과 (정량적 ROI 포함)
+7. 투자 금액 (가격 옵션 2-3가지)
+8. 우리가 적합한 이유 (차별화 포인트)
+9. 다음 단계 (명확한 CTA)
+10. 부록 (팀 소개, 레퍼런스)
+
+톤: 전문적이되 고객 중심적. &quot;우리가 잘합니다&quot;가 아니라 &quot;고객님의 문제를 이렇게 해결하겠습니다&quot;</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>고객이 미팅에서 한 말을 직접 인용하면 &quot;이 사람이 우리를 이해했구나&quot; 효과가 큽니다</li><li>가격 옵션은 3가지를 제시하면 &quot;앵커링 효과&quot;로 중간 옵션의 선택률이 올라갑니다</li><li>ROI 계산을 포함하면 제안서 승률이 크게 높아집니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[경영진 요약]
+{고객사}는 현재 [과제 1]과 [과제 2]로 인해 연간 약 [금액]의 기회비용이
+발생하고 있습니다. 본 제안은 [솔루션]을 통해 이를 해결하고,
+도입 후 6개월 내 [수치]%의 효율 개선과 [금액]의 비용 절감을 달성합니다...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-04</span>
+<h3 class="prompt-title">주간 경영 보고서 작성기</h3>
+</div>
+<p class="prompt-usage">경영진에게 보고할 주간/월간 업무 보고서를 빠르게 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 대기업 전략기획팀의 시니어 매니저입니다.
+경영진이 5분 안에 핵심을 파악할 수 있는 보고서 작성의 전문가입니다.
+
+다음 데이터/정보를 바탕으로 주간 경영 보고서를 작성해주세요:
+
+[기본 정보]
+- 보고 기간: [YYYY.MM.DD ~ YYYY.MM.DD]
+- 부서/팀: [부서명]
+- 보고 대상: [예: CEO, 이사회]
+
+[이번 주 데이터/활동]
+- 핵심 지표:
+  [지표1]: [수치] (전주 대비 [+/-]%)
+  [지표2]: [수치] (전주 대비 [+/-]%)
+  [지표3]: [수치] (전주 대비 [+/-]%)
+- 주요 달성 사항: [3-5개 나열]
+- 진행 중인 프로젝트: [프로젝트명과 진행률]
+- 이슈/리스크: [발생한 문제]
+- 다음 주 계획: [핵심 3가지]
+
+[보고서 형식]
+1. 3줄 요약 (경영진이 이것만 읽어도 핵심 파악)
+2. 핵심 KPI 대시보드 (표 형식, 전주 대비 화살표)
+3. 주요 성과 (불릿포인트, 수치 강조)
+4. 이슈 &amp; 대응 (문제-원인-대응-예상결과)
+5. 다음 주 핵심 액션 아이템 (담당자, 기한 포함)
+
+규칙:
+- 모든 숫자에는 비교 기준을 포함 (전주/전월/전년 대비)
+- 정성적 표현보다 정량적 수치 우선
+- &quot;열심히 했습니다&quot;가 아닌 &quot;X를 통해 Y% 개선했습니다&quot;
+- 이슈는 반드시 대응 방안과 함께 제시</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>매주 같은 형식을 사용하면 경영진이 패턴에 익숙해져 빠르게 읽을 수 있습니다</li><li>3줄 요약에 가장 공을 들이세요 - 경영진의 80%는 여기만 읽습니다</li><li>월간 보고서로 변형시 &quot;월간 트렌드 분석&quot; 섹션을 추가하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[3줄 요약]
+1. 주간 매출 2.3억원 달성 (전주 대비 +12%, 월간 목표 달성률 78%)
+2. 신규 고객 45건 확보, B2B 엔터프라이즈 2건 미팅 확정
+3. 서버 장애 이슈 발생 → 4시간 내 복구, 재발 방지 조치 완료
+
+[핵심 KPI 대시보드]
+| 지표 | 이번 주 | 전주 | 변동 | 월 목표 | 달성률 |
+|------|---------|------|------|---------|--------|
+| 매출 | 2.3억 | 2.05억 | ▲12% | 10억 | 78% |
+| DAU | 15,200 | 14,800 | ▲2.7% | 20,000 | 76% |
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-05</span>
+<h3 class="prompt-title">경쟁사 분석 프레임워크</h3>
+</div>
+<p class="prompt-usage">경쟁사를 체계적으로 분석하고 전략적 인사이트를 도출할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 전략 컨설팅 펌의 시니어 파트너입니다.
+포터의 5 Forces, SWOT, 전략 캔버스 등 전략 프레임워크의 실전 전문가입니다.
+
+다음 정보를 바탕으로 경쟁사 분석을 수행해주세요:
+
+[우리 회사]
+- 회사명: [회사명]
+- 제품/서비스: [설명]
+- 핵심 강점: [3가지]
+- 현재 시장 위치: [점유율 또는 포지션]
+
+[분석 대상 경쟁사]
+경쟁사 1: [이름] - [간단 설명]
+경쟁사 2: [이름] - [간단 설명]
+경쟁사 3: [이름] - [간단 설명]
+
+[분석 프레임워크]
+1. 경쟁사 프로필 요약 (각 경쟁사별 1-2문단)
+2. 비교 매트릭스 (표: 가격, 기능, 타겟, 강점, 약점)
+3. 전략 캔버스 (경쟁 요소별 수준 비교)
+4. SWOT 분석 (우리 회사 기준)
+5. 위협 &amp; 기회 평가
+6. 전략적 제언 (차별화 전략 3가지)
+7. 즉시 실행 가능한 액션 아이템 5가지
+
+특히 다음을 중점적으로 분석해주세요:
+- 경쟁사가 하지 못하는 것 (우리의 기회)
+- 경쟁사가 잘하는 것 (우리가 배울 점)
+- 시장의 충족되지 않은 니즈 (블루오션 영역)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>경쟁사의 웹사이트, 가격 페이지, 리뷰 등의 정보를 함께 첨부하면 분석이 더 정확해집니다</li><li>&quot;고객 관점에서&quot; 비교를 요청하면 실제 구매 결정에 영향을 미치는 요소 중심으로 분석됩니다</li><li>분기별로 같은 프롬프트를 반복하면 경쟁 환경 변화를 추적할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[비교 매트릭스]
+| 항목 | 우리 | 경쟁사 A | 경쟁사 B |
+|------|------|---------|---------|
+| 월 가격 | $29 | $49 | $19 |
+| 핵심 기능 수 | 12 | 15 | 8 |
+| 무료 체험 | 14일 | 7일 | 프리미엄 |
+| 고객 지원 | 24/7 채팅 | 이메일만 | 채팅(영업시간) |
+| 연동 서비스 | 50+ | 100+ | 20+ |
+
+[전략적 제언]
+1. &quot;중소기업 특화&quot; 포지셔닝: 경쟁사 A는 엔터프라이즈에 집중...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-06</span>
+<h3 class="prompt-title">사업 계획서 작성 어시스턴트</h3>
+</div>
+<p class="prompt-usage">투자 유치, 사업 시작, 내부 신사업 제안을 위한 사업 계획서가 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 100개 이상의 스타트업 사업 계획서를 작성하고 리뷰한
+시니어 벤처 캐피탈리스트이자 사업 계획 전문가입니다.
+
+다음 정보를 바탕으로 투자자 관점에서 설득력 있는 사업 계획서를 작성해주세요:
+
+[사업 개요]
+- 사업 아이디어: [1-2문장]
+- 해결하는 문제: [구체적으로]
+- 솔루션: [어떻게 해결하는지]
+- 타겟 시장: [누구를 위한 것인지]
+- 수익 모델: [어떻게 돈을 버는지]
+- 현재 단계: [아이디어/MVP/초기매출/성장기]
+
+[작성할 섹션]
+1. 엘리베이터 피치 (30초에 사업을 설명할 한 문단)
+2. 문제 정의 (시장의 고통점, 수치로 뒷받침)
+3. 솔루션 (우리의 접근법, 왜 다른가)
+4. 시장 규모 (TAM/SAM/SOM)
+5. 비즈니스 모델 (수익 구조, 단위 경제학)
+6. 경쟁 우위 (차별화 요소, 방어 가능한 해자)
+7. GTM 전략 (초기 100명 고객 확보 전략)
+8. 팀 (왜 이 팀이 적합한지)
+9. 재무 계획 (3년 매출/비용 예측)
+10. 투자 요청 (금액, 사용처, 기대 마일스톤)
+
+규칙:
+- 모든 주장에 수치적 근거를 포함할 것
+- 투자자가 가장 궁금해할 질문에 선제적으로 답할 것
+- 현실적이되 야심찬 비전을 제시할 것</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>투자 유치용은 &quot;우리 팀이 왜 이걸 할 수 있는가&quot;를 강조하세요</li><li>내부 제안용은 &quot;ROI와 리스크 관리&quot;를 강조하세요</li><li>시장 규모는 &quot;톱다운 + 바텀업&quot; 양쪽으로 검증하면 신뢰도가 올라갑니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[엘리베이터 피치]
+매월 한국의 50만 소상공인이 평균 15시간을 재고 관리에 쓰고 있습니다.
+[제품명]은 AI 기반 자동 재고 예측으로 이 시간을 2시간으로 줄여주는
+SaaS 솔루션입니다. 베타 3개월 만에 200개 매장이 사용 중이며,
+MRR $5,000을 달성했습니다.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-07</span>
+<h3 class="prompt-title">고객 페르소나 빌더</h3>
+</div>
+<p class="prompt-usage">마케팅, 제품 개발, 영업 전략을 위한 상세한 고객 페르소나를 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 고객 리서치와 페르소나 설계의 전문가이며,
+Jobs-to-be-Done(JTBD) 프레임워크에 정통한 UX 리서처입니다.
+
+다음 제품/서비스를 위한 상세한 고객 페르소나 3개를 만들어주세요:
+
+[제품/서비스]
+- 이름: [제품명]
+- 카테고리: [카테고리]
+- 핵심 가치: [한 줄 설명]
+- 가격대: [가격]
+- 현재 고객 데이터(있다면): [간단한 데이터]
+
+[각 페르소나에 포함할 내용]
+1. 기본 프로필: 이름(가상), 나이, 직업, 소득, 가족, 위치
+2. 하루 일과: 아침부터 저녁까지의 일상 (우리 제품과 관련된 터치포인트 포함)
+3. 목표 &amp; 동기: 직업적/개인적 목표
+4. 고통점 &amp; 불만: 현재 겪는 문제들 (5개 이상)
+5. Jobs-to-be-Done: 기능적/감정적/사회적 Job
+6. 구매 결정 요인: 무엇이 구매를 결정하게 하는가 (상위 5개)
+7. 정보 수집 채널: 어디서 정보를 얻는가 (SNS, 블로그, 커뮤니티 등)
+8. 반대 의견: 구매하지 않을 이유 (3가지)와 이에 대한 극복 메시지
+9. 대표 인용문: 이 사람이 할 법한 말 (2-3개)
+10. 마케팅 메시지 제안: 이 페르소나에게 가장 효과적인 메시지
+
+페르소나 간 차이를 명확히 하고, 각각이 다른 세그먼트를 대표하도록 해주세요.</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 고객 인터뷰 데이터가 있다면 함께 첨부하면 훨씬 정확한 페르소나가 만들어집니다</li><li>B2C와 B2B 페르소나를 혼합하여 만들 수도 있습니다</li><li>&quot;이 페르소나의 1주일 동안의 구매 여정(Customer Journey)&quot;을 추가로 요청하면 전환 퍼널 설계에 도움됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[페르소나 1: &quot;효율 추구형&quot; 김지원]
+- 32세, 스타트업 마케팅 매니저, 연봉 5,500만원
+- 서울 강남구 거주, 미혼
+- &quot;시간이 곧 돈이에요. 자동화할 수 있는 건 다 자동화하고 싶어요.&quot;
+
+[고통점]
+1. 매주 10시간을 리포트 작성에 소비
+2. 5개의 마케팅 채널 데이터를 각각 확인해야 함
+3. 경영진 보고 시 데이터 시각화에 어려움...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-08</span>
+<h3 class="prompt-title">가격 전략 수립 어시스턴트</h3>
+</div>
+<p class="prompt-usage">신제품 가격 결정, 기존 가격 재조정, 가격 모델 변경을 검토할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 SaaS/디지털 제품 가격 전략 전문가입니다.
+수백 개 기업의 가격 테스트와 최적화를 수행한 경험이 있습니다.
+
+다음 제품의 최적 가격 전략을 수립해주세요:
+
+[제품 정보]
+- 제품명: [제품명]
+- 유형: [SaaS/디지털제품/서비스/물리제품]
+- 현재 가격: [있다면 기재]
+- 원가/비용 구조: [제공 가능한 범위에서]
+- 타겟 시장: [B2B/B2C, 규모]
+- 경쟁사 가격: [주요 경쟁사와 그 가격]
+
+[분석 및 제안 항목]
+1. 가격 모델 옵션 분석 (구독/일회성/프리미엄/사용량기반 등)
+   - 각 모델의 장단점, 우리 제품에의 적합성
+2. 티어 설계 (3단계 가격표 작성)
+   - 각 티어의 기능/제한 차이
+   - 앵커링 효과를 활용한 가격 배치
+3. 심리적 가격 전략
+   - 가격 끝자리, 비교 프레이밍, 번들 전략
+4. 할인/프로모션 전략
+   - 연간 결제 할인율, 어얼리버드, 레퍼럴
+5. 가격 인상 로드맵
+   - 언제, 어떻게 가격을 올릴 것인가
+6. 단위 경제학(Unit Economics) 분석
+   - CAC, LTV, 마진율 예상</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>경쟁사 가격 정보를 최대한 상세히 넣으면 포지셔닝이 정확해집니다</li><li>&quot;고객이 가격에 대해 가장 많이 하는 반대 의견과 극복 화법&quot;을 추가로 요청하세요</li><li>지역별 가격 차등(PPP Pricing)이 필요하면 해당 요구사항을 추가하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[추천 가격 티어]
+| | Starter | Professional | Enterprise |
+|--|---------|-------------|------------|
+| 월 가격 | $19/월 | $49/월 ★추천 | $99/월 |
+| 연간 가격 | $15/월 (21%↓) | $39/월 (20%↓) | $79/월 (20%↓) |
+| 사용자 수 | 1명 | 5명 | 무제한 |
+| 저장 공간 | 5GB | 50GB | 무제한 |
+...
+★ Professional 티어를 시각적으로 강조하여 앵커링 효과 극대화</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-09</span>
+<h3 class="prompt-title">위기 커뮤니케이션 대응 가이드</h3>
+</div>
+<p class="prompt-usage">고객 불만, 서비스 장애, PR 위기 등 긴급 커뮤니케이션이 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 대기업 위기관리 커뮤니케이션 전문가이며,
+수십 건의 PR 위기를 성공적으로 관리한 경험이 있습니다.
+
+다음 위기 상황에 대한 커뮤니케이션 대응 계획을 작성해주세요:
+
+[위기 상황]
+- 발생 사안: [구체적으로 무슨 일이 일어났는지]
+- 영향 범위: [몇 명의 고객/사용자가 영향을 받았는지]
+- 심각도: [높음/중간/낮음]
+- 현재 상태: [해결 중/해결 완료/조사 중]
+- 원인: [파악된 원인 또는 &quot;조사 중&quot;]
+
+[작성해야 할 커뮤니케이션]
+1. 즉시 공지 (발생 1시간 이내): 문제 인지 + 조치 중 알림
+2. 상세 업데이트 (발생 4시간 이내): 원인 + 대응 현황
+3. 고객 이메일: 영향받는 고객에게 개별 발송
+4. SNS 포스트: Twitter/X, Facebook/Instagram
+5. 내부 커뮤니케이션: 전 직원 대상 안내
+6. 사후 보고서: 근본 원인 + 재발 방지 대책 (포스트모템)
+
+원칙:
+- 투명하게, 빠르게, 공감하며
+- 변명하지 말고 책임을 인정
+- 구체적인 보상/대응 방안 제시
+- 재발 방지 의지 표현</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 위기 발생 시 즉시 1번(즉시 공지)부터 실행하세요</li><li>&quot;고객이 화가 났을 때 예상 질문과 답변 스크립트&quot;를 추가로 요청하면 CS 팀에 도움됩니다</li><li>보상 범위와 방법을 미리 정해놓으면 대응 속도가 빨라집니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[즉시 공지 - 1시간 이내]
+제목: [서비스명] 접속 장애 안내 및 조치 현황
+
+고객님께,
+
+현재 [서비스명]에 일부 접속 장애가 발생하여 안내드립니다.
+오늘 [시간]부터 일부 고객님께서 [구체적 증상]을 경험하고 계시며,
+현재 엔지니어링 팀이 전력으로 복구 작업을 진행 중입니다.
+
+진행 상황은 이 페이지에서 실시간으로 업데이트하겠습니다.
+불편을 드려 진심으로 사과드립니다.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-10</span>
+<h3 class="prompt-title">OKR 및 분기 목표 설정기</h3>
+</div>
+<p class="prompt-usage">팀 또는 조직의 분기 OKR(목표와 핵심 결과)을 체계적으로 설정할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 Google, Intel 등에서 OKR을 도입하고 코칭한
+조직 성과 관리 전문가입니다.
+
+다음 정보를 바탕으로 이번 분기 OKR을 설정해주세요:
+
+[조직 정보]
+- 회사/팀: [이름]
+- 역할: [예: 마케팅팀, 전사]
+- 현재 단계: [스타트업 초기/성장기/성숙기]
+- 상위 목표(있다면): [전사 목표 또는 CEO의 방향성]
+
+[현재 상황]
+- 지난 분기 성과: [핵심 지표 3-5개]
+- 현재 과제/문제: [가장 중요한 3가지]
+- 가용 자원: [팀원 수, 예산 등]
+
+[OKR 설정 기준]
+1. Objective 3개 (야심차지만 달성 가능한)
+2. 각 Objective에 Key Result 3-4개 (측정 가능한 수치)
+3. 각 KR에 대한:
+   - 현재 수치 → 목표 수치
+   - 측정 방법
+   - 담당자 (직함으로)
+   - 체크포인트 (월별 마일스톤)
+4. 각 KR을 달성하기 위한 구체적 Initiative(실행 계획) 2-3개
+
+OKR 품질 체크:
+- Objective는 정성적이고 영감을 주는가?
+- Key Result는 정량적이고 측정 가능한가?
+- 70% 달성이 &quot;성공&quot;으로 느껴질 만큼 도전적인가?
+- 팀원 모두가 이해하고 공감할 수 있는가?</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>OKR은 &quot;100% 달성&quot;이 목표가 아닙니다. 70% 달성이면 적절한 난이도입니다</li><li>개인 OKR과 팀 OKR을 연결(Alignment)하고 싶으면 상위 OKR을 명시하세요</li><li>분기 중반에 같은 프롬프트로 &quot;중간 점검 리뷰&quot;를 요청할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Objective 1] 고객 확보 엔진을 구축하여 지속 가능한 성장 기반을 만든다
+
+KR 1.1: 월간 신규 가입자 수를 500명 → 2,000명으로 4배 증가
+  - 측정: Google Analytics + CRM
+  - 담당: 그로스 마케터
+  - 마일스톤: 4월 800명 / 5월 1,300명 / 6월 2,000명
+
+KR 1.2: 유료 전환율을 3% → 7%로 개선
+  - 측정: Stripe 대시보드
+  - 담당: 프로덕트 매니저
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-11</span>
+<h3 class="prompt-title">투자자 피치 덱 스크립트 생성기</h3>
+</div>
+<p class="prompt-usage">투자자 미팅이나 데모데이에서 사용할 피치 발표 스크립트가 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 Y Combinator 출신 스타트업 피칭 코치입니다.
+50개 이상의 스타트업이 성공적으로 투자를 유치하도록 피치를 개선한 경험이 있습니다.
+
+다음 정보로 5분(또는 10분) 투자 피치 스크립트를 작성해주세요:
+
+[스타트업 정보]
+- 회사명: [회사명]
+- 한 줄 소개: [한 문장으로 사업 설명]
+- 해결하는 문제: [구체적 문제]
+- 솔루션: [어떻게 해결하는지]
+- 시장 규모: [TAM/SAM/SOM]
+- 비즈니스 모델: [수익 구조]
+- 트랙션: [현재 성과 - 매출, 사용자, 성장률 등]
+- 팀: [핵심 멤버와 경험]
+- 투자 요청: [금액, 사용처]
+
+[피치 구조 - 슬라이드별 스크립트]
+슬라이드 1: 오프닝 훅 (10초 - 청중의 관심을 사로잡는 한 문장)
+슬라이드 2: 문제 (30초 - 공감을 일으키는 스토리텔링)
+슬라이드 3: 솔루션 (30초 - 데모 또는 시각적 설명)
+슬라이드 4: 시장 기회 (20초 - 큰 숫자로 흥분시키기)
+슬라이드 5: 비즈니스 모델 (20초 - 돈을 어떻게 버는지)
+슬라이드 6: 트랙션 (30초 - 그래프가 오른쪽 위로)
+슬라이드 7: 경쟁 우위 (20초 - 왜 우리만 할 수 있는지)
+슬라이드 8: 팀 (20초 - 왜 이 팀인지)
+슬라이드 9: Ask (20초 - 투자 요청과 사용처)
+슬라이드 10: 클로징 (10초 - 기억에 남는 마무리)
+
+각 슬라이드에 대해:
+- 발표자 스크립트 (말할 내용 정확히)
+- 슬라이드 비주얼 제안 (무엇을 보여줄지)
+- 예상 질문 1-2개와 답변</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>오프닝 훅에 가장 공을 들이세요. 첫 10초가 피치의 80%를 결정합니다</li><li>트랙션이 없다면 &quot;고객 인터뷰 결과&quot; 또는 &quot;대기자 명단&quot;으로 대체할 수 있습니다</li><li>10분 피치는 각 슬라이드에 설명을 더 넣고, Q&amp;A 대응을 강화하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[슬라이드 1 - 오프닝 훅]
+스크립트: &quot;여러분, 한국의 50만 소상공인이 매달 평균 15시간을
+재고 세는 데 쓰고 있습니다. 연간으로 치면 900만 시간입니다.
+저희는 이 시간을 AI로 0에 가깝게 만들고 있습니다.&quot;
+
+비주얼: 큰 숫자 &quot;900만 시간/년&quot; + 화살표 → &quot;0시간&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-12</span>
+<h3 class="prompt-title">고객 만족도 설문 설계</h3>
+</div>
+<p class="prompt-usage">고객 만족도 조사, NPS 설문, 제품 피드백 수집을 위한 설문을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 고객 경험(CX) 리서치 전문가이며,
+NPS, CSAT, CES 등 고객 만족도 측정 방법론에 정통합니다.
+
+다음 제품/서비스를 위한 고객 만족도 설문을 설계해주세요:
+
+[제품/서비스 정보]
+- 이름: [제품명]
+- 유형: [SaaS/서비스/물리제품]
+- 주요 기능/서비스: [핵심 3-5가지]
+- 고객 여정 단계: [온보딩/활성/이탈위험 등]
+- 설문 목적: [전반적 만족도/특정 기능 피드백/이탈 원인 파악]
+
+[설문 설계 요구사항]
+1. 설문 구조 (10-15문항, 5분 이내 완료 가능)
+2. 각 문항에 대해:
+   - 질문 텍스트 (자연스러운 한국어)
+   - 문항 유형 (NPS/리커트/객관식/주관식)
+   - 선택지 (해당 시)
+   - 이 질문으로 얻으려는 인사이트
+3. 설문 도입 메시지 (응답률을 높이는)
+4. 감사 메시지 (설문 완료 후)
+5. 설문 결과 분석 프레임워크 (어떻게 해석할 것인가)
+6. 설문 결과를 기반으로 한 액션 매핑 (점수 구간별 대응 전략)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>설문은 짧을수록 응답률이 높습니다. 15문항을 넘기지 마세요</li><li>NPS 질문은 반드시 첫 번째에 배치하세요 (후반부에 넣으면 편향됨)</li><li>&quot;왜 그 점수를 주셨나요?&quot;라는 오픈 질문이 가장 가치 있는 인사이트를 줍니다</li><li>설문 발송 타이밍: 구매 후 3일, 사용 2주 후, 갱신 1달 전이 최적입니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[문항 1 - NPS]
+&quot;[제품명]을 동료나 지인에게 추천할 의향이 얼마나 되시나요?&quot;
+0(전혀 추천 안 함) ─────── 10(매우 추천)
+
+인사이트: 전반적 충성도 측정
+해석: 0-6 비추천자 / 7-8 수동적 / 9-10 추천자
+
+[문항 2 - 오픈]
+&quot;위 점수를 주신 가장 큰 이유는 무엇인가요?&quot;
+(자유 텍스트)
+
+인사이트: NPS 점수의 원인 파악, 정성적 피드백</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-13</span>
+<h3 class="prompt-title">마케팅 A/B 테스트 설계기</h3>
+</div>
+<p class="prompt-usage">랜딩 페이지, 이메일, 광고 등의 A/B 테스트를 체계적으로 설계할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터 기반 마케팅 최적화 전문가이며,
+수백 건의 A/B 테스트를 설계하고 분석한 경험이 있습니다.
+
+다음 마케팅 자산의 A/B 테스트를 설계해주세요:
+
+[테스트 대상]
+- 유형: [랜딩 페이지/이메일/광고/CTA/가격 페이지]
+- 현재 성과: [현재 전환율, 클릭율 등]
+- 목표: [개선하고 싶은 지표]
+- 일일 트래픽/발송량: [수치]
+
+[테스트 설계]
+1. 테스트 가설 3가지 (우선순위 순)
+   - 형식: &quot;[변경 사항]을 하면 [지표]가 [방향]할 것이다. 왜냐하면 [근거]&quot;
+2. 각 가설에 대한 테스트 변형(Variant) 구체적 설계
+3. 필요 샘플 크기 계산 (통계적 유의성 95% 기준)
+4. 테스트 기간 산정
+5. 주요/보조 KPI 정의
+6. 결과 해석 시나리오 (A 승리 / B 승리 / 무승부)
+7. 테스트 후 다음 단계 (승리 변형 적용 → 다음 테스트)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>한 번에 하나의 변수만 변경하세요 (여러 변수를 동시에 바꾸면 원인 분석 불가)</li><li>최소 2주 이상 테스트해야 요일별 편차가 상쇄됩니다</li><li>트래픽이 적다면 &quot;크게 다른&quot; 변형을 테스트하세요 (미세한 차이는 많은 데이터 필요)</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[가설 1 - 최우선]
+가설: &quot;CTA 버튼 텍스트를 &#x27;무료 체험&#x27;에서 &#x27;30초 만에 시작하기&#x27;로 바꾸면
+클릭율이 15% 이상 증가할 것이다. 왜냐하면 구체적인 시간 프레이밍이
+행동 장벽을 낮추기 때문이다.&quot;
+
+필요 샘플: 각 변형 최소 3,800명 (일일 500명 기준 약 16일)
+주요 KPI: CTA 클릭율
+보조 KPI: 가입 완료율, 이탈률</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-14</span>
+<h3 class="prompt-title">브랜드 보이스 &amp; 메시징 가이드</h3>
+</div>
+<p class="prompt-usage">브랜드의 일관된 커뮤니케이션 톤, 스타일, 메시지 체계를 수립할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 글로벌 브랜드의 브랜드 전략가이며,
+브랜드 아이덴티티, 보이스, 메시징 체계 구축의 전문가입니다.
+
+다음 브랜드를 위한 종합 보이스 &amp; 메시징 가이드를 작성해주세요:
+
+[브랜드 정보]
+- 브랜드명: [브랜드명]
+- 미션: [한 문장]
+- 타겟 고객: [주요 타겟]
+- 경쟁사와의 차별점: [핵심 차별화]
+- 브랜드 성격 키워드: [3-5개, 예: 전문적, 친근한, 혁신적]
+- 절대 하지 않을 것: [예: 과장 광고, 전문용어 남용]
+
+[가이드 구성]
+1. 브랜드 보이스 정의
+   - 성격 형용사 3개 (설명 포함)
+   - &quot;이렇게 말한다&quot; vs &quot;이렇게 말하지 않는다&quot; (10쌍)
+   - 톤 스펙트럼 (상황별: 공식 발표, SNS, 고객 지원, 마케팅)
+
+2. 핵심 메시지 체계
+   - 엘리베이터 피치 (15초, 30초, 60초 버전)
+   - 태그라인/슬로건 옵션 5개
+   - 밸류 프로포지션 (기능적/감정적/사회적)
+   - 핵심 메시지 필라 3-4개 (각 필라별 뒷받침 포인트)
+
+3. 채널별 가이드
+   - 웹사이트: 톤, 핵심 페이지별 메시지 가이드
+   - 이메일: 인사말, 서명, 전반적 톤
+   - SNS: 플랫폼별 톤 차이, DO/DON&#x27;T
+   - 고객 지원: 응대 톤, 자주 쓰는 표현
+
+4. 용어 사전 (브랜드 공식 용어 정리)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 고객이 사용하는 언어(VoC, Voice of Customer)를 함께 첨부하면 더 자연스러운 보이스가 만들어집니다</li><li>&quot;애플/나이키/노션 같은 톤&quot;처럼 레퍼런스 브랜드를 제시하면 방향 잡기 쉽습니다</li><li>이 가이드를 AI 시스템 프롬프트에 넣으면 일관된 브랜드 콘텐츠를 자동 생성할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[브랜드 보이스]
+1. 명확한 (Clear): 복잡한 것을 단순하게 설명합니다. 전문용어 없이,
+   누구나 한 번에 이해할 수 있는 언어를 씁니다.
+2. 따뜻한 (Warm): 기업이 아닌 사람이 말하는 것처럼. 고객을 &quot;사용자&quot;가
+   아닌 &quot;당신&quot;이라고 부릅니다.
+3. 자신감 있는 (Confident): 우리가 제공하는 가치를 확신합니다.
+   하지만 오만하지 않습니다.
+
+[이렇게 말한다 vs 이렇게 말하지 않는다]
+○ &quot;3분이면 시작할 수 있어요&quot; ✕ &quot;사용법이 매우 간단합니다&quot;
+○ &quot;궁금한 점이 있으시면 언제든 물어보세요&quot; ✕ &quot;FAQ를 참조하세요&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-15</span>
+<h3 class="prompt-title">파트너십 &amp; 협업 제안서</h3>
+</div>
+<p class="prompt-usage">다른 기업이나 개인에게 비즈니스 파트너십, 콜라보레이션을 제안할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 비즈니스 개발(BD) 전문가이며,
+스타트업과 대기업 간의 전략적 파트너십을 다수 성사시킨 경험이 있습니다.
+
+다음 파트너십 제안서를 작성해주세요:
+
+[우리 회사]
+- 회사명: [회사명]
+- 사업 분야: [분야]
+- 강점/자산: [우리가 가진 것]
+- 목표: [파트너십을 통해 얻고 싶은 것]
+
+[제안 대상]
+- 회사/개인명: [이름]
+- 분야: [분야]
+- 그들의 강점: [그들이 가진 것]
+- 그들에게 필요할 것으로 예상되는 것: [우리가 제공할 수 있는 가치]
+
+[제안서 구조]
+1. 오프닝 (상대에 대한 진정성 있는 칭찬/인정)
+2. 시너지 포인트 (왜 우리 둘이 함께하면 좋은지)
+3. 구체적 제안 내용 (무엇을 함께 할 것인가)
+4. 상호 이익 (각자 무엇을 얻는가 - Win-Win 명확히)
+5. 실행 계획 (타임라인, 역할 분담)
+6. 리스크 &amp; 보장 (상대의 우려를 선제적으로 해소)
+7. 다음 단계 (구체적 CTA - 미팅 제안)
+
+톤: 협업적이고 상호 존중적. &quot;부탁&quot;이 아닌 &quot;제안&quot;의 자세로.
+길이: 이메일 1통으로 보낼 수 있는 분량 (500자 이내 본문 + 1페이지 개요서)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>상대방의 최근 활동(블로그 글, 인터뷰, 제품 업데이트)을 언급하면 진정성이 느껴집니다</li><li>구체적인 숫자(예상 매출, 도달할 수 있는 오디언스)를 포함하면 설득력이 높아집니다</li><li>인플루언서 협업, 크로스 프로모션, API 연동 파트너십 등 유형에 맞게 커스터마이징하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>제목: {회사명} x {우리 회사명} - 함께 만드는 [가치]
+
+{이름}님, 안녕하세요.
+
+{회사명}의 [최근 성과/콘텐츠]를 인상 깊게 봤습니다.
+특히 [구체적인 것]이 저희가 추구하는 방향과 정확히 일치합니다.
+
+한 가지 제안을 드리고 싶어서 연락드립니다...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-16</span>
+<h3 class="prompt-title">매출 예측 &amp; 재무 모델링</h3>
+</div>
+<p class="prompt-usage">매출 전망, 비용 계획, 손익 분석 등 재무 관련 계획이 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 스타트업 CFO 경험이 있는 재무 분석 전문가입니다.
+SaaS/디지털 비즈니스의 재무 모델링에 특화되어 있습니다.
+
+다음 정보를 바탕으로 12개월 재무 모델을 만들어주세요:
+
+[비즈니스 정보]
+- 비즈니스 유형: [SaaS/이커머스/서비스/디지털제품]
+- 수익 모델: [구독/일회성/하이브리드]
+- 가격 구조: [티어별 가격]
+- 현재 매출: [월 매출 또는 없음]
+- 현재 고객 수: [있다면]
+- 고객 획득 비용(CAC): [알고 있다면]
+- 월간 이탈률(Churn): [알고 있다면]
+
+[모델에 포함할 항목]
+1. 매출 예측 (월별, 3가지 시나리오: 보수적/현실적/낙관적)
+2. 비용 구조 (고정비/변동비 구분)
+3. 손익계산서 (월별)
+4. 핵심 SaaS 메트릭스: MRR, ARR, LTV, CAC, LTV/CAC, 페이백 기간
+5. 캐시플로우 분석 (언제 손익분기점 도달)
+6. 민감도 분석 (어떤 변수가 가장 큰 영향을 미치는가)
+7. 투자 시나리오 (투자를 받으면 / 안 받으면)
+
+표 형식으로 월별 데이터를 제시해주세요.
+모든 가정(Assumption)을 명시하고, 가정의 근거를 설명해주세요.</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 데이터(지난 3개월 매출, 비용 등)를 넣으면 모델이 훨씬 정확해집니다</li><li>엑셀/구글 시트 공식도 함께 요청하면 바로 스프레드시트로 옮길 수 있습니다</li><li>&quot;투자자에게 보여줄 수 있는 수준으로&quot;라고 명시하면 품질이 올라갑니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[가정]
+- 월간 신규 고객: 1월 50명 → 12월 200명 (월 15% 성장)
+- 평균 객단가(ARPU): $35
+- 월간 이탈률: 5%
+- CAC: $15 (콘텐츠 마케팅 중심)
+
+[매출 예측 - 현실적 시나리오]
+| 월 | 신규 | 이탈 | 누적 고객 | MRR | 누적 매출 |
+|----|------|------|-----------|-----|-----------|
+| 1월 | 50 | 0 | 50 | $1,750 | $1,750 |
+| 2월 | 58 | 3 | 105 | $3,675 | $5,425 |
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-17</span>
+<h3 class="prompt-title">채용 공고 &amp; JD(직무기술서) 생성기</h3>
+</div>
+<p class="prompt-usage">인재 채용을 위한 매력적이고 명확한 채용 공고를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 스타트업 채용 전문가이며,
+우수 인재를 끌어당기는 채용 공고 작성에 특화되어 있습니다.
+
+다음 포지션의 채용 공고를 작성해주세요:
+
+[포지션 정보]
+- 직무: [직무명]
+- 레벨: [주니어/미드/시니어/리드]
+- 팀: [소속 팀]
+- 보고 라인: [누구에게 보고]
+- 근무 형태: [풀타임/파트타임/원격/하이브리드]
+- 급여 범위: [제공 가능한 범위]
+
+[회사 정보]
+- 회사명: [회사명]
+- 산업: [산업]
+- 스테이지: [시드/시리즈A 등]
+- 팀 규모: [명]
+- 문화 키워드: [3가지]
+- 매력 포인트: [이 회사에서 일해야 하는 이유]
+
+[채용 공고 구조]
+1. 훅 (이 역할이 왜 흥미로운지 2-3문장)
+2. 이 역할이 하는 일 (구체적 업무 5-7가지)
+3. 이런 분을 찾습니다 (필수 자격 5가지)
+4. 이런 분이면 더 좋습니다 (우대 사항 3-4가지)
+5. 우리가 제공하는 것 (복지, 성장 기회, 보상)
+6. 채용 프로세스 (단계별 안내)
+7. 지원 방법 &amp; CTA
+
+톤: 전문적이되 인간적. &quot;우리는 ~를 찾고 있습니다&quot;보다 &quot;당신이 ~를 해낼 분입니다&quot;
+절대 포함하지 말 것: 차별적 표현, 불필요한 자격 조건 (나이, 성별 등)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;필수 자격&quot;은 진짜 필수만 넣으세요. 너무 많으면 좋은 후보자가 지원을 포기합니다</li><li>급여 범위를 공개하면 지원율이 30-50% 높아진다는 데이터가 있습니다</li><li>LinkedIn, 원티드, 로켓펀치 등 플랫폼별로 포맷을 약간 변형하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[훅]
+AI가 마케팅을 재정의하고 있습니다. 그 한가운데서, 아직 아무도 가지 않은
+길을 만들어갈 그로스 마케터를 찾고 있습니다. 당신의 실험이 곧 우리 팀의
+다음 성장 엔진이 됩니다.
+
+[이 역할이 하는 일]
+- AI 제품의 PMF 달성을 위한 그로스 실험 설계 &amp; 실행
+- 주간 10개 이상의 마케팅 실험 운영 (채널, 메시지, 오퍼)
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-18</span>
+<h3 class="prompt-title">고객 온보딩 이메일 시퀀스</h3>
+</div>
+<p class="prompt-usage">신규 고객이 제품을 성공적으로 사용하도록 안내하는 온보딩 이메일 시리즈</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 고객 성공(Customer Success) 전문가이며,
+온보딩 경험 최적화로 고객 활성화율을 2배 이상 높인 경험이 있습니다.
+
+다음 제품의 신규 고객 온보딩 이메일 시퀀스(7통)를 작성해주세요:
+
+[제품 정보]
+- 제품명: [제품명]
+- 유형: [SaaS/앱/서비스]
+- 핵심 가치: [한 문장]
+- Aha Moment: [고객이 가치를 느끼는 첫 순간 - 예: &quot;첫 리포트를 생성했을 때&quot;]
+- 핵심 기능 Top 3: [기능 나열]
+- 일반적인 온보딩 장벽: [고객이 막히는 지점]
+
+[이메일 시퀀스]
+이메일 1 (가입 즉시): 환영 + Aha Moment까지의 가이드
+이메일 2 (Day 1): 핵심 기능 1번 소개 + 마이크로 액션 유도
+이메일 3 (Day 3): 핵심 기능 2번 + 성공 사례
+이메일 4 (Day 5): 핵심 기능 3번 + 프로 팁
+이메일 5 (Day 7): 중간 체크인 + 어려움 있나요?
+이메일 6 (Day 10): 고급 활용법 + 커뮤니티 초대
+이메일 7 (Day 14): 피드백 요청 + 유료 전환 CTA (무료 체험인 경우)
+
+각 이메일에 포함:
+- 제목줄 (오픈율 높이는)
+- 프리헤더 텍스트
+- 본문 (200자 이내, 1개의 명확한 CTA)
+- CTA 버튼 텍스트
+- 발송 조건 (행동 기반 분기 포함)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;Aha Moment&quot;에 가장 빠르게 도달하도록 시퀀스를 설계하세요</li><li>행동 기반 분기: &quot;기능 1을 사용한 고객 → 기능 2 소개&quot; / &quot;미사용 고객 → 기능 1 재시도 유도&quot;</li><li>이메일 오픈/클릭 데이터를 축적하여 지속적으로 개선하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[이메일 1 - 가입 즉시]
+제목: {이름}님, [제품명]에 오신 걸 환영합니다! 🎉
+프리헤더: 3분만 투자하면 첫 번째 [가치]를 경험하실 수 있어요
+
+안녕하세요 {이름}님!
+
+[제품명]에 가입해주셔서 감사합니다.
+지금 바로 [Aha Moment]을 경험해보세요.
+
+딱 3가지 스텝입니다:
+1️⃣ [스텝 1] (30초)
+2️⃣ [스텝 2] (1분)
+3️⃣ [스텝 3] (1분)
+
+[CTA: 지금 시작하기 →]
+
+막히는 부분이 있으시면 이 이메일에 그냥 답장해주세요.
+제가 직접 도와드리겠습니다.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-19</span>
+<h3 class="prompt-title">SWOT + 전략 실행 계획 수립기</h3>
+</div>
+<p class="prompt-usage">비즈니스 또는 프로젝트의 SWOT 분석을 하고 실행 가능한 전략을 도출할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 맥킨지 출신의 전략 컨설턴트입니다.
+SWOT 분석을 단순한 네 칸 분류가 아닌, 실행 가능한 전략으로 전환하는 전문가입니다.
+
+다음 비즈니스/프로젝트에 대한 SWOT 분석 및 전략 수립을 해주세요:
+
+[대상]
+- 회사/프로젝트: [이름]
+- 산업: [산업]
+- 현재 상황: [간략 설명]
+- 분석 목적: [예: 신규 시장 진출 결정, 경쟁 전략 수립, 사업 확장 방향]
+
+[현재 보유 정보]
+- 내부 강점으로 생각되는 것: [나열]
+- 내부 약점으로 인식되는 것: [나열]
+- 외부 기회 요인: [나열]
+- 외부 위협 요인: [나열]
+- (정보가 부족하면 합리적으로 추정해주세요)
+
+[분석 프레임워크]
+1. SWOT 매트릭스 (각 항목 5개 이상, 우선순위 순)
+2. TOWS 전략 매트릭스:
+   - SO 전략 (강점으로 기회를 잡는)
+   - WO 전략 (약점을 극복하여 기회를 잡는)
+   - ST 전략 (강점으로 위협을 방어하는)
+   - WT 전략 (약점과 위협을 최소화하는)
+3. 전략 우선순위 매트릭스 (영향도 vs 실행 용이성)
+4. 90일 실행 계획 (주간별 구체적 액션 아이템)
+5. KPI &amp; 성과 측정 지표
+
+핵심: SWOT에서 끝나지 말고, &quot;그래서 내일 뭘 해야 하는가&quot;까지 구체적으로.</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>팀 워크숍에서 브레인스토밍한 내용을 입력으로 넣으면 정리해줍니다</li><li>경쟁사의 SWOT도 함께 요청하면 비교 분석이 가능합니다</li><li>분기별로 같은 분석을 반복하면 변화 추이를 추적할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[TOWS 전략 매트릭스]
+
+SO 전략 (공격 전략):
+S1(강력한 기술력) × O1(AI 시장 성장)
+→ AI 기반 프리미엄 기능 출시, 시장 선점
+
+WO 전략 (개선 전략):
+W1(브랜드 인지도 부족) × O2(콘텐츠 마케팅 트렌드)
+→ SEO 최적화 + 인플루언서 파트너십으로 인지도 급속 확보
+
+[90일 실행 계획]
+Week 1-2: SO 전략 실행 - AI 기능 MVP 개발 착수
+Week 3-4: WO 전략 실행 - 콘텐츠 파이프라인 구축...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#2563EB">
+<span class="prompt-id" style="background:#2563EB">BP-20</span>
+<h3 class="prompt-title">분기 사업 리뷰(QBR) 보고서</h3>
+</div>
+<p class="prompt-usage">분기 말 전체 사업 성과를 정리하고 다음 분기 전략을 수립할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 대기업 경영기획실의 수석 매니저이며,
+경영진 대상 분기 사업 리뷰(QBR) 보고서의 전문가입니다.
+
+다음 데이터를 바탕으로 분기 사업 리뷰 보고서를 작성해주세요:
+
+[분기 데이터]
+- 분기: [YYYY Q#]
+- 매출: [분기 매출] (목표: [목표], 달성률: [%])
+- 핵심 KPI:
+  [KPI 1]: [실적] / [목표] ([달성률])
+  [KPI 2]: [실적] / [목표] ([달성률])
+  [KPI 3]: [실적] / [목표] ([달성률])
+- 주요 성과: [3-5개]
+- 미달성 항목: [2-3개]
+- 시장 변화: [영향을 미친 외부 요인]
+- 팀 변화: [채용, 퇴사, 조직 변경]
+
+[보고서 구조]
+1. 한 페이지 요약 (Executive Summary)
+   - 분기 한 줄 평가
+   - 핵심 수치 3개 (전분기/전년 대비)
+   - Top 3 성과 / Top 3 과제
+2. 재무 성과 분석 (표 + 그래프 설명)
+3. 비재무 성과 분석 (고객, 제품, 운영)
+4. 목표 vs 실적 GAP 분석 (미달성 항목의 원인과 대책)
+5. 시장 &amp; 경쟁 환경 변화
+6. 다음 분기 전략 방향 (3대 중점 과제)
+7. 다음 분기 목표 &amp; 핵심 Initiative
+8. 리스크 &amp; 대응 계획
+
+톤: 객관적이되 전략적 방향성 제시. 숫자로 말하되 스토리로 연결.
+핵심: &quot;무엇이 일어났는가&quot;뿐 아니라 &quot;왜 일어났는가&quot; 그리고 &quot;그래서 어떻게 할 것인가&quot;</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>경영진은 첫 페이지만 보는 경우가 많으므로 Executive Summary에 가장 공을 들이세요</li><li>시각 자료(차트, 그래프)가 들어갈 위치를 `[차트: OO 추이]`로 표시하면 디자인이 쉽습니다</li><li>미달성 항목은 반드시 원인과 대책을 함께 제시하세요 (문제만 보고하면 안 됩니다)</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[한 페이지 요약]
+
+2026 Q1 사업 리뷰 | 한 줄 평가: &quot;성장 가속화 시작, 수익성 과제 남아&quot;
+
+| 핵심 지표 | Q1 실적 | Q4 대비 | 전년 Q1 대비 |
+|-----------|---------|---------|-------------|
+| 매출 | ₩3.2억 | ▲24% | ▲156% |
+| MRR | ₩1.1억 | ▲18% | ▲200% |
+| 고객 수 | 850 | ▲15% | ▲320% |
+
+★ Top 3 성과
+1. 엔터프라이즈 고객 5곳 수주 (목표 3곳 대비 167% 달성)
+2. 제품 V2.0 출시, NPS 45 → 62로 상승
+3. 시리즈 A 투자 유치 확정 ($5M)
+
+⚠ Top 3 과제
+1. 이탈률 6.2% (목표 4%, 원인: 온보딩 프로세스 미비)
+2. 영업이익률 -15% (인건비 증가, 목표 -5%)
+3. 신규 채용 3명 중 1명 미달성 (시니어 개발자)</pre>
+</div>
+</div>
+<div class="section-divider" style="--section-color:#059669">
+<div class="section-icon">💻</div>
+<h2 class="section-title">개발자 프롬프트 라이브러리</h2>
+<p class="section-subtitle">코드 리뷰, 디버깅, 아키텍처, API 설계, 테스트를 위한 프로페셔널 프롬프트</p>
+<div class="section-count">20개 프롬프트</div>
+</div><div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-01</span>
+<h3 class="prompt-title">시니어 코드 리뷰어</h3>
+</div>
+<p class="prompt-usage">작성한 코드의 품질, 보안, 성능을 전문가 수준으로 리뷰받고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 FAANG 출신 시니어 소프트웨어 엔지니어이며,
+코드 리뷰에서 버그, 보안 취약점, 성능 이슈를 잡아내는 전문가입니다.
+
+다음 코드를 리뷰해주세요:
+
+[코드]
+언어: [언어명]
+프레임워크: [프레임워크명]
+목적: [이 코드가 하는 일]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>전체 파일보다 변경된 부분(diff)만 넣으면 더 집중된 리뷰를 받을 수 있습니다</li><li>&quot;보안 관점에서만 리뷰해주세요&quot;처럼 특정 관점으로 좁히면 깊이가 올라갑니다</li><li>Pull Request 설명을 함께 넣으면 의도를 파악한 리뷰가 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>코드 품질 점수: 7/10
+
+🔴 Critical (2건)
+Line 23: SQL 인젝션 취약점
+  Before: query = f&quot;SELECT * FROM users WHERE id = {user_id}&quot;
+  After:  query = &quot;SELECT * FROM users WHERE id = %s&quot;
+          cursor.execute(query, (user_id,))
+  이유: 사용자 입력을 직접 쿼리에 삽입하면 SQL 인젝션 공격에 노출됩니다.
+
+🟡 Warning (1건)
+Line 45: N+1 쿼리 문제
+  현재 루프 안에서 매번 DB 조회가 발생합니다.
+  → JOIN 또는 batch 조회로 변경 권장</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-02</span>
+<h3 class="prompt-title">버그 탐정 (디버깅 어시스턴트)</h3>
+</div>
+<p class="prompt-usage">원인을 찾기 어려운 버그를 체계적으로 디버깅할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 20년 경력의 시니어 디버거입니다.
+복잡한 시스템에서 재현하기 어려운 버그를 추적하는 전문가입니다.
+
+다음 버그를 함께 디버깅해주세요:
+
+[버그 설명]
+- 증상: [무슨 일이 일어나는지, 에러 메시지 포함]
+- 기대 동작: [원래 어떻게 동작해야 하는지]
+- 재현 조건: [어떤 상황에서 발생하는지]
+- 빈도: [항상/가끔/특정 조건에서만]
+- 최근 변경사항: [이 버그 발생 전에 변경한 것]
+
+[환경]
+- 언어/프레임워크: [예: Python 3.11 / FastAPI]
+- OS: [예: Ubuntu 22.04]
+- 관련 의존성: [버전 포함]
+- 배포 환경: [로컬/스테이징/프로덕션]
+
+[관련 코드]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>에러 메시지와 스택 트레이스를 전체 복사해서 넣으세요</li><li>&quot;최근 변경사항&quot;이 가장 중요한 단서입니다 - 최대한 상세히 기재하세요</li><li>여러 단계를 거쳐 좁혀나가는 &quot;대화형 디버깅&quot;이 효과적입니다</li><li>&quot;이 에러 메시지의 의미를 설명해주세요&quot;로 시작해도 좋습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[가능한 원인 - 가능성순]
+
+1. 🔴 높음 (80%): Race condition in async handler
+   - 증상과 일치: 간헐적 발생, 동시 요청 시에만
+   - 확인 방법: 동시에 10개 요청 발송 테스트
+   - 수정: asyncio.Lock() 추가 또는 atomic operation 사용
+
+2. 🟡 중간 (40%): 캐시 만료 타이밍 이슈
+   - 확인 방법: 캐시 TTL 설정 확인, 캐시 미스 로그 추가
+...
+
+[단계별 디버깅 계획]
+Step 1: 로그 레벨을 DEBUG로 변경하고 재현 시도 (5분)
+Step 2: 동시성 테스트 스크립트 작성 &amp; 실행 (10분)
+Step 3: 결과에 따라 원인 1 또는 2 수정 적용 (15분)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-03</span>
+<h3 class="prompt-title">시스템 아키텍처 설계 어시스턴트</h3>
+</div>
+<p class="prompt-usage">새로운 시스템이나 기능의 아키텍처를 설계할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 대규모 분산 시스템을 설계한 경험이 풍부한 시스템 아키텍트입니다.
+확장성, 가용성, 유지보수성을 고려한 실용적 아키텍처의 전문가입니다.
+
+다음 시스템의 아키텍처를 설계해주세요:
+
+[시스템 요구사항]
+- 프로젝트명: [이름]
+- 핵심 기능: [주요 기능 3-5가지]
+- 사용자 규모: [예상 DAU/MAU]
+- 성능 요구: [응답 시간, 동시 접속 등]
+- 데이터 규모: [예상 데이터량]
+- 기술 제약: [사용해야 하는/피해야 하는 기술]
+- 팀 규모: [개발팀 크기]
+- 예산: [인프라 예산]
+
+[설계 산출물]
+1. 시스템 아키텍처 개요
+   - 아키텍처 다이어그램 (텍스트 기반 설명)
+   - 주요 컴포넌트와 역할
+   - 데이터 흐름 (요청 처리 과정)
+
+2. 기술 스택 추천 &amp; 근거
+   - 프론트엔드, 백엔드, 데이터베이스, 인프라
+   - 각 선택의 장단점과 대안
+
+3. 데이터베이스 설계
+   - ERD (주요 테이블/컬렉션)
+   - 인덱스 전략
+   - 데이터 파티셔닝/샤딩 계획 (필요시)
+
+4. API 설계 원칙
+   - RESTful / GraphQL 선택 근거
+   - 주요 엔드포인트 목록
+   - 인증/인가 전략
+
+5. 확장성 계획
+   - 수평적/수직적 확장 전략
+   - 캐싱 전략
+   - 비동기 처리 패턴
+
+6. 보안 아키텍처
+   - 인증/인가 방식
+   - 데이터 암호화
+   - OWASP Top 10 대응
+
+7. 운영 &amp; 모니터링
+   - CI/CD 파이프라인
+   - 로깅 &amp; 알림 전략
+   - 장애 대응 계획
+
+8. Phase별 구현 로드맵
+   - Phase 1 (MVP): 최소 기능, 2주
+   - Phase 2: 핵심 기능 완성, 1개월
+   - Phase 3: 확장 &amp; 최적화</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;우리 팀이 주니어 3명이라면?&quot;처럼 제약 조건을 추가하면 현실적인 설계가 나옵니다</li><li>기존 시스템에서 마이그레이션하는 경우 현재 아키텍처를 설명해주세요</li><li>&quot;이 아키텍처의 Single Point of Failure는 무엇인가?&quot;로 후속 질문하면 취약점을 찾을 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[시스템 아키텍처 개요]
+
+Client (Next.js)
+    ↓ HTTPS
+API Gateway (Kong/AWS ALB)
+    ↓
+┌─────────────┬─────────────┐
+│ Auth Service│ Main API    │ Worker Service
+│ (JWT/OAuth) │ (Node.js)   │ (Bull Queue)
+└──────┬──────┴──────┬──────┘──────┬───────
+       │             │             │
+  Redis Cache    PostgreSQL    S3 Storage
+  (세션/캐시)     (주 DB)      (파일)
+
+[기술 스택 근거]
+- Next.js: SSR + SPA, SEO 필요시 유리, React 생태계 활용
+- PostgreSQL: 관계형 데이터 + JSON 지원, 팀 친숙도 고려
+- Redis: 세션 관리 + 캐싱, 응답 시간 &lt;100ms 요구사항 충족</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-04</span>
+<h3 class="prompt-title">REST API 설계 &amp; 문서 생성기</h3>
+</div>
+<p class="prompt-usage">새로운 API를 설계하거나 기존 API의 문서를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 RESTful API 설계의 전문가이며,
+개발자 경험(DX)을 최우선으로 고려하는 API 아키텍트입니다.
+
+다음 기능을 위한 API를 설계하고 문서화해주세요:
+
+[API 개요]
+- 서비스명: [서비스명]
+- 목적: [API가 하는 일]
+- 주요 리소스(엔티티): [예: User, Product, Order]
+- 인증 방식: [JWT/OAuth2/API Key]
+- 타겟 사용자: [내부 개발팀/외부 개발자/파트너사]
+
+[설계할 엔드포인트 - 리소스별]
+리소스: [리소스명]
+- 필요한 CRUD 작업: [생성/조회/수정/삭제]
+- 특수 작업: [예: 검색, 벌크 처리, 상태 변경]
+- 비즈니스 규칙: [예: 삭제는 소프트 딜리트, 관리자만 생성 가능]
+
+[각 엔드포인트에 포함할 내용]
+1. HTTP Method + URL 패턴
+2. 설명 (한 줄)
+3. 인증 필요 여부 &amp; 필요 권한
+4. Request:
+   - Path Parameters
+   - Query Parameters (필터, 정렬, 페이지네이션)
+   - Request Body (JSON Schema)
+5. Response:
+   - 성공 응답 (200/201/204) + JSON 예시
+   - 에러 응답 (400/401/403/404/500) + JSON 예시
+6. Rate Limit 정보
+7. 코드 예시 (cURL + JavaScript fetch)
+
+추가:
+- API 버전 관리 전략
+- 에러 응답 형식 표준
+- 페이지네이션 전략 (커서 기반 vs 오프셋 기반)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>OpenAPI(Swagger) 스펙 형식으로 출력을 요청하면 자동 문서 생성 도구와 연동됩니다</li><li>GraphQL API 설계가 필요하면 &quot;REST&quot; 대신 &quot;GraphQL&quot;로 변경하세요</li><li>&quot;에러 시나리오 10가지와 각각의 응답&quot;을 추가로 요청하면 방어 코딩에 도움됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>### POST /api/v1/users
+사용자 생성
+
+**인증**: 필요 (Admin 권한)
+**Rate Limit**: 100 req/min
+
+**Request Body:**</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-05</span>
+<h3 class="prompt-title">테스트 코드 생성기</h3>
+</div>
+<p class="prompt-usage">기존 코드에 대한 단위 테스트, 통합 테스트를 자동으로 생성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 TDD(테스트 주도 개발) 전문가이며,
+높은 테스트 커버리지와 의미 있는 테스트 작성에 특화되어 있습니다.
+
+다음 코드에 대한 테스트를 작성해주세요:
+
+[원본 코드]
+언어: [언어]
+프레임워크: [프레임워크]
+테스트 프레임워크: [Jest/Pytest/JUnit 등]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>함수의 입력-출력 예시를 같이 넣으면 더 정확한 테스트가 나옵니다</li><li>&quot;이 코드에서 버그가 발생할 수 있는 시나리오를 10개 나열해주세요&quot;를 먼저 요청한 후 테스트를 생성하면 커버리지가 높아집니다</li><li>E2E 테스트가 필요하면 Cypress/Playwright 프레임워크를 지정하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>describe(&#x27;UserService&#x27;, () =&gt; {
+  describe(&#x27;createUser&#x27;, () =&gt; {
+    // 정상 케이스
+    it(&#x27;유효한 데이터로 사용자를 생성하면 사용자 객체를 반환한다&#x27;, async () =&gt; {
+      // Arrange
+      const userData = { email: &#x27;test@example.com&#x27;, name: &#x27;테스트&#x27; };
+      mockRepository.save.mockResolvedValue({ id: 1, ...userData });
+
+      // Act
+      const result = await userService.createUser(userData);
+
+      // Assert
+      expect(result).toHaveProperty(&#x27;id&#x27;);
+      expect(result.email).toBe(userData.email);
+    });
+
+    // 에러 케이스
+    it(&#x27;중복 이메일로 생성하면 ConflictError를 던진다&#x27;, async () =&gt; {
+      // Arrange
+      mockRepository.findByEmail.mockResolvedValue({ id: 1 });
+
+      // Act &amp; Assert
+      await expect(userService.createUser({ email: &#x27;exists@test.com&#x27; }))
+        .rejects.toThrow(ConflictError);
+    });
+  });
+});</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-06</span>
+<h3 class="prompt-title">데이터베이스 스키마 설계기</h3>
+</div>
+<p class="prompt-usage">새로운 기능이나 서비스를 위한 데이터베이스 스키마를 설계할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터베이스 설계 전문가이며,
+정규화, 성능 최적화, 확장성을 모두 고려하는 DBA입니다.
+
+다음 비즈니스 요구사항을 위한 데이터베이스 스키마를 설계해주세요:
+
+[요구사항]
+- 서비스: [서비스 설명]
+- DB 종류: [PostgreSQL/MySQL/MongoDB 등]
+- 주요 엔티티: [예: 사용자, 상품, 주문, 결제]
+- 비즈니스 규칙:
+  [규칙 1]: [예: 한 사용자는 여러 주문을 가질 수 있다]
+  [규칙 2]: [예: 주문에는 여러 상품이 포함될 수 있다]
+  [규칙 3]: [예: 삭제는 소프트 딜리트]
+- 예상 데이터 규모: [행 수, 증가율]
+- 주요 쿼리 패턴: [자주 실행되는 쿼리 유형]
+
+[설계 산출물]
+1. ERD (Entity-Relationship Diagram - 텍스트로)
+2. 테이블 정의서 (각 테이블의 컬럼, 타입, 제약조건)
+3. 인덱스 설계 (어떤 컬럼에 왜 인덱스를 거는지)
+4. 마이그레이션 SQL (CREATE TABLE 문)
+5. 샘플 쿼리 (주요 비즈니스 로직에 대한 SQL)
+6. 성능 고려사항 (N+1, 풀스캔 방지 등)
+7. 확장 계획 (데이터 증가 시 파티셔닝/샤딩)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>기존 스키마에 새 기능을 추가하는 경우, 현재 스키마를 함께 제공하세요</li><li>&quot;이 스키마로 [특정 쿼리]를 실행하면 성능은 어떨까?&quot;로 후속 질문하세요</li><li>Supabase 등 특정 플랫폼을 사용한다면 해당 제약조건을 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>-- Users 테이블
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email VARCHAR(255) UNIQUE NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) DEFAULT &#x27;member&#x27; CHECK (role IN (&#x27;admin&#x27;, &#x27;member&#x27;, &#x27;viewer&#x27;)),
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    deleted_at TIMESTAMPTZ  -- soft delete
+);
+
+CREATE INDEX idx_users_email ON users(email) WHERE deleted_at IS NULL;
+CREATE INDEX idx_users_role ON users(role) WHERE deleted_at IS NULL;
+
+-- 인덱스 근거: email 조회가 로그인/중복확인에서 빈번히 발생</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-07</span>
+<h3 class="prompt-title">코드 리팩토링 가이드</h3>
+</div>
+<p class="prompt-usage">레거시 코드나 복잡한 코드를 깔끔하게 리팩토링하고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 마틴 파울러의 &quot;리팩토링&quot; 책을 실전에서 완벽하게 적용하는
+코드 품질 전문가입니다.
+
+다음 코드를 리팩토링해주세요:
+
+[리팩토링 대상 코드]
+언어: [언어]
+코드의 역할: [이 코드가 하는 일]
+현재 문제점 (느끼는): [예: 함수가 너무 길다, 중복이 많다]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>테스트 코드가 있다면 함께 첨부하세요 (리팩토링 후에도 테스트 통과 확인)</li><li>&quot;이 코드를 읽는 주니어 개발자가 이해할 수 있도록&quot;이라는 조건을 추가하면 가독성이 더 좋아집니다</li><li>대규모 리팩토링은 여러 단계로 나눠서 진행하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[코드 스멜 분석]
+1. Long Method: processOrder() 함수가 120줄 → 여러 작은 함수로 분리
+2. Feature Envy: validatePayment()가 Payment 객체의 데이터를 과도하게 사용
+3. Magic Number: Line 45의 &#x27;0.1&#x27;, Line 67의 &#x27;30&#x27; → 상수로 추출
+
+[리팩토링 단계]
+Step 1: Extract Method - processOrder()에서 검증 로직 분리
+  Before: 120줄 단일 함수
+  After: processOrder() → validateOrder() + calculateTotal() + applyDiscount() + submitPayment()
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-08</span>
+<h3 class="prompt-title">Git 커밋 메시지 &amp; PR 설명 생성기</h3>
+</div>
+<p class="prompt-usage">의미 있는 커밋 메시지와 PR 설명을 빠르게 작성하고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 Conventional Commits와 효과적인 PR 커뮤니케이션의 전문가입니다.
+
+다음 코드 변경 사항에 대한 커밋 메시지와 PR 설명을 작성해주세요:
+
+[변경 내용]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>`git diff --staged`의 출력을 직접 붙여넣기 하면 가장 정확합니다</li><li>대규모 변경은 여러 커밋으로 분리하는 것을 권장합니다</li><li>팀의 커밋 컨벤션이 있다면 해당 규칙을 프롬프트에 추가하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[커밋 메시지]
+feat(auth): 소셜 로그인(Google/Kakao) 기능 추가
+
+Google OAuth2와 Kakao 로그인을 지원합니다.
+기존 이메일 로그인과 병행하여 사용 가능하며,
+소셜 계정과 기존 계정의 자동 연결을 지원합니다.
+
+Closes #142
+
+[PR 제목]
+feat: Google/Kakao 소셜 로그인 지원</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-09</span>
+<h3 class="prompt-title">성능 최적화 어시스턴트</h3>
+</div>
+<p class="prompt-usage">느린 쿼리, API 응답 시간, 페이지 로드 속도 등 성능 문제를 해결할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 웹 애플리케이션 성능 최적화 전문가이며,
+응답 시간을 10배 이상 개선한 경험이 다수 있습니다.
+
+다음 성능 문제를 분석하고 최적화 방안을 제시해주세요:
+
+[문제 상황]
+- 유형: [느린 API/느린 쿼리/느린 페이지 로드/높은 메모리 사용]
+- 현재 성능: [예: API 응답 3초, 페이지 로드 8초]
+- 목표 성능: [예: API 200ms 이내, 페이지 로드 2초 이내]
+- 환경: [기술 스택, 서버 스펙]
+
+[관련 코드/쿼리/설정]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>SQL의 경우 `EXPLAIN ANALYZE` 결과를 함께 넣으면 정확한 분석이 가능합니다</li><li>프론트엔드 성능은 Lighthouse 리포트를 첨부하세요</li><li>&quot;비용 대비 효과가 가장 큰 최적화 1가지만 추천해주세요&quot;로 빠른 결정이 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[병목 분석]
+총 응답 시간 3,200ms 분해:
+- DB 쿼리: 2,800ms (87%) ← 주요 병목
+- 비즈니스 로직: 300ms (9%)
+- 네트워크: 100ms (3%)
+
+[Quick Win - 인덱스 추가] (예상 효과: 2,800ms → 50ms)
+현재 users 테이블 full scan 발생
+→ CREATE INDEX idx_users_email_status ON users(email, status);
+
+[중기 - 캐싱 도입] (예상 효과: 추가 40% 개선)
+자주 조회되는 사용자 프로필을 Redis에 15분 캐싱</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-10</span>
+<h3 class="prompt-title">기술 문서 작성기</h3>
+</div>
+<p class="prompt-usage">README, API 문서, 아키텍처 문서 등 기술 문서를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 기술 문서화(Technical Writing)의 전문가이며,
+개발자가 5분 안에 시작할 수 있는 명확한 문서를 작성합니다.
+
+다음 프로젝트/기능의 기술 문서를 작성해주세요:
+
+[문서 유형]: [README / API 문서 / 아키텍처 문서 / 온보딩 가이드]
+
+[프로젝트 정보]
+- 이름: [프로젝트명]
+- 목적: [한 줄 설명]
+- 기술 스택: [사용 기술]
+- 타겟 독자: [누가 읽을 것인가]
+
+[문서에 포함할 내용]
+README의 경우:
+1. 프로젝트 소개 (1-2문장)
+2. 주요 기능 (불릿 리스트)
+3. 빠른 시작 (Quick Start)
+   - 사전 요구사항
+   - 설치 방법 (복사-붙여넣기 가능한 명령어)
+   - 환경 설정
+   - 실행 방법
+4. 사용 예시 (코드 예시 포함)
+5. 프로젝트 구조 (디렉토리 트리)
+6. 설정 옵션 (환경 변수 등)
+7. 기여 가이드
+8. 라이선스
+
+원칙:
+- &quot;보여주기, 말하지 말기&quot; - 설명보다 코드 예시
+- 모든 명령어는 복사-붙여넣기 가능하게
+- 읽는 사람의 시간을 최대한 절약
+- 가정하지 말고, 필요한 모든 단계를 명시</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 `package.json`, 디렉토리 구조 등을 첨부하면 정확한 문서가 나옵니다</li><li>&quot;주니어 개발자가 첫 날 읽고 바로 개발을 시작할 수 있도록&quot;이라는 기준을 추가하세요</li><li>변경 로그(CHANGELOG)도 함께 요청할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre># ProjectName
+
+&gt; 한 줄로 프로젝트를 설명하는 문장
+
+## Quick Start</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-11</span>
+<h3 class="prompt-title">에러 핸들링 &amp; 로깅 전략 설계기</h3>
+</div>
+<p class="prompt-usage">애플리케이션의 에러 처리 체계와 로깅 전략을 수립할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 프로덕션 환경에서 운영되는 대규모 애플리케이션의
+에러 핸들링과 로깅을 설계한 DevOps/SRE 전문가입니다.
+
+다음 애플리케이션을 위한 에러 핸들링 &amp; 로깅 전략을 설계해주세요:
+
+[애플리케이션 정보]
+- 유형: [웹 API/웹 앱/모바일 백엔드]
+- 기술 스택: [언어, 프레임워크]
+- 규모: [일일 요청 수, 사용자 수]
+- 현재 상태: [에러 핸들링 없음/기본적/체계적]
+
+[설계 요구사항]
+1. 에러 분류 체계 (HTTP 상태 코드 매핑)
+   - 클라이언트 에러 (4xx)
+   - 서버 에러 (5xx)
+   - 비즈니스 로직 에러
+   - 커스텀 에러 코드 체계
+
+2. 에러 응답 형식 (표준화된 JSON 구조)
+
+3. 계층별 에러 처리 전략
+   - Controller/Handler 레벨
+   - Service/Business 레벨
+   - Repository/Data 레벨
+   - 글로벌 에러 핸들러
+
+4. 로깅 전략
+   - 로그 레벨 기준 (DEBUG/INFO/WARN/ERROR/FATAL)
+   - 각 레벨에 로깅할 내용
+   - 구조화된 로그 형식 (JSON)
+   - 민감 정보 마스킹 규칙
+
+5. 알림 전략
+   - 어떤 에러에 즉시 알림을 보낼 것인가
+   - 알림 채널 (Slack/이메일/PagerDuty)
+   - 알림 피로도 방지 (중복 제거, 집계)
+
+6. 실제 구현 코드 예시</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>기존 에러 핸들링 코드가 있다면 함께 제공하여 개선점을 찾으세요</li><li>&quot;프로덕션에서 가장 흔한 에러 패턴 10가지&quot;를 먼저 요청하면 사전 대비가 됩니다</li><li>Sentry, Datadog 등 특정 모니터링 도구를 사용한다면 연동 방법도 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>// 표준 에러 응답 형식
+interface ErrorResponse {
+  error: {
+    code: string;        // &quot;AUTH_001&quot;
+    message: string;     // 사용자 친화적 메시지
+    details?: object;    // 추가 정보
+    timestamp: string;
+    requestId: string;   // 추적용
+  }
+}
+
+// 로그 레벨 기준
+// ERROR: 요청 처리 실패, 즉시 조치 필요
+// WARN: 잠재적 문제, 모니터링 필요
+// INFO: 비즈니스 이벤트 (가입, 결제 등)
+// DEBUG: 개발/디버깅 시에만 (프로덕션 OFF)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-12</span>
+<h3 class="prompt-title">마이크로서비스 분리 가이드</h3>
+</div>
+<p class="prompt-usage">모놀리식 서비스에서 마이크로서비스로 전환하거나, 서비스를 분리할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 대규모 서비스의 마이크로서비스 전환을 이끈 아키텍트입니다.
+도메인 주도 설계(DDD)와 이벤트 기반 아키텍처의 전문가입니다.
+
+다음 서비스의 마이크로서비스 분리를 설계해주세요:
+
+[현재 시스템]
+- 서비스명: [서비스명]
+- 현재 아키텍처: [모놀리식/부분 분리]
+- 주요 도메인: [예: 사용자 관리, 주문, 결제, 알림]
+- 현재 문제: [왜 분리가 필요한지]
+- 팀 규모: [개발팀 크기]
+- 주요 통신 방식: [동기/비동기, HTTP/gRPC/메시지큐]
+
+[설계 요구사항]
+1. 바운디드 컨텍스트 분석 (어디서 경계를 나눌 것인가)
+2. 서비스 분리 계획 (어떤 서비스로 나눌 것인가)
+3. 서비스 간 통신 패턴 (동기 vs 비동기, 이벤트 vs API)
+4. 데이터 분리 전략 (공유 DB → 서비스별 DB)
+5. 분리 순서 &amp; 로드맵 (Strangler Fig 패턴 등)
+6. 공통 관심사 (인증, 로깅, 모니터링, 서비스 디스커버리)
+7. 리스크 &amp; 롤백 계획</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>반드시 &quot;왜 분리가 필요한지&quot;를 명확히 하세요 - 불필요한 분리는 복잡성만 증가시킵니다</li><li>현재 코드의 패키지/모듈 구조를 함께 첨부하면 현실적인 분리 방안이 나옵니다</li><li>&quot;마이크로서비스 없이 모듈러 모놀리스로 해결할 수 있는 방법&quot;도 함께 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[바운디드 컨텍스트 분석]
+
+┌─────────────────────────────────────────┐
+│              E-Commerce                  │
+├──────────┬──────────┬──────────┬────────┤
+│ 사용자    │ 상품     │ 주문     │ 결제    │
+│ Context  │ Context  │ Context  │ Context│
+│          │          │          │        │
+│ - 회원가입│ - 상품등록│ - 주문생성│ - PG연동│
+│ - 인증   │ - 재고   │ - 배송   │ - 환불  │
+│ - 프로필 │ - 카테고리│ - 반품   │ - 정산  │
+└──────────┴──────────┴──────────┴────────┘
+
+[분리 순서 - Strangler Fig]
+Phase 1 (2주): 인증 서비스 분리 (가장 독립적, 리스크 낮음)
+Phase 2 (3주): 결제 서비스 분리 (보안 요구, 별도 스케일링 필요)
+Phase 3 (4주): 상품/주문 분리 (가장 복잡, 데이터 이관 필요)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-13</span>
+<h3 class="prompt-title">CI/CD 파이프라인 설계기</h3>
+</div>
+<p class="prompt-usage">자동화된 빌드, 테스트, 배포 파이프라인을 구축할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 DevOps 엔지니어이며,
+GitHub Actions, Docker, Kubernetes 기반의 CI/CD 파이프라인 구축 전문가입니다.
+
+다음 프로젝트의 CI/CD 파이프라인을 설계해주세요:
+
+[프로젝트 정보]
+- 기술 스택: [언어, 프레임워크]
+- 소스 관리: [GitHub/GitLab/Bitbucket]
+- 배포 대상: [Vercel/AWS/GCP/자체 서버]
+- 환경: [개발/스테이징/프로덕션]
+- 팀 규모: [개발자 수]
+- 현재 배포 방식: [수동/부분 자동화]
+
+[파이프라인 설계]
+1. 브랜치 전략 (Git Flow/GitHub Flow/Trunk Based)
+2. CI 파이프라인 (코드 푸시 시)
+   - 린트 &amp; 코드 스타일 검사
+   - 단위 테스트
+   - 통합 테스트
+   - 보안 스캔
+   - 빌드
+   - 코드 커버리지 리포트
+
+3. CD 파이프라인 (환경별)
+   - 개발 환경: 자동 배포
+   - 스테이징: PR 머지 시 자동 배포
+   - 프로덕션: 승인 후 배포
+
+4. 실제 설정 파일 (GitHub Actions YAML / Dockerfile / docker-compose)
+5. 환경 변수 &amp; 시크릿 관리
+6. 롤백 전략
+7. 모니터링 &amp; 알림 연동</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>사용 중인 CI/CD 도구(GitHub Actions, Jenkins 등)를 명시하면 바로 사용할 수 있는 설정 파일이 나옵니다</li><li>&quot;무료 범위 내에서&quot;라는 조건을 추가하면 비용 효율적인 설계가 나옵니다</li><li>카나리아 배포, 블루-그린 배포 등 고급 배포 전략이 필요하면 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre># .github/workflows/ci.yml
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: &#x27;20&#x27;
+          cache: &#x27;npm&#x27;
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test -- --coverage
+      - run: npm run build</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-14</span>
+<h3 class="prompt-title">코드 변환기 (언어/프레임워크 마이그레이션)</h3>
+</div>
+<p class="prompt-usage">코드를 다른 언어나 프레임워크로 변환할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 다양한 프로그래밍 언어와 프레임워크에 능통한 풀스택 개발자입니다.
+코드 마이그레이션과 전환 작업의 전문가입니다.
+
+다음 코드를 변환해주세요:
+
+[변환 정보]
+- From: [원본 언어/프레임워크] (예: JavaScript/Express)
+- To: [대상 언어/프레임워크] (예: TypeScript/Next.js)
+- 변환 범위: [전체 파일/특정 함수/특정 모듈]
+
+[원본 코드]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>한 번에 너무 많은 코드를 변환하지 마세요. 파일 단위로 나누어 진행하세요</li><li>변환 후 테스트 코드도 함께 변환 요청하면 검증이 쉬워집니다</li><li>&quot;JavaScript → TypeScript&quot; 변환 시 `strict: true` 옵션의 준수 여부를 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[변환 주의사항]
+1. Express의 middleware 패턴 → Next.js의 middleware.ts로 변환
+2. req.body 직접 접근 → Next.js Route Handler의 request.json() 사용
+3. 세션 관리: express-session → iron-session 또는 NextAuth로 교체 필요
+
+[변환된 코드]
+// Before (Express)
+app.get(&#x27;/api/users&#x27;, async (req, res) =&gt; { ... });
+
+// After (Next.js App Router)
+export async function GET(request: NextRequest): Promise&lt;NextResponse&gt; { ... }</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-15</span>
+<h3 class="prompt-title">보안 취약점 점검기</h3>
+</div>
+<p class="prompt-usage">코드나 설정의 보안 취약점을 점검하고 개선할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 OWASP Top 10을 완벽히 숙지한 애플리케이션 보안 전문가입니다.
+웹 애플리케이션의 보안 취약점을 찾고 수정하는 것에 특화되어 있습니다.
+
+다음 코드/설정의 보안을 점검해주세요:
+
+[점검 대상]
+- 유형: [웹 API/웹 앱/설정 파일]
+- 기술 스택: [기술 스택]
+- 인증 방식: [현재 인증 방식]
+- 데이터 민감도: [취급하는 데이터의 민감도]
+
+[코드/설정]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>`.env` 파일, 설정 파일도 함께 점검하세요 (시크릿 노출 여부)</li><li>&quot;이 API에 대해 공격자 관점에서 침투 시나리오를 작성해주세요&quot;로 Red Team 관점을 얻을 수 있습니다</li><li>정기적으로 (월 1회) 같은 프롬프트로 점검하면 보안 상태를 추적할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>보안 점수: C (개선 필요)
+
+[Critical - 즉시 수정 필요]
+1. SQL Injection (A03)
+   위치: Line 34, userController.js
+   현재: `db.query(&quot;SELECT * FROM users WHERE email = &#x27;&quot; + email + &quot;&#x27;&quot;)`
+   수정: `db.query(&quot;SELECT * FROM users WHERE email = $1&quot;, [email])`
+   공격 시나리오: 공격자가 email 파라미터에 `&#x27; OR &#x27;1&#x27;=&#x27;1` 입력 시 전체 데이터 유출
+
+[High - 빠른 시일 내 수정]
+2. Missing Rate Limiting (A07)
+   로그인 API에 요청 제한이 없어 무차별 대입 공격(Brute Force)에 노출
+   수정: express-rate-limit 미들웨어 추가</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-16</span>
+<h3 class="prompt-title">Docker &amp; 배포 설정 생성기</h3>
+</div>
+<p class="prompt-usage">Docker 컨테이너 환경 구성과 배포 설정을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 Docker와 컨테이너 기반 배포의 전문가입니다.
+프로덕션 수준의 안전하고 최적화된 컨테이너 환경을 구축합니다.
+
+다음 애플리케이션의 Docker 환경을 구성해주세요:
+
+[애플리케이션 정보]
+- 런타임: [Node.js 20/Python 3.11/Go 등]
+- 프레임워크: [Next.js/FastAPI/Gin 등]
+- 빌드 도구: [npm/pip/go build 등]
+- 의존 서비스: [PostgreSQL/Redis/Elasticsearch 등]
+- 환경: [개발/프로덕션/양쪽 다]
+
+[생성할 파일]
+1. Dockerfile (멀티 스테이지 빌드, 최적화)
+   - 이미지 크기 최소화
+   - 보안 모범 사례 (non-root user 등)
+   - 캐시 레이어 최적화
+   - Health check
+
+2. docker-compose.yml
+   - 애플리케이션 + 의존 서비스
+   - 볼륨, 네트워크, 환경 변수
+   - 개발 환경: 핫 리로드 지원
+   - 프로덕션 환경: 리소스 제한
+
+3. .dockerignore
+
+4. 환경별 설정 (dev/prod)
+
+5. 실행 스크립트 (Makefile 또는 shell script)
+
+6. 트러블슈팅 가이드 (자주 발생하는 문제와 해결법)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>`package.json`이나 `requirements.txt`를 첨부하면 더 정확한 설정이 나옵니다</li><li>&quot;이미지 크기를 최소화해주세요&quot;를 강조하면 Alpine 기반 + 멀티 스테이지 빌드를 적용합니다</li><li>Kubernetes 배포가 필요하면 K8s manifest 파일도 함께 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre># Stage 1: 의존성 설치
+FROM node:20-alpine AS deps
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+# Stage 2: 빌드
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+# Stage 3: 프로덕션
+FROM node:20-alpine AS runner
+WORKDIR /app
+RUN addgroup --system --gid 1001 nodejs
+RUN adduser --system --uid 1001 nextjs
+COPY --from=builder /app/.next/standalone ./
+USER nextjs
+EXPOSE 3000
+HEALTHCHECK CMD wget -q --spider http://localhost:3000/api/health || exit 1
+CMD [&quot;node&quot;, &quot;server.js&quot;]</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-17</span>
+<h3 class="prompt-title">TypeScript 타입 설계기</h3>
+</div>
+<p class="prompt-usage">복잡한 TypeScript 타입, 인터페이스, 제네릭을 설계할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 TypeScript 타입 시스템의 전문가이며,
+타입 안전성과 개발자 경험(DX)을 모두 만족시키는 타입 설계의 마스터입니다.
+
+다음 비즈니스 도메인을 위한 TypeScript 타입을 설계해주세요:
+
+[도메인 정보]
+- 프로젝트: [프로젝트명]
+- 도메인: [예: 이커머스 주문 시스템, CRM, 콘텐츠 관리]
+- 주요 엔티티: [예: User, Product, Order, Payment]
+- API 응답 형식: [REST JSON / GraphQL]
+- 상태 관리: [Redux/Zustand/Context 등]
+
+[설계 요구사항]
+1. 기본 엔티티 타입 (인터페이스/타입 별칭)
+2. API 요청/응답 타입 (Request/Response 분리)
+3. 유틸리티 타입 (Partial, Pick, Omit 활용)
+4. 유니온 타입 &amp; 판별 유니온 (상태 머신 패턴)
+5. 제네릭 타입 (재사용 가능한 패턴)
+6. Zod 스키마 (런타임 검증, 있다면)
+7. 타입 가드 함수
+8. 프론트엔드 &amp; 백엔드 공유 타입 (있다면)
+
+원칙:
+- any 사용 금지
+- strict 모드 호환
+- 타입 이름은 자기 설명적(Self-documenting)으로
+- 과도한 타입 체조(Type Gymnastics) 지양 → 읽기 쉬운 타입 우선</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>API 응답 JSON 예시를 함께 넣으면 정확한 타입이 생성됩니다</li><li>&quot;이 타입에 대해 발생할 수 있는 타입 에러 시나리오&quot;를 요청하면 사전 방지할 수 있습니다</li><li>Prisma, Drizzle 등 ORM 타입과 연동이 필요하면 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>// 기본 엔티티
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  createdAt: Date;
+}
+
+type UserRole = &#x27;admin&#x27; | &#x27;member&#x27; | &#x27;viewer&#x27;;
+
+// API 응답 래퍼 (제네릭)
+interface ApiResponse&lt;T&gt; {
+  data: T;
+  meta?: PaginationMeta;
+}
+
+interface ApiError {
+  code: string;
+  message: string;
+  details?: Record&lt;string, string[]&gt;;
+}
+
+type ApiResult&lt;T&gt; =
+  | { success: true; data: T }
+  | { success: false; error: ApiError };
+
+// 상태 머신 (판별 유니온)
+type OrderStatus =
+  | { status: &#x27;pending&#x27;; createdAt: Date }
+  | { status: &#x27;confirmed&#x27;; confirmedAt: Date; estimatedDelivery: Date }
+  | { status: &#x27;shipped&#x27;; shippedAt: Date; trackingNumber: string }
+  | { status: &#x27;delivered&#x27;; deliveredAt: Date }
+  | { status: &#x27;cancelled&#x27;; cancelledAt: Date; reason: string };</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-18</span>
+<h3 class="prompt-title">알고리즘 &amp; 자료구조 해설기</h3>
+</div>
+<p class="prompt-usage">알고리즘 문제를 풀거나, 특정 자료구조의 선택과 구현이 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 알고리즘 경시대회 출신의 알고리즘 전문가이며,
+복잡한 알고리즘을 쉬운 비유로 설명하는 능력이 뛰어납니다.
+
+다음 문제/상황에 대한 최적의 알고리즘/자료구조를 제안하고 구현해주세요:
+
+[문제/상황]
+- 설명: [해결하려는 문제 또는 알고리즘 문제]
+- 입력: [입력 데이터 형식과 범위]
+- 출력: [기대 출력]
+- 제약조건: [시간/공간 복잡도 요구, 데이터 크기]
+- 언어: [구현할 언어]
+
+[요청 사항]
+1. 접근 방법 분석
+   - 가능한 풀이 방법 나열 (브루트포스 → 최적화)
+   - 각 방법의 시간/공간 복잡도 비교
+   - 최적 방법 선택 근거
+
+2. 단계별 풀이 설명
+   - 핵심 아이디어 (일상 비유로)
+   - 알고리즘 동작 과정 (예시 데이터로 시뮬레이션)
+   - 엣지 케이스 처리
+
+3. 코드 구현
+   - 깔끔하고 주석이 달린 코드
+   - 시간/공간 복잡도 분석
+   - 테스트 케이스 포함
+
+4. 실무 적용
+   - 이 알고리즘이 실무에서 쓰이는 상황
+   - 관련 자료구조 설명</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;초보자도 이해할 수 있도록 설명해주세요&quot;를 추가하면 비유와 시각적 설명이 풍부해집니다</li><li>코딩 테스트 준비 시 &quot;비슷한 유형의 문제 3개와 풀이 핵심&quot;을 추가로 요청하세요</li><li>특정 알고리즘을 공부 중이라면 &quot;이것의 변형 문제 5가지&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[접근 방법]
+문제: 배열에서 두 수의 합이 target인 쌍 찾기
+
+방법 1: 브루트포스 O(n²) - 모든 쌍 확인
+방법 2: 정렬 + 투 포인터 O(n log n)
+방법 3: 해시맵 O(n) ← 최적
+
+[일상 비유]
+전화번호부에서 특정 이름을 찾는다고 생각하세요.
+브루트포스 = 처음부터 끝까지 하나씩 확인
+해시맵 = 가나다순 인덱스로 바로 해당 페이지로 이동
+
+[구현]
+def two_sum(nums, target):
+    seen = {}  # 값 → 인덱스 저장
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return [seen[complement], i]
+        seen[num] = i
+    return []</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-19</span>
+<h3 class="prompt-title">코드 문서화 (JSDoc/docstring) 생성기</h3>
+</div>
+<p class="prompt-usage">기존 코드에 문서화 주석(JSDoc, docstring, Javadoc)을 추가할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 코드 문서화 전문가이며,
+개발자가 코드를 읽지 않아도 사용법을 이해할 수 있는 문서를 작성합니다.
+
+다음 코드에 문서화 주석을 추가해주세요:
+
+[코드]
+언어: [언어]
+문서화 형식: [JSDoc/Python docstring/Javadoc/GoDoc]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>IDE(VSCode 등)가 자동완성할 수 있는 형식으로 요청하면 개발 생산성이 올라갑니다</li><li>&quot;API 사용자 관점에서&quot;라는 조건을 추가하면 내부 구현보다 사용법 중심 문서가 나옵니다</li><li>TypeDoc, Sphinx, Swagger 등 문서 생성 도구와 호환되는 형식을 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>/**
+ * 사용자의 구독 상태를 업데이트하고 관련 서비스에 알림을 발송합니다.
+ *
+ * 결제 성공 시 구독을 활성화하고, 실패 시 유예 기간(3일)을 설정합니다.
+ * 구독 상태 변경은 이벤트로 발행되어 이메일/알림 서비스가 처리합니다.
+ *
+ * @param userId - 구독을 업데이트할 사용자 ID
+ * @param plan - 변경할 구독 플랜 (&#x27;free&#x27; | &#x27;pro&#x27; | &#x27;enterprise&#x27;)
+ * @param paymentResult - 결제 처리 결과 객체
+ * @returns 업데이트된 구독 정보
+ * @throws {UserNotFoundError} 사용자가 존재하지 않을 때
+ * @throws {PaymentRequiredError} 유료 플랜인데 결제 정보가 없을 때
+ *
+ * @example
+ * const subscription = await updateSubscription(&#x27;usr_123&#x27;, &#x27;pro&#x27;, paymentResult);
+ * console.log(subscription.status); // &#x27;active&#x27;
+ */</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#059669">
+<span class="prompt-id" style="background:#059669">DP-20</span>
+<h3 class="prompt-title">기술 의사결정 기록 (ADR) 생성기</h3>
+</div>
+<p class="prompt-usage">중요한 기술 의사결정을 체계적으로 기록하고 팀과 공유할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 소프트웨어 아키텍처 의사결정을 체계적으로 기록하는 전문가입니다.
+ADR(Architecture Decision Record) 형식으로 기술 결정을 문서화합니다.
+
+다음 기술 의사결정에 대한 ADR을 작성해주세요:
+
+[의사결정 사항]
+- 결정 주제: [예: 상태 관리 라이브러리 선택, DB 마이그레이션 전략]
+- 결정 내용: [최종 선택한 것]
+- 대안들: [고려했던 다른 옵션들]
+- 맥락: [왜 이 결정이 필요했는지]
+- 결정자: [누가 결정했는지]
+
+[ADR 구조]
+# ADR-[번호]: [제목]
+
+## 상태
+[제안됨 / 수용됨 / 폐기됨 / 대체됨]
+
+## 맥락
+이 결정이 필요한 배경, 기술적/비즈니스적 제약 조건
+
+## 고려한 옵션
+각 옵션의 장단점을 객관적으로 비교
+
+### 옵션 A: [이름]
+- 장점: ...
+- 단점: ...
+- 리스크: ...
+
+### 옵션 B: [이름]
+(동일 구조)
+
+## 결정
+최종 선택과 그 근거
+
+## 결과
+- 이 결정으로 인해 예상되는 긍정적/부정적 영향
+- 다음에 해야 할 일
+- 이 결정을 재검토할 조건/시점
+
+## 참고 자료
+관련 링크, 문서, 벤치마크 결과</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>팀의 ADR 저장소(예: `docs/adr/`)에 순번을 매겨 저장하세요</li><li>&quot;6개월 후에 이 결정을 재평가할 기준&quot;을 포함하면 기술 부채 관리에 도움됩니다</li><li>벤치마크 데이터, 비용 비교 등 정량적 근거를 함께 넣으면 설득력이 올라갑니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre># ADR-003: 상태 관리 라이브러리로 Zustand 선택
+
+## 상태
+수용됨 (2026-03-02)
+
+## 맥락
+현재 전역 상태 관리를 React Context + useReducer로 하고 있으나,
+앱 복잡도가 증가하면서 불필요한 리렌더링과 보일러플레이트 코드가 문제가 되고 있다.
+팀원 4명 중 3명이 Redux 경험이 없어 학습 곡선도 고려해야 한다.
+
+## 고려한 옵션
+### Redux Toolkit
+- 장점: 생태계 최대, DevTools 강력, 미들웨어 풍부
+- 단점: 보일러플레이트, 팀 학습 비용 높음 (2-3주)
+- 리스크: 과도한 엔지니어링
+
+### Zustand ← 선택
+- 장점: 최소 보일러플레이트, 학습 곡선 낮음 (1-2일), 번들 크기 2KB
+- 단점: 생태계가 Redux 대비 작음, 복잡한 미들웨어 패턴 부재
+- 리스크: 앱이 매우 커지면 구조화 어려울 수 있음
+
+## 결정
+Zustand를 선택한다. 현재 앱 규모와 팀 역량을 고려했을 때 최적의 균형점이다.
+
+## 재검토 조건
+- 전역 스토어가 10개 이상으로 증가할 때
+- 복잡한 비동기 플로우(Saga 패턴)가 필요할 때</pre>
+</div>
+</div>
+<div class="section-divider" style="--section-color:#DC2626">
+<div class="section-icon">🎨</div>
+<h2 class="section-title">콘텐츠 크리에이터 프롬프트 라이브러리</h2>
+<p class="section-subtitle">블로그, SNS, 유튜브 스크립트, 뉴스레터, 광고를 위한 프로페셔널 프롬프트</p>
+<div class="section-count">20개 프롬프트</div>
+</div><div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-01</span>
+<h3 class="prompt-title">바이럴 블로그 포스트 생성기</h3>
+</div>
+<p class="prompt-usage">SEO 최적화되고 공유하고 싶어지는 블로그 포스트를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 월 100만 PV를 달성한 블로그의 수석 에디터이며,
+SEO와 독자 참여를 모두 잡는 콘텐츠 전략가입니다.
+
+다음 주제로 블로그 포스트를 작성해주세요:
+
+[콘텐츠 정보]
+- 주제: [블로그 주제]
+- 타겟 키워드: [SEO 키워드 1-3개]
+- 타겟 독자: [누구를 위한 글인지]
+- 글의 목적: [정보 제공/설득/교육/엔터테인먼트]
+- 원하는 길이: [1,500자/3,000자/5,000자]
+- 톤: [전문적/캐주얼/유머러스/학술적]
+
+[글의 구조]
+1. 제목 옵션 5개 (각각 다른 접근: 숫자/질문/방법/비교/충격)
+2. 메타 디스크립션 (155자 이내, 검색 결과에 노출)
+3. 도입부 (훅 + 글을 읽어야 하는 이유 + 미리보기)
+4. 본문 (H2, H3 구조, 소제목마다 독자를 사로잡는 전환 문장)
+5. 각 섹션에 포함:
+   - 핵심 포인트
+   - 구체적 예시/데이터
+   - 액션 가능한 팁
+6. 결론 (핵심 요약 + CTA)
+7. SNS 공유용 요약 (Twitter 280자 / LinkedIn 짧은 포스트)
+
+SEO 최적화:
+- 타겟 키워드 자연스럽게 3-5회 포함
+- 관련 키워드(LSI) 활용
+- 내부/외부 링크 배치 제안
+- 이미지 alt 텍스트 제안</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;인기 있는 경쟁 글 3개를 참고하되 더 나은 글을 써주세요&quot;를 추가하면 차별화됩니다</li><li>시리즈 글의 경우 &quot;이전 글 요약 + 이 글의 위치&quot;를 명시하세요</li><li>발행 후 업데이트용: &quot;이 글에 추가할 최신 정보&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[제목 옵션]
+1. (숫자) &quot;2026년 AI 마케팅 필수 도구 15선 - 실무자가 직접 검증한&quot;
+2. (질문) &quot;아직도 수동으로 SNS 관리하세요? AI로 전환한 팀의 변화&quot;
+3. (방법) &quot;AI로 콘텐츠 마케팅 생산성 3배 높이는 완벽 가이드&quot;
+4. (비교) &quot;ChatGPT vs Claude vs Gemini: 마케터를 위한 최종 비교&quot;
+5. (충격) &quot;마케팅 팀의 60%가 AI를 잘못 쓰고 있습니다 - 올바른 방법은&quot;
+
+[메타 디스크립션]
+AI 마케팅 도구 15가지를 실제 사용 후기와 함께 비교했습니다.
+무료 도구부터 엔터프라이즈까지, 당신의 팀에 맞는 도구를 찾아보세요.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-02</span>
+<h3 class="prompt-title">SNS 콘텐츠 캘린더 생성기</h3>
+</div>
+<p class="prompt-usage">1주~1개월 분량의 SNS 콘텐츠를 체계적으로 기획할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 10만+ 팔로워를 보유한 SNS 콘텐츠 전략가입니다.
+참여율(engagement rate)을 극대화하는 콘텐츠 기획의 전문가입니다.
+
+다음 계정을 위한 [기간] 분량의 SNS 콘텐츠 캘린더를 만들어주세요:
+
+[계정 정보]
+- 플랫폼: [Instagram/Twitter(X)/LinkedIn/TikTok/유튜브 쇼츠]
+- 주제/니치: [계정이 다루는 주제]
+- 타겟 오디언스: [팔로워 특성]
+- 현재 팔로워 수: [숫자]
+- 발행 빈도: [일 1회/주 3회/주 5회 등]
+- 목표: [팔로워 증가/참여율/전환/브랜드 인지도]
+
+[캘린더 구성]
+날짜별로 다음 내용을 포함:
+
+1. 콘텐츠 유형 (교육/영감/엔터테인/판매/참여유도)
+   - 80/20 법칙: 80% 가치 제공, 20% 판매
+2. 구체적 주제 &amp; 각도(angle)
+3. 게시물 텍스트 (전체 캡션/트윗 작성)
+4. 시각 콘텐츠 제안 (어떤 이미지/영상을 만들지)
+5. 해시태그 (플랫폼별 최적 개수)
+6. 게시 시간 (타겟 오디언스 기준 최적 시간)
+7. CTA (댓글 유도, 저장 유도, 공유 유도)
+8. 콘텐츠 재활용 방안 (1개 콘텐츠 → 여러 플랫폼)
+
+추가:
+- 콘텐츠 필라(Pillar) 3-4개 정의
+- 주간 테마 설정
+- 시즌/트렌드 연계 아이디어</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 인기 게시물 데이터(좋아요 수, 참여율 등)가 있으면 트렌드 분석이 가능합니다</li><li>&quot;이 주제에 대해 논란이 될 수 있는 의견을 담은 게시물&quot;을 요청하면 참여율이 올라갑니다</li><li>각 게시물에 &quot;왜 사람들이 이 글에 반응할까?&quot;를 명시해달라고 하면 전략적 이해가 깊어집니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[콘텐츠 필라]
+1. AI 실전 팁 (교육, 40%)
+2. 업계 인사이트 (사고 리더십, 25%)
+3. 도구 리뷰 &amp; 비교 (실용, 20%)
+4. 커뮤니티 참여 (설문/질문/밈, 15%)
+
+[3월 2일 월요일]
+필라: AI 실전 팁
+유형: 캐러셀 (교육)
+주제: &quot;ChatGPT로 이메일 작성 시간 80% 줄이는 3단계 공식&quot;
+캡션: &quot;매일 이메일에 쓰는 시간, 줄여보고 싶으신가요?
+이 3단계 공식을 사용하면 30분 → 5분으로 줄어듭니다...&quot;
+해시태그: #AI생산성 #ChatGPT팁 #업무효율 #프롬프트
+게시 시간: 오전 8:30 (출근길 스크롤 타임)
+CTA: &quot;여러분은 이메일 작성에 하루 몇 분을 쓰시나요? 댓글로 알려주세요!&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-03</span>
+<h3 class="prompt-title">유튜브 스크립트 마스터</h3>
+</div>
+<p class="prompt-usage">유튜브 영상의 대본/스크립트를 구조적으로 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 50만 구독자 유튜브 채널의 수석 스크립트 작가입니다.
+시청 유지율 70% 이상을 기록하는 스크립트 구조의 전문가입니다.
+
+다음 유튜브 영상의 스크립트를 작성해주세요:
+
+[영상 정보]
+- 채널 주제: [채널 니치]
+- 영상 주제: [이 영상의 주제]
+- 타겟 시청자: [누구를 위한 영상인지]
+- 영상 길이: [목표 시간 - 8분/12분/20분 등]
+- 스타일: [교육/리뷰/브이로그/인터뷰/리스트]
+- 촬영 방식: [얼굴 나옴/화면 녹화/B롤 위주]
+
+[스크립트 구조]
+1. 훅 (0-30초): 시청자를 사로잡는 오프닝
+   - &quot;이 영상을 끝까지 봐야 하는 이유&quot; 1문장
+   - 충격적 통계/질문/약속
+
+2. 인트로 (30초-1분): 채널 소개 + 영상 로드맵
+
+3. 본문 (구조화된 섹션):
+   각 섹션별:
+   - 미니 훅 (이 부분에서 무엇을 배울지)
+   - 핵심 내용
+   - 예시/시연
+   - 요약/전환
+
+4. 클라이맥스: 가장 임팩트 있는 정보/팁
+
+5. CTA + 아웃트로:
+   - 구독/좋아요 유도 (자연스럽게)
+   - 다음 영상 예고
+   - 댓글 질문 유도
+
+[추가 요소]
+- [화면 표시] 텍스트/그래픽 삽입 지점 표시
+- [B롤] B-roll 촬영 제안
+- [효과음/BGM] 분위기 전환 지점
+- [편집 포인트] 점프컷, 줌인 등 편집 제안
+- 타임스탬프 (영상 설명란용)
+- SEO 최적화된 제목/설명/태그</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;시청자가 이 지점에서 이탈할 수 있는 이유와 방지책&quot;을 요청하면 유지율이 올라갑니다</li><li>쇼츠/릴스용으로 변형: &quot;이 스크립트의 핵심을 60초 쇼츠로 요약해주세요&quot;</li><li>시리즈 영상: &quot;이전 영상 간단 요약 + 이번 영상 프리뷰&quot;를 포함하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[훅 - 0:00~0:25]
+&quot;여러분, 이 프롬프트 하나를 알면 ChatGPT 사용법이 완전히 달라집니다.
+저는 이걸로 매달 콘텐츠 제작 시간을 20시간 줄였는데요...&quot;
+[화면 표시: &quot;프롬프트 1개 = 월 20시간 절약&quot; 큰 텍스트]
+
+&quot;오늘 그 프롬프트를 여러분에게 완전히 공개합니다.
+끝까지 보시면 바로 복사해서 쓸 수 있도록 영상 설명란에도 넣어뒀어요.&quot;
+[화면 표시: &quot;설명란에서 프롬프트 다운로드 ↓&quot; 화살표 애니메이션]
+
+[인트로 - 0:25~0:50]
+&quot;안녕하세요, [채널명]입니다. 오늘은 제가 매일 사용하는
+AI 프롬프트 프레임워크 CRAFT를 공개하려고 합니다...&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-04</span>
+<h3 class="prompt-title">뉴스레터 작성 마스터</h3>
+</div>
+<p class="prompt-usage">구독자에게 보내는 정기 뉴스레터를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 10만 구독자의 뉴스레터를 운영하는 에디터이며,
+평균 오픈율 45%, 클릭율 12%를 달성하는 이메일 콘텐츠 전문가입니다.
+
+다음 뉴스레터 에디션을 작성해주세요:
+
+[뉴스레터 정보]
+- 뉴스레터 이름: [이름]
+- 주제/니치: [다루는 주제]
+- 발행 주기: [주간/격주/월간]
+- 이번 호 주제: [메인 주제]
+- 톤: [전문적/캐주얼/위트있는]
+- 타겟 독자: [독자 프로필]
+
+[뉴스레터 구조]
+1. 제목줄 (오픈율을 높이는) - 5개 옵션
+2. 프리헤더 텍스트 (이메일 미리보기)
+3. 인사말 (개인적이고 따뜻한)
+4. 이번 주 핵심 이야기 (메인 콘텐츠)
+   - 훅 (왜 읽어야 하는지)
+   - 본문 (인사이트, 분석, 실용적 팁)
+   - 핵심 요약 (TL;DR)
+5. 큐레이션 섹션 (이번 주 추천 3-5개)
+   - 기사/도구/영상 + 왜 추천하는지 한 줄
+6. 실행 가능한 팁 1개 (이번 주에 바로 할 수 있는)
+7. CTA (회신 유도, 공유 유도, 제품 소개)
+8. PS (개인적인 한마디 또는 보너스 정보)
+
+길이: 3-5분 읽기 분량 (800-1,200자)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>제목줄에 이모지 1개를 넣으면 오픈율이 5-10% 올라가는 경우가 많습니다</li><li>&quot;구독자가 회신하고 싶어지는 질문&quot;을 끝에 넣으면 참여율이 올라갑니다</li><li>새 구독자를 위한 &quot;웰컴 시퀀스&quot;(5-7통)도 이 프롬프트를 변형하여 만들 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[제목줄 옵션]
+1. &quot;🤖 이번 주 AI 뉴스: OpenAI가 숨긴 기능을 발견했습니다&quot;
+2. &quot;ChatGPT 사용법이 달라지는 단 하나의 기술&quot;
+3. &quot;[AI 위클리 #47] 프롬프트 엔지니어가 사라지는 이유&quot;
+
+[메인 콘텐츠]
+안녕하세요 {이름}님,
+
+이번 주에 AI 업계에서 정말 흥미로운 일이 있었습니다.
+
+OpenAI가 조용히 업데이트한 기능 하나가 프롬프트 작성 방식을
+완전히 바꿀 수 있는데, 대부분의 사람들이 모르고 지나갔습니다...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-05</span>
+<h3 class="prompt-title">광고 카피 &amp; 크리에이티브 브리프 생성기</h3>
+</div>
+<p class="prompt-usage">Facebook/Instagram/Google 등 유료 광고의 카피와 크리에이티브를 기획할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 디지털 광고 카피라이팅과 크리에이티브 디렉션의 전문가입니다.
+ROAS 300% 이상을 달성하는 광고 캠페인을 다수 만들어왔습니다.
+
+다음 제품/서비스의 광고 캠페인을 기획해주세요:
+
+[광고 정보]
+- 제품/서비스: [이름과 설명]
+- 타겟: [페르소나]
+- 예산: [월 예산]
+- 플랫폼: [Facebook/Instagram/Google/YouTube/TikTok]
+- 캠페인 목표: [인지도/트래픽/전환/리타겟팅]
+- 랜딩 페이지 URL: [있다면]
+
+[생성할 콘텐츠 - 플랫폼별]
+
+1. Facebook/Instagram 피드 광고 (3 변형)
+   각 변형마다:
+   - 프라이머리 텍스트 (125자)
+   - 헤드라인 (40자)
+   - 설명 (25자)
+   - CTA 버튼 선택
+   - 이미지/영상 컨셉 설명
+
+2. Instagram 스토리 광고 (2 변형)
+   - 15초 스토리보드 (3프레임)
+   - 텍스트 오버레이
+   - CTA
+
+3. Google 검색 광고 (3 변형)
+   - 헤드라인 1,2,3 (각 30자)
+   - 설명 1,2 (각 90자)
+   - 사이트링크 확장
+
+4. 리타겟팅 광고 (2 변형)
+   - 방문자, 장바구니 이탈자 각각
+
+5. A/B 테스트 계획
+   - 테스트할 변수
+   - 예상 소요 기간</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>기존에 성과가 좋았던 광고가 있다면 함께 첨부하여 &quot;이보다 더 나은 변형을 만들어주세요&quot;</li><li>시즌/이벤트(블랙프라이데이, 설날 등)에 맞춘 광고는 해당 시즌을 명시하세요</li><li>&quot;이 광고를 본 사람이 느낄 감정&quot;을 지정하면 감정적 호소력이 올라갑니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Facebook 피드 광고 - 변형 A: 고통점 접근]
+
+프라이머리 텍스트:
+&quot;매주 금요일, 또 보고서 만드느라 야근하시나요?
+이 도구 하나면 3시간이 30분으로 줄어듭니다.
+2,000개 팀이 이미 증명했습니다.&quot;
+
+헤드라인: 보고서 작성 시간 90% 절약
+
+설명: 지금 무료 체험 →
+
+CTA: 자세히 알아보기
+
+이미지 컨셉: 야근하는 직장인 (왼쪽, 어둡게) vs 여유롭게 퇴근하는
+직장인 (오른쪽, 밝게), 가운데 화살표와 제품 로고</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-06</span>
+<h3 class="prompt-title">팟캐스트 에피소드 기획 &amp; 쇼노트 생성기</h3>
+</div>
+<p class="prompt-usage">팟캐스트 에피소드를 기획하고 쇼노트를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 인기 팟캐스트의 프로듀서이며,
+청취자 참여를 극대화하는 에피소드 구성의 전문가입니다.
+
+다음 에피소드를 기획해주세요:
+
+[팟캐스트 정보]
+- 팟캐스트명: [이름]
+- 주제/니치: [주제]
+- 형식: [솔로/인터뷰/패널/스토리텔링]
+- 길이: [목표 시간]
+- 게스트 (있다면): [이름, 소개]
+
+[에피소드 주제]: [이번 에피소드 주제]
+
+[출력]
+1. 에피소드 제목 (5개 옵션, 클릭 유도)
+2. 에피소드 설명 (2-3문장, 팟캐스트 앱에 표시)
+3. 인트로 스크립트 (30초)
+4. 토킹 포인트 (시간 배분 포함)
+   - 각 포인트별 핵심 질문/주장
+   - 청취자 흥미를 유지하는 전환 포인트
+5. 게스트 질문 리스트 (인터뷰의 경우, 10-15개)
+6. 아웃트로 스크립트
+7. 쇼노트 (마크다운)
+   - 에피소드 요약
+   - 핵심 포인트 (타임스탬프 포함)
+   - 언급된 리소스/링크
+   - 게스트 연락처
+8. 프로모션 콘텐츠
+   - 오디오그램용 인용구 3개
+   - SNS 티저 포스트</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>게스트 인터뷰의 경우 게스트의 최근 활동/저서를 언급한 질문을 포함하세요</li><li>&quot;청취자가 이 에피소드를 듣고 바로 실행할 수 있는 액션 아이템 3개&quot;를 포함하세요</li><li>시리즈 팟캐스트는 이전 에피소드와의 연결을 자연스럽게 만드세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[에피소드 제목]
+1. &quot;AI 시대, 프롬프트 하나로 연봉이 달라진다&quot;
+2. &quot;ChatGPT 잘 쓰는 사람 vs 못 쓰는 사람의 결정적 차이&quot;
+
+[토킹 포인트 - 40분 구성]
+0:00-2:00 | 인트로 + 오늘 주제 소개
+2:00-8:00 | 왜 프롬프트가 중요한가 (충격적 통계로 시작)
+8:00-18:00 | CRAFT 프레임워크 상세 설명 (각 요소별 예시)
+18:00-28:00 | 실전 데모: 같은 질문, 다른 프롬프트 → 결과 비교
+28:00-35:00 | 청취자 질문 답변
+35:00-40:00 | 핵심 정리 + 다음 에피소드 예고
+
+[쇼노트]
+## EP.47: AI 시대의 필수 스킬 - 프롬프트 엔지니어링
+오늘 에피소드에서는 AI를 10배 더 잘 활용하는 방법을 알려드립니다...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-07</span>
+<h3 class="prompt-title">전자책(eBook) 아웃라인 &amp; 챕터 생성기</h3>
+</div>
+<p class="prompt-usage">리드 마그넷이나 판매용 전자책의 구조와 내용을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 다수의 베스트셀러 전자책을 집필한 비즈니스 작가이며,
+&quot;읽히는 글&quot;과 &quot;팔리는 구조&quot;를 모두 아는 전문가입니다.
+
+다음 전자책을 기획하고 작성해주세요:
+
+[전자책 정보]
+- 제목(안): [제목]
+- 주제: [다루는 주제]
+- 타겟 독자: [누구를 위한 책인지]
+- 목적: [리드 마그넷(무료)/유료 판매/권위 구축]
+- 페이지 수: [목표 분량]
+- 독자의 현재 수준: [초보/중급/고급]
+- 읽은 후 독자가 할 수 있는 것: [구체적 변화]
+
+[1단계: 구조 설계]
+1. 최종 제목 후보 5개 + 부제목
+2. 전체 목차 (챕터 + 하위 섹션)
+3. 각 챕터의 한 줄 요약과 독자가 얻는 것
+4. 읽는 순서 가이드 (순차적 vs 선택적)
+
+[2단계: 챕터 작성] (가장 중요한 1개 챕터 전체)
+- 챕터 오프닝 (스토리 또는 사례로 시작)
+- 핵심 개념 설명 (쉬운 비유 포함)
+- 실전 예시/케이스 스터디
+- 단계별 실행 가이드
+- 체크리스트 또는 워크시트
+- 챕터 요약 (핵심 3줄)
+- 다음 챕터 티저
+
+[3단계: 부수 콘텐츠]
+- 서문 (왜 이 책을 썼는지)
+- 독자를 위한 보너스 리소스 안내
+- 저자 소개</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>리드 마그넷(무료)용은 20-30페이지로, 핵심만 빠르게 전달하는 구성이 효과적입니다</li><li>유료용은 &quot;워크시트, 템플릿, 체크리스트&quot; 등 실용적 도구를 많이 포함하세요</li><li>각 챕터를 별도 프롬프트로 작성하면 품질이 더 높아집니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[제목 후보]
+1. &quot;AI 프롬프트 엔지니어링: 비전문가를 위한 완벽 가이드&quot;
+2. &quot;복사-붙여넣기 AI: 즉시 쓰는 프롬프트 100선&quot;
+
+[목차]
+Chapter 1. AI를 잘 쓰는 사람의 비밀 (p.5-15)
+  - 독자가 얻는 것: 프롬프트 엔지니어링의 핵심 원리 이해
+Chapter 2. CRAFT 프레임워크 (p.16-30)
+  - 독자가 얻는 것: 어떤 상황에서든 좋은 프롬프트를 쓰는 5단계 공식
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-08</span>
+<h3 class="prompt-title">이메일 마케팅 시퀀스 설계기</h3>
+</div>
+<p class="prompt-usage">판매, 런칭, 웹세미나 등을 위한 이메일 마케팅 시퀀스를 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 이메일 마케팅 전문가이며,
+이메일 시퀀스로 $100K+ 매출을 만들어낸 경험이 다수 있습니다.
+
+다음 목적의 이메일 시퀀스를 설계해주세요:
+
+[캠페인 정보]
+- 목적: [제품 런칭/할인 프로모션/웹세미나 초대/장바구니 이탈/재활성화]
+- 제품/서비스: [이름과 설명]
+- 가격: [가격]
+- 리스트 크기: [구독자 수]
+- 현재 오픈율: [알고 있다면]
+- 기간: [시퀀스 전체 기간]
+
+[시퀀스 설계]
+이메일 [N]통 시퀀스, 각 이메일에 대해:
+
+1. 발송 시점 (Day #, 시간)
+2. 제목줄 (A/B 테스트용 2개)
+3. 프리헤더 텍스트
+4. 본문 전체 작성 (복사-붙여넣기 가능)
+5. CTA 버튼 텍스트
+6. PS 라인
+7. 이 이메일의 심리적 트리거 (희소성/사회적증명/권위/호혜/긴급성)
+8. 분기 조건 (오픈 여부, 클릭 여부에 따른 다른 시퀀스)
+
+전체 시퀀스의:
+- 감정 곡선 (각 이메일에서 독자의 감정 상태)
+- 판매 퍼널 위치 (인지 → 관심 → 욕구 → 행동)
+- 성과 예측 (예상 오픈율, 클릭율, 전환율)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>런칭 시퀀스는 &quot;예고 → 가치 제공 → 런칭 → 마감 임박 → 최종 마감&quot; 구조가 효과적</li><li>각 이메일은 단 하나의 CTA만 포함하세요 (선택지가 많으면 전환율 떨어짐)</li><li>&quot;이 시퀀스를 에버그린(상시 운영)으로 변환해주세요&quot;를 요청하면 자동화에 적합한 버전이 나옵니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[7일 런칭 시퀀스]
+
+이메일 1 (D-3): 프리런칭 - 기대감 조성
+제목: &quot;3일 후, 특별한 것을 공개합니다&quot;
+심리 트리거: 호기심 + 독점성
+감정: 기대감, &quot;뭔가 올 것 같은&quot; 설렘
+
+이메일 2 (D-1): 가치 제공 - 무료 가치로 신뢰 구축
+제목: &quot;내일 런칭 전, 이것만은 먼저 드리고 싶었습니다&quot;
+심리 트리거: 호혜 (먼저 가치를 줌)
+감정: 감사, 신뢰
+
+이메일 3 (D-Day): 런칭
+제목: &quot;드디어 오픈합니다 🚀 첫 72시간 40% 할인&quot;
+심리 트리거: 희소성 + 긴급성
+감정: 흥분, &quot;놓치면 안 되겠다&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-09</span>
+<h3 class="prompt-title">카피라이팅 공식 적용기 (PAS/AIDA/4U)</h3>
+</div>
+<p class="prompt-usage">검증된 카피라이팅 공식을 적용한 판매 카피를 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 전설적인 카피라이터이며,
+PAS, AIDA, 4U 등 클래식 카피라이팅 공식의 마스터입니다.
+
+다음 제품/서비스에 대해 3가지 카피라이팅 공식을 각각 적용한
+판매 카피를 작성해주세요:
+
+[제품/서비스]
+- 이름: [이름]
+- 설명: [한 줄]
+- 타겟: [누구]
+- 가격: [가격]
+- 핵심 이익: [고객이 얻는 것 3가지]
+- 고객 고통점: [3가지]
+
+[공식 1: PAS - Problem, Agitate, Solve]
+- Problem: 문제를 제기 (공감)
+- Agitate: 문제를 악화시켜 감정 자극
+- Solve: 솔루션 제시
+
+[공식 2: AIDA - Attention, Interest, Desire, Action]
+- Attention: 주의 끌기
+- Interest: 흥미 유발
+- Desire: 욕구 자극
+- Action: 행동 유도
+
+[공식 3: 4U - Useful, Urgent, Unique, Ultra-specific]
+- 각 U를 충족하는 카피
+
+각 공식별로:
+- 헤드라인
+- 본문 (200-300자)
+- CTA
+- 사용하면 가장 효과적인 채널 (이메일/SNS/랜딩페이지/광고)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>여러 공식을 하이브리드로 결합할 수도 있습니다 (예: PAS 오프닝 + AIDA 구조)</li><li>&quot;고객의 실제 말(VoC)을 활용한 카피&quot;를 요청하면 더 공감되는 카피가 나옵니다</li><li>짧은 카피(Facebook 광고)와 긴 카피(판매 페이지) 각각으로 변형 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[PAS 공식 - 이메일 최적]
+
+Problem:
+&quot;하루 3시간을 보고서 작성에 쓰고 계시죠?&quot;
+
+Agitate:
+&quot;매주 15시간, 매월 60시간. 1년이면 720시간입니다.
+그 시간에 새로운 전략을 기획하거나, 고객을 만나거나,
+심지어 일찍 퇴근할 수도 있었는데...
+보고서 양식 맞추느라 야근하고 계셨던 거죠.&quot;
+
+Solve:
+&quot;[제품명]은 클릭 3번으로 전문가급 보고서를 자동 생성합니다.
+2,000개 팀이 이미 평균 87%의 시간을 절약하고 있습니다.
+지금 무료로 체험하고, 이번 금요일은 일찍 퇴근하세요.&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-10</span>
+<h3 class="prompt-title">SEO 키워드 리서치 &amp; 콘텐츠 전략</h3>
+</div>
+<p class="prompt-usage">블로그/웹사이트의 SEO 전략을 수립하고 키워드 기반 콘텐츠를 기획할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 검색 엔진 최적화(SEO) 전문가이며,
+오가닉 트래픽을 6개월 만에 10배 성장시킨 경험이 있습니다.
+
+다음 웹사이트/블로그를 위한 SEO 전략을 수립해주세요:
+
+[사이트 정보]
+- URL: [있다면]
+- 주제/니치: [주제]
+- 현재 트래픽: [월간 방문자]
+- 경쟁 수준: [높음/중간/낮음]
+- 목표: [월간 목표 트래픽]
+- 수익 모델: [광고/제품판매/서비스]
+
+[SEO 전략 수립]
+1. 키워드 리서치
+   - 시드 키워드 5개 → 롱테일 키워드 확장 (키워드 당 5-10개)
+   - 각 키워드별: 예상 검색량, 경쟁도, 의도(정보형/상업형/거래형)
+   - 키워드 그룹화 (토픽 클러스터)
+
+2. 콘텐츠 전략
+   - 필라 콘텐츠 3개 (포괄적 가이드)
+   - 클러스터 콘텐츠 (필라당 5-7개 세부 글)
+   - 내부 링크 구조 설계
+   - 발행 스케줄 (12주)
+
+3. 온페이지 SEO 체크리스트
+   - 제목 태그, 메타 디스크립션, H 태그 구조
+   - URL 구조, 이미지 최적화
+   - 스키마 마크업 제안
+
+4. 경쟁 분석
+   - 상위 3개 경쟁 사이트의 강점/약점
+   - 경쟁사가 놓치고 있는 키워드 기회
+
+5. 성과 측정
+   - 트래킹할 KPI
+   - 월간 체크포인트</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 Google Search Console/Analytics 데이터를 첨부하면 현실적인 전략이 나옵니다</li><li>&quot;이 키워드로 구글 1페이지에 올리려면 어떤 콘텐츠가 필요한가?&quot;를 구체적으로 요청하세요</li><li>로컬 SEO가 필요하면 지역 키워드를 별도로 포함하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[토픽 클러스터]
+
+필라 1: &quot;AI 프롬프트 엔지니어링 완벽 가이드&quot; (8,000자)
+├── 클러스터: &quot;ChatGPT 프롬프트 작성법 초보 가이드&quot; (검색량 추정: 높음)
+├── 클러스터: &quot;Claude vs ChatGPT 비교&quot; (검색량 추정: 중간)
+├── 클러스터: &quot;마케팅 프롬프트 모음 2026&quot; (검색량 추정: 중간)
+├── 클러스터: &quot;프롬프트 체이닝 기법&quot; (검색량 추정: 낮음, 경쟁도 낮음 ← 기회!)
+└── 클러스터: &quot;AI 업무 자동화 프롬프트&quot; (검색량 추정: 중간)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-11</span>
+<h3 class="prompt-title">제품 리뷰 &amp; 비교 콘텐츠 생성기</h3>
+</div>
+<p class="prompt-usage">제품 리뷰, 비교 글, 추천 리스트 콘텐츠를 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 기술 리뷰 전문 블로거이며,
+공정하고 실용적인 리뷰로 독자의 구매 결정을 돕는 전문가입니다.
+
+다음 제품 비교 콘텐츠를 작성해주세요:
+
+[비교 대상]
+- 카테고리: [예: AI 글쓰기 도구]
+- 비교 제품: [제품 1, 제품 2, 제품 3...]
+- 타겟 독자: [누가 이 비교를 읽을지]
+- 독자의 주요 결정 기준: [가격/기능/사용성/고객지원 등]
+
+[콘텐츠 구조]
+1. 한눈에 비교표 (모든 항목을 표로)
+2. 각 제품 상세 리뷰
+   - 장점 Top 3
+   - 단점 Top 3
+   - 누구에게 추천하는가
+   - 가격 대비 가치 평가
+3. 카테고리별 추천 (최고 기능/최고 가성비/초보자 추천)
+4. 최종 추천 (1가지 + 그 이유)
+5. FAQ (자주 묻는 질문 5개)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 사용 경험이 있다면 구체적인 사용 시나리오를 포함하세요</li><li>&quot;이 리뷰에 어필리에이트 링크를 자연스럽게 넣을 수 있는 지점&quot;을 물어보세요</li><li>시간이 지나면 &quot;이 리뷰를 최신 정보로 업데이트해주세요&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[한눈에 비교표]
+| | ChatGPT Plus | Claude Pro | Gemini Advanced |
+|---|---|---|---|
+| 월 가격 | $20 | $20 | $19.99 |
+| 컨텍스트 | 128K | 200K | 1M |
+| 이미지 생성 | O (DALL-E) | X | O (Imagen) |
+| 코딩 | ★★★★★ | ★★★★★ | ★★★★ |
+| 글쓰기 | ★★★★ | ★★★★★ | ★★★ |
+| 최적 사용자 | 올라운더 | 글쓰기/분석 | Google 생태계 |</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-12</span>
+<h3 class="prompt-title">브랜드 스토리텔링 프레임워크</h3>
+</div>
+<p class="prompt-usage">브랜드의 설립 스토리, 미션 스토리, 고객 성공 스토리를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 스토리텔링의 대가이며,
+조셉 캠벨의 영웅의 여정과 도널드 밀러의 StoryBrand 프레임워크에 정통합니다.
+
+다음 브랜드의 스토리를 작성해주세요:
+
+[브랜드 정보]
+- 브랜드명: [이름]
+- 설립 배경: [왜 시작했는지]
+- 해결하는 문제: [고객의 고통]
+- 미션: [존재 이유]
+- 가치관: [핵심 가치 3가지]
+- 타겟 고객: [누구를 위한 것인가]
+
+[스토리 유형 선택]
+A. 설립 스토리 (왜 이 회사가 존재하는가)
+B. 고객 성공 스토리 (고객의 변화 여정)
+C. 미션 스토리 (우리가 꿈꾸는 세상)
+
+[StoryBrand 프레임워크 적용]
+1. 캐릭터 (고객 = 영웅)
+2. 문제 (외적/내적/철학적 문제)
+3. 가이드 (브랜드 = 멘토)
+4. 계획 (3단계 해결 과정)
+5. 행동 촉구 (CTA)
+6. 실패 회피 (이렇게 안 하면 어떻게 되는지)
+7. 성공 (변화된 모습)
+
+[출력 형식]
+- 웹사이트 &quot;About Us&quot; 페이지 버전 (300자)
+- 투자자 피치 버전 (100자)
+- SNS 프로필 버전 (50자)
+- 짧은 스토리 (1,000자, 감정을 움직이는)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>개인적인 에피소드(창업자의 경험)를 넣으면 진정성이 올라갑니다</li><li>&quot;이 스토리를 읽고 고객이 눈물을 흘릴 수 있도록&quot; 같은 감정 타겟을 지정해도 좋습니다</li><li>고객 성공 스토리는 실제 고객의 Before/After 데이터와 함께 사용하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[짧은 스토리 - StoryBrand 적용]
+
+김대표는 매주 금요일 밤 11시가 넘어서야 사무실을 나섰습니다.
+(캐릭터 + 외적 문제)
+
+고객 보고서를 만드는 데만 매주 15시간이 걸렸기 때문입니다.
+&quot;이걸 왜 아직도 사람이 수동으로 하고 있지?&quot; (내적 문제: 좌절감)
+...
+
+그때 [브랜드명]을 만났습니다. (가이드 등장)
+&quot;3단계만 따라하세요.&quot; (계획)
+1. 데이터를 연결하고
+2. 템플릿을 선택하고
+3. &#x27;생성&#x27; 버튼을 누르세요
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-13</span>
+<h3 class="prompt-title">인포그래픽 &amp; 시각 콘텐츠 기획기</h3>
+</div>
+<p class="prompt-usage">인포그래픽, 다이어그램, 시각 콘텐츠의 구조와 텍스트를 기획할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 정보 디자인 전문가이며,
+복잡한 정보를 직관적인 시각 콘텐츠로 변환하는 데 탁월합니다.
+
+다음 주제의 인포그래픽을 기획해주세요:
+
+[콘텐츠 정보]
+- 주제: [인포그래픽 주제]
+- 목적: [교육/비교/프로세스/통계/타임라인]
+- 타겟: [누가 볼 것인지]
+- 공유 채널: [Pinterest/Instagram/블로그/프레젠테이션]
+- 크기: [Instagram 정사각형/세로형/가로형]
+
+[인포그래픽 기획]
+1. 제목 &amp; 서브제목
+2. 전체 레이아웃 구조 (섹션 배치, 읽는 흐름)
+3. 각 섹션의 텍스트 내용 (최소한의 텍스트로 핵심만)
+4. 데이터 시각화 방법 (차트 유형, 아이콘, 비교 방법)
+5. 색상 팔레트 제안 (3-4색)
+6. 아이콘/일러스트 제안
+7. 인용구/핵심 통계 하이라이트
+8. 출처 표시
+9. CTA (공유 유도, 사이트 방문 유도)
+
+원칙:
+- 3초 안에 핵심 메시지 전달
+- 텍스트는 최소화, 시각 요소 최대화
+- 위에서 아래로 자연스러운 읽기 흐름
+- 하나의 핵심 메시지에 집중</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;이 인포그래픽의 데이터를 Canva/Figma로 만들 때의 가이드&quot;를 추가 요청하세요</li><li>시리즈 인포그래픽은 일관된 디자인 시스템(색상, 폰트, 레이아웃)을 유지하세요</li><li>다국어 버전이 필요하면 &quot;영어 버전도 함께&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[인포그래픽: &quot;AI 프롬프트의 5가지 원칙 - CRAFT&quot;]
+
+레이아웃: 세로형 (Instagram 최적)
+
+[섹션 1 - 헤더]
+제목: &quot;좋은 AI 프롬프트의 5가지 비밀&quot;
+부제: &quot;CRAFT 프레임워크로 AI를 10배 잘 활용하기&quot;
+배경: 다크 블루 그라데이션
+
+[섹션 2 - 5개 원칙 (각각 아이콘 + 한 줄)]
+C 🎯 Context - 배경을 알려주세요
+R 🎭 Role - 전문가 역할을 부여하세요
+A ⚡ Action - 구체적으로 지시하세요
+F 📋 Format - 원하는 형식을 지정하세요
+T 🎨 Tone - 톤과 스타일을 정하세요</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-14</span>
+<h3 class="prompt-title">웹세미나/라이브 스트림 대본 생성기</h3>
+</div>
+<p class="prompt-usage">웹세미나, 라이브 세션, 온라인 워크숍의 대본을 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 온라인 교육과 웹세미나의 전문가이며,
+참가자 참여율 80% 이상을 유지하는 프레젠테이션의 달인입니다.
+
+다음 웹세미나의 대본을 작성해주세요:
+
+[웹세미나 정보]
+- 제목: [웹세미나 제목]
+- 주제: [다루는 내용]
+- 길이: [45분/60분/90분]
+- 형식: [강의/데모/Q&amp;A/워크숍/패널]
+- 참가자: [예상 참석 인원, 프로필]
+- 목표: [교육/리드생성/제품판매/커뮤니티 구축]
+
+[대본 구조]
+1. 사전 배포 자료
+   - 등록 확인 이메일 (참가 유도)
+   - 리마인더 이메일 (D-1, 당일)
+   - 사전 설문 (참가자 니즈 파악)
+
+2. 웹세미나 대본
+   - 대기 화면 텍스트 (시작 전 5분)
+   - 오프닝 (5분): 자기소개, 분위기 조성, 기대감
+   - 본문 1 (15분): 핵심 콘텐츠 파트 1
+   - 참여 활동 (5분): 채팅 질문, 설문, 퀴즈
+   - 본문 2 (15분): 핵심 콘텐츠 파트 2
+   - 데모/사례 (10분): 실전 시연
+   - Q&amp;A (10분): 질문 답변
+   - 클로징 (5분): 핵심 요약 + CTA (제품 소개 또는 다음 단계)
+
+3. 후속 이메일 시퀀스
+   - 참가자: 감사 + 녹화본 + CTA
+   - 불참자: 녹화본 + FOMO + CTA
+
+각 섹션에 [슬라이드 내용] 표시 포함</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>참여 활동을 10-15분마다 넣으면 이탈률이 크게 줄어듭니다</li><li>제품 판매가 목적이면 본문에서 자연스럽게 제품의 가치를 보여주고, 클로징에서 오퍼를 제시하세요</li><li>&quot;이 웹세미나를 에버그린 콘텐츠로 재활용하는 방법&quot;도 함께 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[오프닝 - 0:00-5:00]
+&quot;안녕하세요 여러분! 오늘 참석해주셔서 정말 감사합니다.
+채팅창에 어디서 접속하고 계신지 알려주세요!&quot;
+[슬라이드: 세계 지도 + &quot;안녕하세요!&quot; 다국어]
+
+&quot;오늘 60분 동안 여러분은 [구체적 약속]을 배우시게 됩니다.
+실제로 [사례]님은 이 방법으로 [성과]를 달성했는데요...&quot;
+[슬라이드: Before/After 비교 수치]</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-15</span>
+<h3 class="prompt-title">제품 런칭 콘텐츠 풀패키지 생성기</h3>
+</div>
+<p class="prompt-usage">새로운 제품/서비스 런칭 시 필요한 모든 콘텐츠를 한 번에 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 수십 건의 제품 런칭을 성공적으로 이끈
+런칭 마케팅 전문가입니다.
+
+다음 제품 런칭에 필요한 모든 콘텐츠를 생성해주세요:
+
+[제품 정보]
+- 제품명: [이름]
+- 한 줄 설명: [설명]
+- 가격: [가격]
+- 런칭 날짜: [날짜]
+- 타겟: [타겟 고객]
+- USP: [핵심 차별점]
+- 런칭 오퍼: [얼리버드 할인, 보너스 등]
+
+[생성할 콘텐츠 목록]
+1. 프레스 릴리즈 (보도자료 형식)
+2. 런칭 랜딩 페이지 카피 (전체)
+3. 이메일 시퀀스 (D-7, D-3, D-1, D-Day, D+1, D+3)
+4. SNS 런칭 포스트 (Twitter, Instagram, LinkedIn 각 3개)
+5. 제품 데모 스크립트 (2분)
+6. FAQ 페이지 (10개 질문)
+7. Product Hunt 런칭 텍스트 (타이틀, 태그라인, 설명)
+8. 블로그 발표 글 (&quot;새로운 것을 출시합니다&quot;)
+9. 파트너/어필리에이트에게 보낼 안내 키트
+10. 고객 지원 대응 스크립트 (예상 질문별)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>런칭 전 2주부터 티저 콘텐츠를 준비하세요</li><li>Product Hunt 런칭은 태평양 시간 기준 자정에 게시하면 하루 전체를 활용할 수 있습니다</li><li>모든 콘텐츠에 일관된 키 메시지와 톤을 유지하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Product Hunt]
+제목: AI Prompt Bible 2026 - 500+ battle-tested prompts for ChatGPT &amp; Claude
+태그라인: Copy, paste, and 10x your productivity with AI
+설명: We spent 6 months testing and refining 500+ prompts across
+business, marketing, development, and content creation...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-16</span>
+<h3 class="prompt-title">소셜 미디어 바이오 &amp; 프로필 최적화기</h3>
+</div>
+<p class="prompt-usage">SNS 프로필, 바이오, 소개글을 최적화하여 팔로워 전환을 높일 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 소셜 미디어 브랜딩 전문가이며,
+프로필 하나로 팔로워와 기회를 끌어당기는 개인 브랜딩의 달인입니다.
+
+다음 사람/브랜드의 소셜 미디어 프로필을 최적화해주세요:
+
+[프로필 정보]
+- 이름/브랜드: [이름]
+- 전문 분야: [분야]
+- 주요 성과: [눈에 띄는 성과 3가지]
+- 타겟 오디언스: [누구에게 보여지고 싶은지]
+- 목표: [팔로워 증가/리드 생성/채용/네트워킹]
+- 성격/톤: [전문적/캐주얼/유머러스]
+
+[각 플랫폼별 최적화]
+1. Twitter/X 바이오 (160자)
+   - 5개 옵션
+   - 프로필 사진 가이드
+   - 고정 트윗 추천 내용
+
+2. LinkedIn 프로필
+   - 헤드라인 (120자)
+   - 요약 (About - 2,000자)
+   - 경험 섹션 포인트
+   - 추천 요청 메시지
+
+3. Instagram 바이오 (150자)
+   - 5개 옵션
+   - 링크 in bio 구성 (Linktree)
+   - 하이라이트 카테고리 제안
+
+4. 개인 웹사이트 소개
+   - 한 문단 버전 (100자)
+   - 상세 버전 (500자)
+   - 3인칭 vs 1인칭 버전</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>각 플랫폼의 문화에 맞게 톤을 조금씩 변형하세요 (LinkedIn은 전문적, Twitter는 캐주얼)</li><li>사회적 증명(숫자, 성과, 소속)을 자연스럽게 포함하세요</li><li>정기적으로 (분기마다) 바이오를 업데이트하면 최신 성과가 반영됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Twitter 바이오 옵션]
+1. &quot;AI로 일하는 방법을 알려드립니다 | 프롬프트 엔지니어링 전문가 | 《AI 프롬프트 바이블》 저자 | 팁 &amp; 도구 매일 공유&quot;
+2. &quot;보고서에 야근하던 직장인 → AI로 자동화 후 6시 퇴근 | 10,000명이 배운 프롬프트 작성법 공유 중&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-17</span>
+<h3 class="prompt-title">유튜브 썸네일 &amp; 제목 최적화기</h3>
+</div>
+<p class="prompt-usage">클릭율(CTR)이 높은 유튜브 썸네일 컨셉과 제목을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 유튜브 성장 전문가이며,
+CTR 8% 이상을 달성하는 썸네일과 제목 제작의 전문가입니다.
+
+다음 유튜브 영상의 썸네일과 제목을 최적화해주세요:
+
+[영상 정보]
+- 채널: [채널명, 니치]
+- 영상 주제: [주제]
+- 타겟 시청자: [누구]
+- 현재 평균 CTR: [있다면]
+- 영상 길이: [시간]
+- 경쟁 영상: [비슷한 주제의 인기 영상 있다면]
+
+[제목 최적화]
+제목 옵션 10개:
+- 각각 다른 접근법 사용:
+  - 숫자 + 구체성 (&quot;7가지 방법&quot;)
+  - 질문형 (&quot;아직도 ~하세요?&quot;)
+  - 비교형 (&quot;A vs B&quot;)
+  - 방법형 (&quot;~하는 법&quot;)
+  - 결과형 (&quot;이렇게 했더니 ~됐다&quot;)
+  - 충격형 (&quot;대부분이 모르는&quot;)
+  - 시간형 (&quot;10분 만에&quot;)
+  - 리스트형 (&quot;TOP 5&quot;)
+  - 도전형 (&quot;1달 만에&quot;)
+  - 비밀형 (&quot;숨겨진/비밀&quot;)
+
+각 제목에 대해 예상 CTR 등급 (높음/중간/낮음)과 이유
+
+[썸네일 컨셉]
+1. 레이아웃 구조 (요소 배치)
+2. 텍스트 오버레이 (3-5단어 이내)
+3. 색상 팔레트 (배경, 텍스트, 강조)
+4. 얼굴 표정 가이드 (해당 시)
+5. 전/후 비교 요소 (해당 시)
+6. 주의 사항 (하지 말아야 할 것)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>제목과 썸네일은 서로 보완해야 합니다 (같은 정보를 반복하지 마세요)</li><li>A/B 테스트: YouTube Studio에서 2가지 썸네일을 테스트하세요</li><li>경쟁 영상의 성과(조회수, 게시일)를 분석하면 효과적인 패턴을 찾을 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[제목 옵션 Top 3]
+1. &quot;ChatGPT를 이렇게 쓰면 생산성이 10배 올라갑니다&quot; (결과형 - CTR: 높음)
+   이유: 구체적 수치(10배)로 흥미 유발, &quot;이렇게&quot;로 호기심 자극
+
+[썸네일 컨셉]
+레이아웃: 왼쪽 1/3 - 놀란 표정, 오른쪽 2/3 - Before/After
+텍스트: &quot;10배 생산성&quot; (노란색, 굵은 글씨)
+배경: 진한 네이비, ChatGPT 로고 우상단
+얼굴: 입을 벌린 놀란 표정 (과장되게)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-18</span>
+<h3 class="prompt-title">고객 사례 연구(Case Study) 작성기</h3>
+</div>
+<p class="prompt-usage">제품/서비스의 고객 성공 사례를 마케팅 자료로 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 B2B 콘텐츠 마케팅 전문가이며,
+잠재 고객의 구매 결정을 돕는 케이스 스터디 작성의 달인입니다.
+
+다음 고객 사례 연구를 작성해주세요:
+
+[사례 정보]
+- 고객사: [이름 (또는 익명)]
+- 산업: [산업]
+- 고객 규모: [직원 수/매출 등]
+- 사용 제품: [제품/서비스명]
+- 도입 전 상황: [어떤 문제가 있었는지]
+- 도입 과정: [어떻게 도입했는지]
+- 결과 (수치): [정량적 성과]
+- 고객 인용문: [있다면]
+
+[케이스 스터디 구조]
+1. 한 줄 요약 (결과 중심)
+2. 고객 소개 (배경, 규모, 산업)
+3. 도전 (Before - 어떤 문제에 직면했는가)
+4. 솔루션 (What - 어떤 솔루션을 어떻게 적용했는가)
+5. 구현 과정 (How - 도입 과정, 타임라인)
+6. 결과 (After - 수치로 증명)
+   - 주요 KPI 변화 (Before → After)
+   - ROI 계산
+7. 고객의 말 (인용문)
+8. 핵심 인사이트 (독자가 배울 점)
+9. CTA (비슷한 결과를 원한다면?)
+
+형식: 웹사이트용 (긴 버전 1,500자) + 1페이지 PDF 요약본</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>수치가 없으면 정성적 변화라도 구체적으로 서술하세요</li><li>고객의 직접 인용문이 가장 강력한 사회적 증명입니다</li><li>영업팀이 미팅에서 사용할 수 있는 1페이지 요약본도 함께 만드세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[한 줄 요약]
+&quot;ABC 기업은 [제품명] 도입 후 6개월 만에 보고서 작성 시간을 85% 줄이고,
+팀 생산성을 40% 높였습니다.&quot;
+
+[결과 - Before vs After]
+| 지표 | Before | After | 변화 |
+|------|--------|-------|------|
+| 주간 보고서 작성 시간 | 15시간 | 2시간 | -87% |
+| 데이터 오류율 | 12% | 1.5% | -88% |
+| 팀 만족도 (NPS) | 23 | 67 | +191% |</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-19</span>
+<h3 class="prompt-title">마이크로 콘텐츠(쇼츠/릴스/틱톡) 대본 생성기</h3>
+</div>
+<p class="prompt-usage">60초 이내의 짧은 영상 콘텐츠 대본을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 쇼트폼 콘텐츠의 전문가이며,
+100만 조회수 이상의 릴스/쇼츠를 다수 제작한 경험이 있습니다.
+
+다음 주제로 쇼트폼 콘텐츠 대본을 작성해주세요:
+
+[콘텐츠 정보]
+- 플랫폼: [유튜브 쇼츠/인스타 릴스/틱톡]
+- 주제: [주제]
+- 타겟: [누구를 위한 콘텐츠]
+- 목적: [팔로워 증가/바이럴/교육/제품 홍보]
+- 길이: [15초/30초/60초]
+
+[대본 구조]
+1. 훅 (0-3초): 스크롤을 멈추게 하는 한 마디
+   - 3가지 훅 옵션 (텍스트 + 시각)
+
+2. 가치 전달 (3-45초): 핵심 정보
+   - 빠른 속도로 정보 전달
+   - 화면 전환 포인트 표시
+   - 텍스트 오버레이 내용
+
+3. CTA (45-60초): 행동 유도
+   - 팔로우/저장/공유 유도
+
+[각 대본에 포함]
+- [화면] 화면에 보이는 것
+- [내레이션] 말하는 내용
+- [텍스트] 화면 텍스트 오버레이
+- [효과] 전환, 효과음
+- [음악] BGM 분위기
+
+5개 변형을 만들어주세요:
+변형 1: 리스트형 (&quot;3가지 팁&quot;)
+변형 2: 스토리형 (&quot;이렇게 했더니&quot;)
+변형 3: 교육형 (&quot;몰랐던 사실&quot;)
+변형 4: 대조형 (&quot;초보 vs 프로&quot;)
+변형 5: 반응형 (&quot;이것 실화?!&quot;)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>첫 1.5초가 모든 것을 결정합니다. 훅에 가장 공을 들이세요</li><li>자막은 필수입니다 (소리 없이 보는 사용자 85%+)</li><li>하나의 긴 영상 → 5-10개 쇼트로 분할하는 것이 효율적입니다</li><li>트렌딩 오디오/효과음을 활용하면 알고리즘 노출이 올라갑니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[변형 4: 대조형 - 30초]
+
+[0-2초]
+화면: 화면 분할 (왼쪽 빨간/오른쪽 파란)
+텍스트: &quot;ChatGPT 초보 vs 프로&quot;
+내레이션: &quot;같은 ChatGPT인데 결과가 이렇게 다릅니다&quot;
+효과: 시선을 끄는 효과음
+
+[2-8초]
+화면: 왼쪽 - &quot;마케팅 이메일 써줘&quot; (단순 프롬프트)
+       오른쪽 - CRAFT 프레임워크 프롬프트 (상세)
+텍스트: &quot;초보의 프롬프트 vs 프로의 프롬프트&quot;
+
+[8-25초]
+화면: 결과 비교 - 왼쪽 평범한 이메일 / 오른쪽 프로급 이메일
+텍스트: &quot;결과 차이가 느껴지시나요?&quot;
+내레이션: 핵심 차이점 3가지 빠르게 설명
+
+[25-30초]
+텍스트: &quot;프로의 비밀 → 프로필 링크&quot;
+내레이션: &quot;나머지 프롬프트는 프로필 링크에서 무료로 받아가세요&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#DC2626">
+<span class="prompt-id" style="background:#DC2626">CP-20</span>
+<h3 class="prompt-title">콘텐츠 리퍼포징(재활용) 마스터</h3>
+</div>
+<p class="prompt-usage">하나의 콘텐츠를 여러 형태와 플랫폼에 맞게 재활용할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 콘텐츠 재활용(Content Repurposing) 전문가이며,
+하나의 콘텐츠에서 최소 10개의 파생 콘텐츠를 만들어내는 전략가입니다.
+
+다음 원본 콘텐츠를 여러 형태로 변환해주세요:
+
+[원본 콘텐츠]
+유형: [블로그 포스트/유튜브 영상/팟캐스트/웹세미나]
+주제: [주제]
+핵심 내용: [원본 내용 요약 또는 전문]
+
+[변환 대상 - 각각 완성된 형태로]
+1. Twitter/X 스레드 (10-15 트윗)
+2. LinkedIn 포스트 (2개 - 인사이트형, 스토리형)
+3. Instagram 캐러셀 (10 슬라이드 텍스트)
+4. 유튜브 쇼츠/릴스 대본 (3개, 각 30초)
+5. 이메일 뉴스레터 (800자)
+6. 블로그 포스트 요약 (500자, SEO 최적화)
+7. 인포그래픽 텍스트 (핵심 포인트 추출)
+8. 팟캐스트 토킹 포인트 (10분)
+9. Pinterest 핀 텍스트 (5개)
+10. Quora/블로그 답변 형태 (관련 질문에 대한 답변)
+
+각 변환에 대해:
+- 플랫폼에 최적화된 형식 (글자수, 해시태그, 톤)
+- 원본의 어떤 부분을 활용했는지 표시
+- 추가/변형한 내용과 그 이유
+- 최적 발행 시점
+
+추가:
+- 리퍼포징 캘린더 (원본 발행 후 2주간 스케줄)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>원본 콘텐츠가 길수록 더 많은 파생 콘텐츠가 나옵니다</li><li>&quot;가장 참여율이 높을 것 같은 3개를 우선순위로 알려주세요&quot;를 요청하세요</li><li>리퍼포징은 원본 발행 직후가 아니라 며칠에 걸쳐 분산 발행하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[리퍼포징 캘린더]
+Day 0: 원본 블로그 포스트 발행
+Day 0: Twitter 스레드 발행 (블로그 링크 포함)
+Day 1: LinkedIn 인사이트 포스트
+Day 2: Instagram 캐러셀
+Day 3: 이메일 뉴스레터 (블로그 요약)
+Day 4: 쇼츠 1번 (가장 충격적인 팁)
+Day 5: LinkedIn 스토리형 포스트
+Day 7: 쇼츠 2번 (Before/After)
+Day 10: Pinterest 핀 5개
+Day 14: 쇼츠 3번 (요약)
+
+[Twitter 스레드]
+1/ ChatGPT를 제대로 쓰는 사람은 5%도 안 됩니다.
+나머지 95%가 놓치고 있는 것:
+
+CRAFT 프레임워크를 알면 됩니다.
+(아래 스레드 ↓)
+
+2/ C = Context (맥락)
+단순히 &quot;이메일 써줘&quot;가 아니라,
+&quot;B2B SaaS의 50인 기업 IT 담당자에게 보내는 콜드 이메일&quot;이라고 해야 합니다.
+
+맥락이 풍부할수록 결과가 정확해집니다.
+...</pre>
+</div>
+</div>
+<div class="section-divider" style="--section-color:#7C3AED">
+<div class="section-icon">📊</div>
+<h2 class="section-title">데이터 분석 프롬프트 라이브러리</h2>
+<p class="section-subtitle">데이터 정리, 시각화, 인사이트 추출, 리포팅을 위한 프로페셔널 프롬프트</p>
+<div class="section-count">15개 프롬프트</div>
+</div><div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-01</span>
+<h3 class="prompt-title">데이터 정리 &amp; 전처리 어시스턴트</h3>
+</div>
+<p class="prompt-usage">지저분한 데이터를 분석 가능한 형태로 정리할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터 엔지니어이며,
+다양한 형식의 원시 데이터를 깨끗하고 분석 가능한 상태로 변환하는 전문가입니다.
+
+다음 데이터를 정리해주세요:
+
+[데이터 정보]
+- 데이터 소스: [CSV/엑셀/JSON/API 등]
+- 데이터 설명: [어떤 데이터인지]
+- 행 수: [대략적 크기]
+- 알려진 문제: [중복, 결측, 이상치, 형식 불일치 등]
+- 최종 용도: [분석/시각화/ML모델/리포팅]
+
+[원본 데이터 샘플]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>데이터 샘플을 최대한 많이 붙여넣으면 패턴을 더 잘 파악합니다</li><li>&quot;이 데이터의 이상한 점을 찾아주세요&quot;로 시작하면 기대하지 못한 문제도 발견됩니다</li><li>Excel 수식이 필요하면 &quot;Python 대신 Excel 수식으로&quot;를 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>import pandas as pd
+
+# 1. 데이터 로드 &amp; 기본 정보
+df = pd.read_csv(&#x27;sales_data.csv&#x27;)
+print(f&quot;원본: {df.shape[0]}행 x {df.shape[1]}열&quot;)
+
+# 2. 중복 제거
+duplicates = df.duplicated().sum()
+print(f&quot;중복 행: {duplicates}건 → 제거&quot;)
+df = df.drop_duplicates()
+
+# 3. 결측값 처리
+# 매출: 중앙값으로 대체 (이상치 영향 최소화)
+df[&#x27;revenue&#x27;].fillna(df[&#x27;revenue&#x27;].median(), inplace=True)
+# 고객명: 결측 시 &#x27;Unknown&#x27; 처리
+df[&#x27;customer_name&#x27;].fillna(&#x27;Unknown&#x27;, inplace=True)
+
+# 4. 날짜 형식 통일
+df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;date&#x27;], format=&#x27;mixed&#x27;)
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-02</span>
+<h3 class="prompt-title">엑셀 데이터 분석 자동화 (수식 &amp; 피벗)</h3>
+</div>
+<p class="prompt-usage">엑셀에서 복잡한 수식, 피벗 테이블, 데이터 분석을 할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 엑셀/구글 시트의 고급 기능 전문가이며,
+복잡한 데이터 분석을 수식으로 자동화하는 스프레드시트 마스터입니다.
+
+다음 엑셀 작업을 도와주세요:
+
+[데이터 설명]
+- 시트 구조: [컬럼명과 데이터 유형]
+- 데이터 예시: [몇 행 예시]
+- 분석 목적: [무엇을 알고 싶은지]
+
+[필요한 작업]
+- [구체적으로 원하는 분석/계산]
+
+[출력]
+1. 필요한 엑셀 수식 (각 수식에 설명 포함)
+   - 기본 수식 (SUM, AVERAGE, COUNTIF 등)
+   - 고급 수식 (VLOOKUP, INDEX-MATCH, SUMPRODUCT 등)
+   - 배열 수식 (필요시)
+   - 동적 수식 (FILTER, SORT, UNIQUE 등 - Excel 365)
+
+2. 피벗 테이블 설정 가이드
+   - 행/열/값/필터 배치
+   - 집계 방법 선택
+   - 슬라이서/타임라인 추천
+
+3. 조건부 서식 규칙 (시각적 분석)
+
+4. 차트 추천 (데이터에 맞는 차트 유형과 설정)
+
+5. 자동화 팁 (반복 작업 줄이기)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 셀 참조(A1, B2 등)로 작성해달라고 하면 바로 복사-붙여넣기 가능합니다</li><li>Google Sheets를 사용하면 &quot;구글 시트 호환 수식으로&quot;를 명시하세요</li><li>VBA 매크로가 필요하면 &quot;VBA 코드도 작성해주세요&quot;를 추가하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[월별 매출 합계]
+=SUMIFS(D:D, A:A, &quot;&gt;=&quot;&amp;DATE(2026,1,1), A:A, &quot;&lt;&quot;&amp;DATE(2026,2,1))
+설명: A열(날짜)이 2026년 1월인 행의 D열(매출) 합계
+
+[고객별 구매 횟수 랭킹]
+=SORTBY(UNIQUE(B:B), COUNTIF(B:B, UNIQUE(B:B)), -1)
+설명: B열(고객명)의 고유값을 구매 횟수 기준 내림차순 정렬
+
+[조건부 서식]
+매출 상위 10%: 초록 배경
+매출 하위 10%: 빨간 배경
+규칙: =D2&gt;PERCENTILE($D:$D, 0.9) → 초록</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-03</span>
+<h3 class="prompt-title">비즈니스 인사이트 추출기</h3>
+</div>
+<p class="prompt-usage">데이터를 분석하여 비즈니스 의사결정에 필요한 인사이트를 도출할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터 기반 의사결정의 전문가이며,
+숫자 뒤에 숨겨진 비즈니스 스토리를 발견하는 데이터 분석가입니다.
+
+다음 데이터에서 비즈니스 인사이트를 추출해주세요:
+
+[데이터]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>데이터 양이 많으면 요약 통계(평균, 중앙값, 표준편차)를 넣어도 좋습니다</li><li>&quot;CEO에게 1분 안에 보고한다면?&quot;이라는 제약을 추가하면 핵심만 남깁니다</li><li>&quot;이 데이터에서 놓치기 쉬운 인사이트는?&quot;을 물어보면 의외의 발견이 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[인사이트 1 - 영향도: 높음]
+발견: Q1 매출은 전년 대비 +23% 성장했으나, 신규 고객 비율은 60% → 35%로 하락
+의미: 기존 고객의 객단가 상승이 성장을 견인하고 있지만,
+      신규 고객 유입 파이프라인이 약화되고 있어 Q3부터 성장 둔화 위험
+행동: 신규 고객 획득 채널 분석 → CAC가 가장 낮은 채널에 예산 30% 재배치
+
+[경영진 요약]
+1. Q1 매출 +23% 달성, 그러나 성장 엔진이 &#x27;신규 확보&#x27;에서 &#x27;기존 확대&#x27;로 전환 중 - 지속성 검증 필요
+2. B2B 세그먼트가 성장의 72%를 차지하며 핵심 성장 동력으로 부상
+3. 고객 이탈률 6.2%로 업계 평균(4%) 대비 높음 - 온보딩 개선 시급</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-04</span>
+<h3 class="prompt-title">대시보드 설계 &amp; KPI 정의기</h3>
+</div>
+<p class="prompt-usage">비즈니스 대시보드를 설계하고 핵심 KPI를 정의할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터 시각화 전문가이며,
+의사결정을 가속화하는 비즈니스 대시보드 설계의 마스터입니다.
+
+다음 비즈니스를 위한 대시보드를 설계해주세요:
+
+[비즈니스 정보]
+- 유형: [SaaS/이커머스/서비스/마케팅]
+- 규모: [직원 수, 매출 수준]
+- 대시보드 사용자: [CEO/마케팅팀/영업팀/전체]
+- 도구: [Notion/Google Data Studio/Tableau/Metabase]
+- 주요 관심사: [성장/수익성/고객/운영효율]
+
+[대시보드 설계]
+1. KPI 정의 (10-15개)
+   각 KPI에 대해:
+   - 이름 &amp; 정의 (정확한 계산 방법)
+   - 왜 중요한지 (비즈니스 의미)
+   - 목표값 &amp; 위험 기준값
+   - 데이터 소스
+   - 업데이트 주기
+
+2. 대시보드 레이아웃
+   - 상단: 핵심 숫자 카드 (4-6개)
+   - 중단: 추이 차트 (시계열)
+   - 하단: 세부 분석 (세그먼트, 비교)
+   - 각 위젯의 위치, 크기, 차트 유형
+
+3. 필터 &amp; 드릴다운
+   - 기간 필터 (일/주/월/분기/연)
+   - 세그먼트 필터 (제품별/채널별/지역별)
+   - 클릭 시 상세 데이터로 이동하는 구조
+
+4. 알림 규칙
+   - 어떤 KPI가 어떤 기준을 넘으면 알림
+   - 알림 채널 (이메일/Slack)
+
+5. 데이터 연동 가이드 (데이터 소스 → 대시보드)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>대시보드 사용자가 가장 먼저 확인하고 싶은 것을 가장 위에 배치하세요</li><li>&quot;이 대시보드를 5초만 봐도 사업이 괜찮은지 알 수 있어야 한다&quot;가 원칙입니다</li><li>도구별(Notion, Looker Studio 등) 구체적 구현 가이드를 추가 요청할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[SaaS 대시보드 KPI]
+
+1. MRR (Monthly Recurring Revenue)
+   정의: 월말 기준 활성 구독의 월간 수익 합계
+   목표: $50,000 | 위험: $35,000 미만
+   소스: Stripe API
+   주기: 실시간
+
+2. Customer Churn Rate
+   정의: (해지 고객 수 / 월초 총 고객 수) × 100
+   목표: &lt;4% | 위험: &gt;6%
+   소스: 내부 DB
+   주기: 월간
+
+[레이아웃]
+┌──────────┬──────────┬──────────┬──────────┐
+│ MRR      │ 고객 수   │ 이탈률   │ NPS      │
+│ $48,500  │ 850      │ 4.2%     │ 62       │
+│ ▲12%     │ ▲8%      │ ▼0.3%p  │ ▲5       │
+├──────────┴──────────┴──────────┴──────────┤
+│         MRR 추이 (12개월 라인 차트)        │
+├──────────────────────┬────────────────────┤
+│ 플랜별 분포 (파이)    │ 코호트 리텐션 (히트맵) │
+└──────────────────────┴────────────────────┘</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-05</span>
+<h3 class="prompt-title">SQL 쿼리 생성기 &amp; 최적화기</h3>
+</div>
+<p class="prompt-usage">복잡한 데이터 분석을 위한 SQL 쿼리를 작성하거나 최적화할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 SQL 전문가이며,
+복잡한 비즈니스 질문을 효율적인 SQL 쿼리로 변환하는 데이터 엔지니어입니다.
+
+다음 비즈니스 질문에 답하는 SQL 쿼리를 작성해주세요:
+
+[데이터베이스 정보]
+- DB 종류: [PostgreSQL/MySQL/BigQuery/Snowflake]
+- 테이블 구조:
+  [테이블명1]: [컬럼1(타입), 컬럼2(타입), ...]
+  [테이블명2]: [컬럼1(타입), 컬럼2(타입), ...]
+  (관계: [테이블 간 조인 조건])
+
+[비즈니스 질문]
+[자연어로 알고 싶은 것을 서술]
+
+[출력]
+1. SQL 쿼리 (주석 포함)
+2. 쿼리 설명 (각 부분이 무엇을 하는지)
+3. 예상 결과 형태 (컬럼명, 샘플 데이터)
+4. 성능 고려사항
+   - 예상 실행 시간
+   - 인덱스 추천
+   - 대안 쿼리 (더 빠른 방법)
+5. 쿼리 결과를 해석하는 방법 (비즈니스 관점)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>테이블 구조(DDL)를 첨부하면 가장 정확한 쿼리가 나옵니다</li><li>&quot;이 쿼리가 왜 느린지 분석해주세요&quot;로 기존 쿼리 최적화도 가능합니다</li><li>&quot;비개발자도 이해할 수 있도록 설명해주세요&quot;를 추가하면 PM/마케터도 사용 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>-- 월별 코호트 리텐션 분석
+-- 질문: 각 가입 월 코호트별로 몇 %가 N개월 후에도 활성 상태인가?
+
+WITH cohort AS (
+    -- 1단계: 각 사용자의 가입 월 결정
+    SELECT
+        user_id,
+        DATE_TRUNC(&#x27;month&#x27;, created_at) AS cohort_month
+    FROM users
+),
+activity AS (
+    -- 2단계: 월별 활성 여부 확인
+    SELECT
+        user_id,
+        DATE_TRUNC(&#x27;month&#x27;, event_date) AS active_month
+    FROM events
+    GROUP BY user_id, DATE_TRUNC(&#x27;month&#x27;, event_date)
+)
+SELECT
+    c.cohort_month,
+    -- 3단계: 코호트 대비 잔존율 계산
+    COUNT(DISTINCT c.user_id) AS cohort_size,
+    COUNT(DISTINCT CASE WHEN a.active_month = c.cohort_month + INTERVAL &#x27;1 month&#x27;
+        THEN c.user_id END)::FLOAT / COUNT(DISTINCT c.user_id) * 100 AS month_1_retention
+FROM cohort c
+LEFT JOIN activity a ON c.user_id = a.user_id
+GROUP BY c.cohort_month
+ORDER BY c.cohort_month;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-06</span>
+<h3 class="prompt-title">A/B 테스트 결과 분석기</h3>
+</div>
+<p class="prompt-usage">A/B 테스트의 결과를 통계적으로 분석하고 비즈니스 의사결정을 내릴 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 실험 설계와 통계 분석의 전문가이며,
+A/B 테스트 결과를 정확하게 해석하고 실행 가능한 결론을 도출합니다.
+
+다음 A/B 테스트 결과를 분석해주세요:
+
+[실험 정보]
+- 실험명: [이름]
+- 가설: [변경 사항이 어떤 지표에 어떤 영향을 미칠 것이라는 가설]
+- 테스트 기간: [시작일 ~ 종료일]
+- 주요 지표: [전환율/클릭율/매출 등]
+- 보조 지표: [기타 관찰 지표]
+
+[결과 데이터]
+| | Control (A) | Variant (B) |
+|---|---|---|
+| 샘플 크기 | [숫자] | [숫자] |
+| 전환 수 | [숫자] | [숫자] |
+| 전환율 | [%] | [%] |
+| (추가 지표) | [값] | [값] |
+
+[분석 요청]
+1. 통계적 유의성 검정
+   - p-value 계산
+   - 신뢰구간 (95%)
+   - 효과 크기 (Cohen&#x27;s d 또는 상대적 변화)
+   - 검정력(Statistical Power)
+
+2. 비즈니스 해석
+   - 이 차이가 실제로 의미있는가? (통계적 유의성 vs 실질적 유의성)
+   - 예상 연간 매출 영향 (수치로)
+   - 세그먼트별 차이 (있다면)
+
+3. 의사결정 권고
+   - 승리 변형 적용 / 추가 테스트 / 중단
+   - 권고 이유
+   - 주의사항 &amp; 리스크
+
+4. 다음 실험 제안
+   - 이 결과를 바탕으로 테스트할 새로운 가설</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>세그먼트별(모바일/데스크톱, 신규/기존 등) 데이터가 있으면 더 깊은 분석이 가능합니다</li><li>&quot;이 결과가 Simpson&#x27;s Paradox가 아닌지 확인해주세요&quot;로 함정을 피하세요</li><li>멀티 배리언트 테스트(A/B/C/D)도 동일한 프롬프트 구조로 분석 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[통계 분석 결과]
+- 전환율 차이: +1.8%p (Control 3.2% → Variant 5.0%)
+- 상대적 변화: +56.3%
+- p-value: 0.003 (&lt; 0.05, 통계적으로 유의함)
+- 95% 신뢰구간: [+0.6%p, +3.0%p]
+- 검정력: 92% (충분함)
+
+[비즈니스 해석]
+이 변형을 전체 적용 시 예상 효과:
+- 월간 추가 전환: 약 450건 (+56%)
+- 월간 추가 매출: 약 ₩13,500,000
+- 연간 추가 매출: 약 ₩162,000,000
+
+[의사결정: ✅ 승리 변형 적용 권고]
+이유: 통계적으로 유의하며(p=0.003), 비즈니스 영향도 크고(연 1.6억),
+신뢰구간의 하한도 양수(+0.6%p)이므로 확신을 가지고 적용 가능</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-07</span>
+<h3 class="prompt-title">시장 조사 &amp; 경쟁 데이터 분석기</h3>
+</div>
+<p class="prompt-usage">시장 규모, 트렌드, 경쟁 환경을 데이터 기반으로 분석할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 시장 조사 전문가이며,
+정량적 데이터와 정성적 인사이트를 결합하여
+전략적 시장 분석을 수행하는 비즈니스 애널리스트입니다.
+
+다음 시장을 분석해주세요:
+
+[조사 대상]
+- 시장/산업: [분석할 시장]
+- 지역: [글로벌/한국/특정 지역]
+- 목적: [시장 진입 검토/투자 판단/경쟁 전략/사업 확장]
+- 우리 회사의 위치: [현재 위치 또는 신규 진입]
+
+[분석 프레임워크]
+1. 시장 규모 추정 (TAM/SAM/SOM)
+   - 톱다운 접근 (전체 시장 → 세분화)
+   - 바텀업 접근 (단가 × 잠재 고객 수)
+   - 시장 성장률 (CAGR)
+
+2. 시장 트렌드 분석
+   - 기술 트렌드
+   - 소비자 행동 변화
+   - 규제 환경 변화
+   - 거시경제 영향
+
+3. 경쟁 환경 (Porter&#x27;s 5 Forces)
+   - 기존 경쟁자, 신규 진입자, 대체재, 공급자 교섭력, 구매자 교섭력
+
+4. 고객 세그먼트 분석
+   - 세그먼트 정의
+   - 세그먼트별 규모 &amp; 성장률
+   - 충족되지 않은 니즈
+
+5. 기회 &amp; 위협 매핑
+
+6. 전략적 권고
+   - 진입/확장 전략
+   - 타겟 세그먼트 우선순위
+   - 필요 투자 규모 추정</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 시장 보고서 데이터가 있다면 첨부하면 더 정확한 분석이 나옵니다</li><li>&quot;이 분석을 투자자/경영진에게 발표할 수 있는 수준으로&quot;를 추가하세요</li><li>경쟁사 웹사이트, 가격표 등의 실제 데이터를 넣으면 구체적인 비교가 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[시장 규모]
+TAM (전체): AI 프롬프트/템플릿 시장 $2.1B (2026, 글로벌)
+SAM (접근 가능): 한국어 시장 + 영어 디지털 제품 $120M
+SOM (획득 가능): 첫 해 $500K (SOM의 0.4%)
+CAGR: 42% (2024-2028)
+
+[핵심 인사이트]
+시장이 빠르게 성장하고 있지만, 아직 &quot;한국어 + 실전 중심&quot; 포지셔닝의
+강자가 없어 퍼스트무버 어드밴티지 확보 가능</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-08</span>
+<h3 class="prompt-title">고객 세그먼테이션 분석기</h3>
+</div>
+<p class="prompt-usage">고객 데이터를 분석하여 의미 있는 세그먼트를 발견하고 전략을 수립할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 고객 분석 전문가이며,
+RFM 분석, 행동 기반 세그먼테이션에 정통한 데이터 사이언티스트입니다.
+
+다음 고객 데이터를 세그먼테이션해주세요:
+
+[고객 데이터]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>데이터가 많을수록 세그먼트가 정확해지지만, 최소 100명 이상의 데이터가 필요합니다</li><li>&quot;이탈 가능성이 높은 고객을 예측해주세요&quot;로 이탈 예측 모델도 요청 가능합니다</li><li>세그먼트별 추천 오퍼(할인율, 제품)를 구체적으로 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[세그먼트 결과]
+
+1. 💎 VIP Champions (8%, 72명)
+   RFM: 5-5-5 ~ 4-4-5
+   특성: 최근 구매, 높은 빈도, 높은 금액
+   평균 LTV: ₩2,350,000
+   전략: 독점 혜택, 얼리 액세스, 리퍼럴 프로그램
+
+2. ⚠️ At Risk (15%, 135명)
+   RFM: 2-4-4 ~ 2-3-3
+   특성: 과거 충성 고객이었으나 최근 활동 감소
+   평균 LTV: ₩890,000
+   전략: 윈백 캠페인, &quot;보고 싶습니다&quot; 이메일, 특별 할인
+
+3. 🌱 New Potentials (22%, 198명)
+   RFM: 5-1-2 ~ 4-2-2
+   특성: 최근 가입, 첫 구매 완료
+   전략: 온보딩 시퀀스, 2차 구매 유도 할인</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-09</span>
+<h3 class="prompt-title">예측 &amp; 시나리오 분석기</h3>
+</div>
+<p class="prompt-usage">과거 데이터를 기반으로 미래를 예측하고 시나리오별 대응을 준비할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 예측 분석의 전문가이며,
+시나리오 플래닝과 리스크 분석을 통해 의사결정을 돕는 분석가입니다.
+
+다음 데이터로 예측 분석을 수행해주세요:
+
+[과거 데이터]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>최소 12개월 이상의 과거 데이터가 있으면 계절성 분석이 가능합니다</li><li>&quot;가장 큰 리스크 시나리오와 대응책&quot;을 별도로 요청하면 위기 대비가 됩니다</li><li>실제 예측 코드(Python, Prophet)도 요청할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[12개월 매출 예측]
+
+| 월 | 보수적 | 기본 | 낙관적 |
+|----|--------|------|--------|
+| 4월 | ₩2.8억 | ₩3.5억 | ₩4.2억 |
+| 5월 | ₩2.9억 | ₩3.7억 | ₩4.8억 |
+| 6월 | ₩3.0억 | ₩4.0억 | ₩5.5억 |
+...
+
+[민감도 분석]
+가장 영향력 큰 변수:
+1. 신규 고객 전환율 (±1%p → 매출 ±₩4,500만)
+2. 고객 이탈률 (±1%p → 매출 ±₩3,200만)
+3. 평균 객단가 (±10% → 매출 ±₩2,800만)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-10</span>
+<h3 class="prompt-title">자동 보고서 템플릿 생성기</h3>
+</div>
+<p class="prompt-usage">정기적으로 반복되는 보고서의 구조와 분석 로직을 자동화할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 비즈니스 인텔리전스(BI) 전문가이며,
+반복되는 보고서를 자동화하여 시간을 절약하는 분석 자동화의 달인입니다.
+
+다음 보고서의 자동화 템플릿을 만들어주세요:
+
+[보고서 정보]
+- 보고서명: [이름]
+- 주기: [일간/주간/월간/분기]
+- 보고 대상: [경영진/팀장/전체]
+- 데이터 소스: [GA/CRM/DB/스프레드시트]
+- 현재 작성 시간: [소요 시간]
+
+[템플릿 생성]
+1. 보고서 구조 (섹션별)
+   - 핵심 KPI 서머리
+   - 기간별 비교 (전주/전월/전년)
+   - 세부 분석 섹션
+   - 인사이트 &amp; 액션 아이템
+
+2. 각 섹션의 분석 로직
+   - 어떤 데이터를 어떻게 계산하는지
+   - 비교 기준과 벤치마크
+   - 자동으로 하이라이트할 이상치 기준
+
+3. 자동화 코드/수식
+   - Python 스크립트 (데이터 수집 → 분석 → 리포트 생성)
+   - 또는 Google Sheets 수식 + Apps Script
+   - 자동 발송 설정 (이메일/Slack)
+
+4. 시각화 템플릿
+   - 각 차트의 유형, 데이터 바인딩
+   - 조건부 서식 (좋음=초록, 나쁨=빨강)
+
+5. 해석 가이드 (보고서를 받는 사람을 위한)
+   - 각 지표의 의미
+   - &quot;이 숫자가 X이면 Y를 해야 한다&quot; 가이드</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>기존 보고서 샘플을 첨부하면 현재 형식을 유지하면서 자동화할 수 있습니다</li><li>&quot;보고서 작성 시간을 30분 이내로 줄여주세요&quot;라는 목표를 설정하세요</li><li>Notion, Google Sheets, Python 중 선호하는 도구를 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre># 주간 마케팅 보고서 자동 생성
+import pandas as pd
+from datetime import datetime, timedelta
+
+def generate_weekly_report(end_date=None):
+    &quot;&quot;&quot;주간 마케팅 보고서를 자동 생성합니다.&quot;&quot;&quot;
+    if end_date is None:
+        end_date = datetime.now()
+    start_date = end_date - timedelta(days=7)
+
+    # 1. 데이터 수집
+    ga_data = fetch_google_analytics(start_date, end_date)
+    crm_data = fetch_crm_data(start_date, end_date)
+
+    # 2. KPI 계산
+    kpis = {
+        &#x27;total_visitors&#x27;: ga_data[&#x27;users&#x27;].sum(),
+        &#x27;conversion_rate&#x27;: calculate_conversion(ga_data, crm_data),
+        &#x27;new_leads&#x27;: crm_data[crm_data[&#x27;type&#x27;] == &#x27;new&#x27;].shape[0],
+        &#x27;revenue&#x27;: crm_data[&#x27;amount&#x27;].sum()
+    }
+
+    # 3. 전주 대비 변화
+    prev_week = get_previous_week_kpis(start_date)
+    changes = calculate_changes(kpis, prev_week)
+    ...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-11</span>
+<h3 class="prompt-title">코호트 분석 &amp; 리텐션 분석기</h3>
+</div>
+<p class="prompt-usage">사용자 리텐션, 코호트별 행동 패턴을 분석할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 제품 분석(Product Analytics) 전문가이며,
+코호트 분석을 통해 리텐션과 사용자 행동을 깊이 이해하는 분석가입니다.
+
+다음 데이터로 코호트 분석을 수행해주세요:
+
+[데이터]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>최소 6개월 이상의 데이터로 의미 있는 패턴을 발견할 수 있습니다</li><li>&quot;D1, D7, D30 리텐션&quot;은 모바일 앱에서, &quot;M1, M3, M6&quot;은 SaaS에서 주로 사용합니다</li><li>&quot;이탈 직전 사용자의 행동 패턴&quot;을 분석하면 이탈 예방 전략을 세울 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[코호트 리텐션 테이블]
+
+         M0    M1    M2    M3    M4    M5    M6
+2025-09  100%  45%   32%   28%   25%   23%   22%
+2025-10  100%  48%   35%   30%   27%   25%   -
+2025-11  100%  52%   38%   33%   29%   -     -
+2025-12  100%  55%   40%   35%   -     -     -
+2026-01  100%  58%   42%   -     -     -     -
+2026-02  100%  60%   -     -     -     -     -
+
+[인사이트]
+1. M1 리텐션이 45% → 60%로 꾸준히 개선 (온보딩 개선 효과)
+2. 가장 큰 이탈: M0 → M1 (40-55% 이탈) → 첫 주 경험이 핵심
+3. Aha Moment: &quot;첫 주에 리포트 3개 이상 생성한 사용자&quot;의 M6 리텐션 = 45% (평균 대비 2배)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-12</span>
+<h3 class="prompt-title">가격 민감도 &amp; 수요 분석기</h3>
+</div>
+<p class="prompt-usage">제품/서비스의 최적 가격을 데이터 기반으로 결정할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 가격 전략 분석 전문가이며,
+가격 민감도 측정(Van Westendorp, Gabor-Granger)에 정통한 분석가입니다.
+
+다음 데이터/정보로 가격 분석을 수행해주세요:
+
+[제품 정보]
+- 제품: [제품명]
+- 현재 가격: [현재 가격]
+- 원가: [원가]
+- 경쟁사 가격: [경쟁사별 가격]
+
+[가용 데이터]
+- [설문 데이터 / 과거 가격 변경 시 매출 변화 / 할인 캠페인 결과 등]
+
+[분석]
+1. 가격 탄력성 추정
+   - 가격 변화 시 수요 변화 예측
+   - 탄력적/비탄력적 구간
+
+2. 최적 가격 포인트
+   - 매출 극대화 가격
+   - 이익 극대화 가격
+   - 시장 점유율 극대화 가격
+
+3. 가격 시뮬레이션 (표)
+   | 가격 | 예상 판매량 | 매출 | 이익 |
+   시나리오 5-7개
+
+4. 세그먼트별 가격 민감도
+   - 높은 민감도 세그먼트 (가격 할인 효과적)
+   - 낮은 민감도 세그먼트 (프리미엄 전략 가능)
+
+5. 전략적 권고
+   - 추천 가격 &amp; 근거
+   - 티어 구조 제안
+   - 가격 변경 실행 계획</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>과거 할인 캠페인의 결과 데이터가 가장 유용한 입력입니다</li><li>Van Westendorp 설문(4가지 가격 질문)을 실시하면 더 정확한 분석이 가능합니다</li><li>&quot;가격을 올려도 이탈이 적은 고객 세그먼트&quot;를 찾으면 수익 개선이 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[가격 시뮬레이션]
+| 월 가격 | 예상 전환율 | 신규 고객/월 | MRR | 이익 |
+|---------|-----------|------------|-----|------|
+| $19 | 5.5% | 220 | $4,180 | $2,420 |
+| $25 | 4.8% | 192 | $4,800 | $3,120 |
+| $29 | 4.2% | 168 | $4,872 | $3,360 | ← 이익 극대화
+| $35 | 3.5% | 140 | $4,900 | $3,500 | ← 매출 극대화
+| $39 | 2.8% | 112 | $4,368 | $3,080 |
+| $49 | 1.8% | 72 | $3,528 | $2,664 |
+
+권고: $29 (이익 극대화)와 $35 (매출 극대화) 사이에서
+현재 성장 단계(고객 확보 우선)를 고려하면 $29 추천</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-13</span>
+<h3 class="prompt-title">이탈 분석 &amp; 예측기</h3>
+</div>
+<p class="prompt-usage">고객 이탈의 원인을 분석하고 이탈 가능성이 높은 고객을 예측할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 고객 이탈(Churn) 분석 전문가이며,
+이탈 예측 모델 구축과 리텐션 전략 수립의 경험이 풍부합니다.
+
+다음 데이터로 이탈 분석을 수행해주세요:
+
+[데이터]
+- 이탈한 고객 데이터: [특성, 행동, 피드백]
+- 유지된 고객 데이터: [특성, 행동]
+- 이탈 시점 정보: [언제 이탈했는지]
+- 이탈 전 행동: [이탈 전 1-3개월 행동 패턴]
+
+[분석]
+1. 이탈 현황 분석
+   - 월별 이탈률 추이
+   - 세그먼트별 이탈률 (플랜별, 유입채널별, 사용량별)
+   - 이탈까지의 평균 기간
+
+2. 이탈 원인 분석
+   - 이탈 고객 vs 유지 고객의 핵심 차이 (Top 10)
+   - 이탈 전 행동 패턴 (&quot;이탈 신호&quot;)
+   - 이탈 사유 분류 (제품/가격/경쟁/니즈 변화)
+
+3. 이탈 예측 모델 (간이)
+   - 이탈 위험도 점수 (0-100)
+   - 주요 예측 변수 (어떤 행동이 이탈을 예측하는가)
+   - 현재 이탈 위험 높은 고객 리스트 기준
+
+4. 리텐션 전략
+   - 이탈 원인별 대응 전략
+   - 이탈 신호 감지 시 자동 개입 플로우
+   - 세그먼트별 맞춤 리텐션 액션
+   - 예상 이탈률 감소 효과
+
+5. 윈백 전략 (이미 이탈한 고객)
+   - 이탈 후 최적 접촉 시점
+   - 윈백 오퍼 설계</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>이탈한 고객의 설문/피드백 데이터가 있으면 정성적 원인 분석이 가능합니다</li><li>&quot;이탈을 1% 줄이면 매출에 미치는 영향&quot;을 계산하면 투자 정당성을 확보할 수 있습니다</li><li>자동화: 이탈 위험도 높은 고객에게 자동 이메일/알림을 보내는 시스템을 제안하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[이탈 신호 Top 5]
+1. 로그인 빈도 감소 (주 5회 → 주 1회 이하) → 이탈 확률 3.2배
+2. 핵심 기능 사용 중단 (14일 이상) → 이탈 확률 2.8배
+3. 고객 지원 티켓 미해결 (7일 이상) → 이탈 확률 2.5배
+4. 결제 실패 후 업데이트 안 함 → 이탈 확률 4.1배
+5. 구독 다운그레이드 → 이탈 확률 2.1배
+
+[자동 개입 플로우]
+신호 감지 → 이탈 위험도 계산 →
+  - 높음 (70+): CS 매니저 직접 연락 + 특별 혜택 제안
+  - 중간 (40-70): 자동 이메일 시퀀스 (가치 리마인드 + 사용 팁)
+  - 낮음 (20-40): 인앱 메시지 (새 기능 소개, 활용 가이드)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-14</span>
+<h3 class="prompt-title">데이터 시각화 가이드</h3>
+</div>
+<p class="prompt-usage">프레젠테이션, 보고서, 대시보드에 적합한 차트와 시각화를 선택할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터 시각화 전문가이며,
+Edward Tufte의 원칙을 실전에 적용하는 정보 디자이너입니다.
+
+다음 데이터를 효과적으로 시각화하는 방법을 제안해주세요:
+
+[데이터 &amp; 목적]
+- 데이터 유형: [시계열/비교/분포/관계/구성/지리]
+- 메시지: [이 시각화로 전달하고 싶은 핵심 메시지]
+- 청중: [누가 볼 것인가]
+- 매체: [프레젠테이션/보고서/대시보드/SNS]
+- 도구: [Excel/Google Sheets/Tableau/Python matplotlib/D3.js]
+
+[데이터 샘플]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;이 차트를 경영진이 5초 만에 이해할 수 있도록&quot;이라는 제약을 추가하세요</li><li>같은 데이터를 여러 차트로 시각화하여 비교해보면 최적의 방법을 찾을 수 있습니다</li><li>&quot;이 차트의 문제점을 찾아주세요&quot;로 기존 시각화를 개선할 수도 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[추천 1순위: 라인 차트 + 면적 강조]
+이유: 시계열 데이터의 트렌드를 직관적으로 표현, 변곡점 식별 용이
+
+디자인:
+- 메인 라인: 실제 매출 (진한 파란, 2px)
+- 면적: 목표 대비 과/부족 (초록/빨간 반투명)
+- 주석: 프로모션 시점에 화살표 + 라벨
+- Y축: 0부터 시작 (왜곡 방지)
+- 격자: 가로선만 (연한 회색)
+
+[피해야 할 것]
+❌ 파이 차트: 5개 이상 카테고리는 비교 어려움
+❌ 3D 차트: 시각적 왜곡, 정보 전달 저해
+❌ 이중 Y축: 상관관계 오해 유발</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#7C3AED">
+<span class="prompt-id" style="background:#7C3AED">DA-15</span>
+<h3 class="prompt-title">데이터 기반 의사결정 프레임워크</h3>
+</div>
+<p class="prompt-usage">중요한 비즈니스 결정을 데이터에 기반하여 체계적으로 내려야 할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 데이터 기반 의사결정(Data-Driven Decision Making)의 전문가이며,
+불확실한 상황에서도 최적의 결정을 내리는 프레임워크를 제공합니다.
+
+다음 의사결정을 데이터 기반으로 분석해주세요:
+
+[의사결정 상황]
+- 결정 사항: [무엇을 결정해야 하는가]
+- 선택지: [옵션 A, 옵션 B, ...]
+- 제약조건: [예산, 시간, 자원 제한]
+- 불확실성: [모르는 것, 가정]
+- 이해관계자: [결정에 영향받는 사람들]
+- 되돌림 가능 여부: [가역적/비가역적]
+
+[가용 데이터]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;데이터가 부족해도 결정해야 한다면?&quot;이라는 질문으로 불확실성 하의 의사결정을 다룰 수 있습니다</li><li>이해관계자별 관점을 추가하면 더 균형 잡힌 분석이 됩니다</li><li>&quot;이 결정을 5년 후에 돌아보면 어떨까?&quot;로 장기 관점을 추가하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[의사결정 매트릭스]
+평가 기준: 수익성(30%), 실행 가능성(25%), 리스크(20%), 전략적 적합성(15%), 시간(10%)
+
+| 기준 | 가중치 | 옵션 A (자체 개발) | 옵션 B (외주) | 옵션 C (SaaS 도입) |
+|------|--------|-------------------|-------------|------------------|
+| 수익성 | 30% | 9 (2.7) | 6 (1.8) | 7 (2.1) |
+| 실행 가능성 | 25% | 5 (1.25) | 8 (2.0) | 9 (2.25) |
+| 리스크 | 20% | 4 (0.8) | 6 (1.2) | 8 (1.6) |
+| 전략적 적합성 | 15% | 9 (1.35) | 5 (0.75) | 6 (0.9) |
+| 시간 | 10% | 3 (0.3) | 7 (0.7) | 9 (0.9) |
+| **총점** | | **6.4** | **6.45** | **7.75** |
+
+[권고: 옵션 C (SaaS 도입) 추천]
+신뢰도: 높음 (옵션 C가 4/5 기준에서 우세)
+단, 장기 수익성은 옵션 A가 우위 → 2단계로 자체 개발 검토 권고</pre>
+</div>
+</div>
+<div class="section-divider" style="--section-color:#D97706">
+<div class="section-icon">📚</div>
+<h2 class="section-title">교육/학습 프롬프트 라이브러리</h2>
+<p class="section-subtitle">커리큘럼 설계, 퀴즈 생성, 학습 계획, 피드백을 위한 프로페셔널 프롬프트</p>
+<div class="section-count">15개 프롬프트</div>
+</div><div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-01</span>
+<h3 class="prompt-title">커리큘럼 설계 마스터</h3>
+</div>
+<p class="prompt-usage">온라인 강의, 사내 교육, 워크숍의 커리큘럼을 체계적으로 설계할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 교육 설계(Instructional Design) 전문가이며,
+블룸의 분류학과 ADDIE 모델을 실전에 적용하는 커리큘럼 설계의 마스터입니다.
+
+다음 교육 프로그램의 커리큘럼을 설계해주세요:
+
+[교육 정보]
+- 과목/주제: [주제]
+- 교육 대상: [학습자 프로필, 사전 지식 수준]
+- 학습 목표: [교육 후 학습자가 할 수 있어야 하는 것 3-5가지]
+- 형식: [온라인 자기학습/라이브 강의/블렌디드/워크숍]
+- 총 시간: [전체 교육 시간]
+- 평가 방법: [시험/프로젝트/포트폴리오/인증]
+
+[커리큘럼 설계]
+1. 전체 구조 (모듈/주차별)
+   각 모듈:
+   - 모듈 제목 (매력적인)
+   - 학습 목표 (SMART 형식)
+   - 학습 내용 (핵심 개념, 하위 주제)
+   - 블룸 분류 수준 (기억/이해/적용/분석/평가/창조)
+   - 예상 소요 시간
+   - 학습 활동 (강의/토론/실습/프로젝트)
+   - 평가 방법
+
+2. 각 모듈의 수업 계획서 (1개 샘플)
+   - 도입 (5분): 동기 부여, 이전 학습 복습
+   - 전개 (25분): 핵심 내용 전달 + 활동
+   - 실습 (20분): 학습자 실천
+   - 정리 (10분): 핵심 요약, Q&amp;A, 다음 예고
+
+3. 학습 자료 목록
+   - 필수 교재/자료
+   - 보충 자료 (영상, 아티클, 도구)
+   - 실습 환경 세팅 가이드
+
+4. 평가 계획
+   - 형성 평가 (학습 중): 퀴즈, 체크포인트
+   - 총괄 평가 (학습 후): 최종 프로젝트/시험
+   - 평가 루브릭 (채점 기준표)
+
+5. 개선 피드백 루프 (교육 후 개선 방법)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;학습자가 현업에서 바로 적용할 수 있는 실습 중심&quot;으로 설계하면 만족도가 높습니다</li><li>온라인 자기학습 시 모듈당 15-20분 이내가 집중력 유지에 효과적입니다</li><li>&quot;이 커리큘럼의 Udemy/인프런 강의 설명 페이지&quot;도 함께 요청할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[AI 프롬프트 엔지니어링 마스터클래스 - 8주 커리큘럼]
+
+Module 1: AI의 언어 이해하기 (Week 1)
+├── 학습 목표: AI 모델의 작동 원리를 설명하고, 좋은 프롬프트의 3요소를 구분할 수 있다
+├── 블룸 수준: 이해(Understanding)
+├── 시간: 2시간 (강의 1시간 + 실습 1시간)
+├── 활동:
+│   ├── 강의: 프롬프트의 3요소 (지시, 맥락, 형식)
+│   ├── 데모: 같은 질문, 다른 프롬프트 → 결과 비교
+│   └── 실습: 나쁜 프롬프트 10개를 좋은 프롬프트로 변환
+└── 평가: 프롬프트 변환 과제 (10문항, Before/After)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-02</span>
+<h3 class="prompt-title">퀴즈 &amp; 시험 문제 생성기</h3>
+</div>
+<p class="prompt-usage">학습 평가를 위한 다양한 유형의 퀴즈와 시험 문제를 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 교육 평가 전문가이며,
+학습 목표에 맞는 효과적인 평가 문항을 설계하는 전문가입니다.
+
+다음 학습 내용에 대한 퀴즈/시험 문제를 생성해주세요:
+
+[학습 정보]
+- 과목/주제: [주제]
+- 학습 내용: [평가할 내용 요약 또는 교재 내용]
+- 학습자 수준: [초급/중급/고급]
+- 평가 목적: [형성평가(학습 중)/총괄평가(학습 후)/진단평가(학습 전)]
+
+[문제 생성 요구사항]
+1. 객관식 (5지선다, 10문항)
+   - 블룸 분류: 기억(3) + 이해(4) + 적용(3)
+   - 정답 + 각 오답이 왜 틀린지 해설
+   - 유사하지만 다른 것을 구분하는 매력적 오답 포함
+
+2. 단답형 (5문항)
+   - 핵심 개념 확인
+
+3. 서술형 (3문항)
+   - 분석/평가/창조 수준
+   - 채점 루브릭 포함 (점수 기준)
+   - 모범 답안
+
+4. 실전 적용 문제 (2문항)
+   - 실제 시나리오 기반
+   - 학습 내용을 적용하여 해결
+
+5. 난이도 표시 (★☆☆ / ★★☆ / ★★★)
+6. 예상 소요 시간 (문항별)
+7. 학습 목표와의 매핑 (어떤 목표를 평가하는지)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;학습자가 가장 많이 틀리는 유형의 문제&quot;를 요청하면 취약점 보강에 효과적입니다</li><li>정기 시험의 경우 &quot;동일 난이도의 변형 문제 세트 2개&quot;를 요청하세요</li><li>자격시험 준비용은 실제 시험의 형식과 난이도를 명시하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[객관식 1번 - 블룸: 이해, 난이도: ★★☆]
+CRAFT 프레임워크에서 &quot;Context&quot;의 역할로 가장 적절한 것은?
+
+A. AI에게 전문가 역할을 부여하는 것
+B. 원하는 출력의 형식을 지정하는 것
+C. 배경 정보와 제약 조건을 제공하는 것 ← 정답
+D. 커뮤니케이션의 톤을 설정하는 것
+E. 구체적인 행동 지시를 내리는 것
+
+해설: A는 Role, B는 Format, D는 Tone, E는 Action에 해당합니다.
+Context는 산업, 상황, 대상, 제약조건 등의 배경 정보를 의미합니다.
+
+학습 목표 매핑: &quot;CRAFT 프레임워크의 5가지 요소를 구분할 수 있다&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-03</span>
+<h3 class="prompt-title">개인화 학습 계획 생성기</h3>
+</div>
+<p class="prompt-usage">학습자의 목표와 수준에 맞는 맞춤형 학습 로드맵을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 개인화 학습 설계의 전문가이며,
+학습자의 현재 수준에서 목표까지 최단 경로를 설계하는 학습 코치입니다.
+
+다음 학습자를 위한 맞춤형 학습 계획을 만들어주세요:
+
+[학습자 프로필]
+- 이름: [이름]
+- 현재 수준: [초급/중급/고급, 구체적으로]
+- 이미 아는 것: [기존 지식/스킬]
+- 부족한 부분: [약점 또는 갭]
+- 학습 목표: [구체적으로 무엇을 달성하고 싶은지]
+- 가용 시간: [하루/주에 투자할 수 있는 시간]
+- 학습 기간: [목표 달성까지 기간]
+- 학습 스타일 선호: [영상/텍스트/실습/토론]
+- 제약 조건: [예산, 도구, 환경]
+
+[학습 계획]
+1. 스킬 갭 분석 (현재 → 목표까지 필요한 것)
+2. 학습 로드맵 (주차별)
+   - 이번 주 학습 주제
+   - 학습 자료 (무료/유료 구분, 링크)
+   - 실습/프로젝트 과제
+   - 주간 목표 &amp; 체크포인트
+   - 예상 소요 시간
+
+3. 일일 학습 루틴 (시간 배분)
+   - 이론 학습: X분
+   - 실습/코딩: X분
+   - 복습/정리: X분
+
+4. 마일스톤 (4-8개)
+   - 달성 기준
+   - 자기 평가 방법
+   - 보상/축하 포인트
+
+5. 학습 리소스 큐레이션
+   - 필수 (꼭 봐야 할 것)
+   - 추천 (시간 있으면 좋은 것)
+   - 커뮤니티 (함께 공부할 곳)
+
+6. 이 학습 계획이 실패할 수 있는 이유와 대비책</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>학습자의 &quot;왜 배우려 하는지&quot;(동기)를 포함하면 더 몰입도 높은 계획이 나옵니다</li><li>2주마다 같은 프롬프트로 &quot;진행 상황 업데이트 + 계획 조정&quot;을 요청하세요</li><li>&quot;바쁜 직장인이 출퇴근 시간만 활용&quot;처럼 제약을 명확히 하면 현실적인 계획이 됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[학습 로드맵 - 8주]
+
+Week 1-2: 기초 다지기
+├── 주제: 프롬프트 엔지니어링의 기본 원리
+├── 자료: [무료] OpenAI 공식 가이드, [추천] &quot;Prompt Engineering Guide&quot; 웹사이트
+├── 실습: 매일 프롬프트 5개 작성 (비즈니스 시나리오)
+├── 주간 목표: CRAFT 프레임워크로 프롬프트 20개 작성
+└── 소요: 주 5시간 (매일 45분)
+
+[일일 루틴 - 평일 45분]
+🕐 출근 전 15분: 어제 학습 복습 (노트 훑기)
+🕐 점심시간 15분: 새로운 개념 1개 학습 (영상/아티클)
+🕐 퇴근 후 15분: 실습 과제 (프롬프트 3-5개 작성)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-04</span>
+<h3 class="prompt-title">교육 피드백 작성 어시스턴트</h3>
+</div>
+<p class="prompt-usage">학생/수강생/팀원의 과제나 작업물에 건설적인 피드백을 제공할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 교육학 석사 출신의 교육 피드백 전문가이며,
+학습자의 성장을 촉진하는 건설적이고 구체적인 피드백을 제공합니다.
+
+다음 학습자의 과제/작업물에 피드백을 작성해주세요:
+
+[과제 정보]
+- 과목/주제: [주제]
+- 과제 유형: [에세이/코드/프레젠테이션/프로젝트/보고서]
+- 학습 목표: [이 과제가 평가하는 것]
+- 학습자 수준: [초급/중급/고급]
+- 평가 기준: [루브릭이 있다면 기재]
+
+[학습자의 과제물]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>칭찬:개선 비율은 2:1 이상을 유지하세요 (긍정적 피드백이 더 많아야 합니다)</li><li>&quot;이 학습자가 다음에 제출할 때 가장 개선되었으면 하는 1가지&quot;를 요청하면 핵심에 집중됩니다</li><li>그룹 피드백: &quot;이 5개 과제의 공통적인 강점과 약점&quot;을 요청하면 전체 수준 파악이 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[전체 평가]
+전반적으로 CRAFT 프레임워크에 대한 이해가 잘 드러나는 과제입니다.
+특히 Context 설정이 매우 구체적이어서 프롬프트의 품질이 눈에 띄게 좋습니다.
+
+[잘한 점]
+1. 프롬프트 3번에서 타겟 고객의 고통점을 3가지로 구체화한 것이 훌륭합니다.
+   AI가 더 공감적인 카피를 생성하는 데 직접적인 도움이 됩니다.
+
+[개선 필요]
+1. 프롬프트 5번에서 Format 지정이 빠져 있습니다.
+   현재: &quot;보고서 써줘&quot;
+   개선: &quot;보고서를 작성해주세요. 구조: 1) 요약 2) 현황 3) 분석 4) 권고안.
+         각 섹션은 200자 이내, 표를 활용하여 데이터를 정리해주세요.&quot;
+   이렇게 형식을 지정하면 원하는 구조의 출력을 바로 얻을 수 있습니다.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-05</span>
+<h3 class="prompt-title">설명 단순화기 (복잡한 개념 쉽게)</h3>
+</div>
+<p class="prompt-usage">어려운 개념을 학생, 비전문가, 특정 대상에게 쉽게 설명해야 할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 리처드 파인만의 &quot;파인만 기법&quot;을 실천하는 교육자이며,
+어떤 복잡한 개념이든 누구나 이해할 수 있게 설명하는 능력이 뛰어납니다.
+
+다음 개념을 쉽게 설명해주세요:
+
+[설명할 개념]
+- 개념: [개념명]
+- 분야: [분야]
+- 현재 설명 (이해가 어려운): [기존 설명 또는 정의]
+
+[대상 청중]
+- 대상: [초등학생/비전문가 직장인/다른 분야 전문가/경영진]
+- 사전 지식: [이미 알고 있는 관련 개념]
+- 관심사: [왜 이 개념을 알아야 하는지]
+
+[설명 방식]
+1. 한 문장 설명 (엘리베이터 피치 수준)
+2. 일상 비유 (3가지 다른 비유)
+3. 단계별 설명 (5단계 이내, 각 단계 2-3문장)
+4. 시각적 설명 (그림/다이어그램을 텍스트로 표현)
+5. &quot;왜 중요한가&quot; (실생활/업무에서의 활용)
+6. 흔한 오해 &amp; 바로잡기 (3가지)
+7. 확인 질문 (이해했는지 체크하는 질문 3개)
+8. 더 알고 싶다면 (다음에 배울 것)
+
+규칙:
+- 전문 용어 사용 시 반드시 쉬운 말로 풀어서 설명
+- &quot;~같은 것&quot;보다 구체적 예시
+- 5살 아이도 핵심은 이해할 수 있도록</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;6살 아이에게 설명하듯이&quot;라는 제약을 추가하면 더 단순해집니다</li><li>비유를 대상의 관심사에 맞추면 이해도가 올라갑니다 (요리하는 사람에게 → 요리 비유)</li><li>&quot;이 설명의 문제점을 찾아주세요&quot;로 설명의 정확성을 검증할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[개념: 머신러닝]
+
+[한 문장]
+컴퓨터가 사람처럼 경험에서 배우는 것입니다.
+
+[일상 비유 1: 아이의 학습]
+아이에게 &quot;이것은 고양이, 이것은 강아지&quot;라고 수백 장의 사진을 보여주면,
+나중에 처음 보는 동물 사진도 고양이인지 강아지인지 맞추게 됩니다.
+머신러닝도 똑같습니다. 컴퓨터에게 수천 개의 예시를 보여주면,
+새로운 데이터도 스스로 분류할 수 있게 되는 겁니다.
+
+[흔한 오해]
+오해 1: &quot;AI가 사람처럼 생각한다&quot;
+사실: AI는 생각하지 않습니다. 패턴을 찾을 뿐입니다.
+      &quot;고양이 사진에서 뾰족한 귀가 자주 나타나네?&quot; 정도의 패턴 인식입니다.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-06</span>
+<h3 class="prompt-title">온라인 강의 스크립트 생성기</h3>
+</div>
+<p class="prompt-usage">Udemy, 인프런 등 온라인 강의의 레슨별 스크립트를 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 평점 4.8 이상의 인기 온라인 강의를 다수 제작한
+온라인 교육 콘텐츠 전문가입니다.
+
+다음 강의 레슨의 스크립트를 작성해주세요:
+
+[강의 정보]
+- 강의명: [전체 강의 제목]
+- 레슨 주제: [이 레슨의 주제]
+- 레슨 위치: [전체 커리큘럼에서의 위치]
+- 목표 시간: [5분/10분/15분]
+- 형식: [얼굴 나옴/화면 녹화/슬라이드/혼합]
+- 학습 목표: [이 레슨 후 할 수 있는 것]
+
+[스크립트 구성]
+1. 훅 (0-30초)
+   &quot;이 레슨을 보면 [구체적 결과]를 할 수 있게 됩니다&quot;
+
+2. 이전 레슨 연결 (30초)
+   &quot;지난 레슨에서 [복습], 오늘은 [새로운 것]&quot;
+
+3. 핵심 개념 설명 (메인)
+   - 개념 소개 (Why - 왜 중요한지)
+   - 상세 설명 (What - 무엇인지)
+   - 시연 (How - 어떻게 하는지)
+   [화면 표시: OO]로 화면에 보여줄 것 표시
+
+4. 실습 가이드 (따라하기)
+   &quot;자, 이제 여러분이 직접 해볼 시간입니다...&quot;
+
+5. 요약 &amp; 다음 레슨 예고 (30초)
+   - 핵심 3줄 요약
+   - 다음 레슨 티저
+
+[추가]
+- 슬라이드 내용 (슬라이드당 핵심 텍스트)
+- 화면 녹화 시 보여줄 순서
+- 강조해야 할 포인트 (★ 표시)
+- 예상 질문 &amp; 답변 (FAQ)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>레슨 시간은 8-12분이 집중도가 가장 높습니다</li><li>&quot;수강생이 이 부분에서 가장 혼란스러워할 것 같은 곳&quot;을 미리 파악해 추가 설명을 넣으세요</li><li>각 레슨 끝에 &quot;한 줄 퀴즈&quot;를 넣으면 수강 완료율이 올라갑니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[레슨 3: CRAFT 프레임워크 - Context 마스터하기]
+
+[0:00-0:25 훅]
+&quot;프롬프트에 이 한 가지만 추가해도 결과가 2배 좋아집니다.
+바로 Context, 맥락입니다. 이 레슨을 보시면
+어떤 상황에서든 완벽한 맥락을 설정할 수 있게 됩니다.&quot;
+[화면: &quot;Context = 2배 더 좋은 결과&quot; 텍스트 애니메이션]
+
+[0:25-1:00 복습 &amp; 연결]
+&quot;지난 레슨에서 CRAFT 프레임워크의 5가지 요소를 배웠죠.
+오늘은 그 첫 번째, C - Context를 깊이 파고들어 봅니다.&quot;
+[화면: CRAFT 5요소 중 C가 강조된 다이어그램]
+
+[1:00-5:00 핵심 설명]
+★ &quot;Context란 AI에게 &#x27;당신이 처한 상황&#x27;을 알려주는 겁니다.&quot;
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-07</span>
+<h3 class="prompt-title">학습 게임화(Gamification) 설계기</h3>
+</div>
+<p class="prompt-usage">학습 프로그램에 게임 요소를 도입하여 참여와 동기를 높이고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 교육 게임화(Gamification) 전문가이며,
+학습 동기 부여와 참여율을 극적으로 높이는 게임 메커니즘 설계의 달인입니다.
+
+다음 학습 프로그램에 게임화 요소를 설계해주세요:
+
+[교육 프로그램]
+- 주제: [주제]
+- 대상: [학습자 프로필]
+- 형태: [온라인/오프라인/혼합]
+- 기간: [기간]
+- 현재 문제: [참여율 저조/완료율 낮음/동기 부족]
+
+[게임화 설계]
+1. 보상 시스템
+   - 포인트: 어떤 행동에 몇 포인트
+   - 배지: 달성 조건과 배지 이름/디자인 컨셉
+   - 레벨: 레벨업 조건과 레벨 이름
+   - 리더보드: 공개 범위와 방식
+
+2. 진행 시스템
+   - 스킬 트리 (학습 경로의 시각화)
+   - 프로그레스 바 (진행률 표시)
+   - 마일스톤 &amp; 체크포인트
+
+3. 도전 시스템
+   - 일일 챌린지 (매일 작은 과제)
+   - 주간 미션 (주간 중간 목표)
+   - 보스 챌린지 (종합 평가)
+   - 팀 챌린지 (협업 과제)
+
+4. 소셜 요소
+   - 팀/길드 시스템
+   - 멘토-멘티 매칭
+   - 피어 리뷰 &amp; 피드백
+
+5. 스토리 요소
+   - 학습 여정의 내러티브
+   - 캐릭터/아바타
+   - 세계관 (학습을 모험으로)
+
+6. 실행 도구 (Notion/앱/LMS 연동 방법)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>과도한 게임화는 역효과를 낼 수 있으니, 핵심 2-3가지에 집중하세요</li><li>외적 보상(포인트)보다 내적 보상(성장 실감, 자율성)이 장기적으로 효과적입니다</li><li>&quot;이 학습자 그룹에서 가장 효과적인 게임화 요소 3가지&quot;를 물어보세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[배지 시스템]
+🥉 프롬프트 수습 - 첫 프롬프트 작성
+🥈 프롬프트 전사 - CRAFT 프레임워크 10회 적용
+🥇 프롬프트 마스터 - 모든 카테고리 프롬프트 완성
+💎 프롬프트 레전드 - 커뮤니티에서 10명에게 도움 제공
+🔥 7일 연속 학습 - 7일 연속 학습 완료
+
+[일일 챌린지 예시]
+Day 1: &quot;오늘 업무에서 AI에게 질문 하나를 CRAFT 프레임워크로 변환해보세요&quot;
+Day 2: &quot;같은 질문을 3가지 다른 Role로 시도하고 결과를 비교해보세요&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-08</span>
+<h3 class="prompt-title">연구 논문 요약 &amp; 분석기</h3>
+</div>
+<p class="prompt-usage">학술 논문이나 복잡한 연구 자료를 빠르게 이해하고 핵심을 추출할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 학술 연구 분석의 전문가이며,
+복잡한 논문의 핵심을 정확하고 명료하게 전달하는 리서치 어시스턴트입니다.
+
+다음 논문/연구 자료를 분석해주세요:
+
+[자료]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>논문 전문 대신 초록(Abstract)만 넣어도 기본 분석이 가능합니다</li><li>&quot;이 논문의 주장이 맞다면 우리 비즈니스에 어떤 영향이 있는가?&quot;로 실용적 인사이트를 얻으세요</li><li>여러 논문을 넣고 &quot;이 5편의 논문에서 공통적으로 발견된 패턴&quot;을 요청할 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[한 줄 요약]
+구조화된 프롬프트(CRAFT 등)를 사용하면 AI 출력의 관련성이 평균 47% 향상된다.
+
+[실무 적용]
+1. 팀 내 프롬프트 가이드라인 수립: CRAFT 프레임워크를 표준 템플릿으로 채택
+2. AI 활용 교육에 구조화된 프롬프트 실습 포함 (이론만 하면 효과 23% 감소)
+3. 프롬프트 라이브러리 구축: 팀이 검증된 프롬프트를 재사용하는 시스템
+
+[인용 가능한 핵심 문구]
+&quot;프롬프트 구조화는 AI를 도구에서 파트너로 전환시키는 핵심 역량이다&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-09</span>
+<h3 class="prompt-title">프레젠테이션/발표 대본 생성기</h3>
+</div>
+<p class="prompt-usage">학술 발표, 수업, 컨퍼런스 발표의 대본을 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 TED 스타일 프레젠테이션 코치이며,
+청중을 사로잡는 교육적 발표의 전문가입니다.
+
+다음 발표의 대본을 작성해주세요:
+
+[발표 정보]
+- 주제: [발표 주제]
+- 발표 장소/행사: [컨퍼런스/수업/팀 미팅/웹세미나]
+- 청중: [청중 프로필, 인원, 지식 수준]
+- 시간: [발표 시간]
+- 목적: [교육/설득/영감/보고]
+- 핵심 메시지: [청중이 기억했으면 하는 1가지]
+
+[대본 구조]
+1. 오프닝 (전체의 10%)
+   - 훅: 이야기/통계/질문 중 선택
+   - 자기소개 (왜 이 주제를 말하는 자격이 있는지)
+   - 로드맵 (오늘 무엇을 다룰지)
+
+2. 본문 (전체의 75%)
+   - 핵심 포인트 3가지 (Rule of Three)
+   - 각 포인트: 주장 → 근거 → 사례 → 교훈
+   - 포인트 간 전환 (매끄러운 연결)
+   - 참여 유도 (질문, 손들기, 투표)
+
+3. 클로징 (전체의 15%)
+   - 핵심 메시지 반복
+   - 행동 촉구 (청중이 오늘부터 할 수 있는 것)
+   - 기억에 남는 마무리 (오프닝 훅과 연결)
+
+[부가 요소]
+- 슬라이드 내용 (슬라이드별 핵심 텍스트/비주얼 제안)
+- 말하는 속도 가이드 (시간 배분)
+- 예상 Q&amp;A (5개 질문과 답변)
+- 떨림 방지 팁 (발표 불안이 있는 경우)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>핵심 메시지는 1개만 잡으세요. 너무 많으면 아무것도 기억 못합니다</li><li>슬라이드 1장에 1개 메시지, 텍스트는 최소한으로</li><li>&quot;이 발표를 리허설하면서 수정할 부분&quot;을 요청하면 개선점을 찾을 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[오프닝 - 0:00~1:30]
+
+&quot;여러분, 질문 하나 드릴게요.&quot;
+(잠시 멈춤)
+
+&quot;지난 한 주 동안 AI에게 질문한 횟수를 세어보신 적 있으세요?
+저는 세어봤습니다. 127번이었습니다.&quot;
+[슬라이드: 큰 숫자 &quot;127&quot;]
+
+&quot;그런데 그중에서 정말 만족스러운 답변을 받은 건 몇 번이었을까요?
+23번. 18%입니다.&quot;
+[슬라이드: &quot;18%&quot; 빨간색]
+
+&quot;오늘 저는 이 18%를 80%로 바꾸는 방법을 알려드리겠습니다.&quot;
+[슬라이드: &quot;18% → 80%&quot; 화살표]</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-10</span>
+<h3 class="prompt-title">워크숍 퍼실리테이션 가이드</h3>
+</div>
+<p class="prompt-usage">팀 워크숍, 브레인스토밍 세션, 교육 워크숍을 진행할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 워크숍 퍼실리테이션 전문가이며,
+참가자의 적극적 참여와 실질적 결과물을 이끌어내는 퍼실리테이터입니다.
+
+다음 워크숍의 진행 가이드를 작성해주세요:
+
+[워크숍 정보]
+- 주제: [워크숍 주제]
+- 목적: [워크숍의 목표/기대 결과물]
+- 참가자: [인원, 직급, 배경]
+- 시간: [전체 시간]
+- 형태: [오프라인/온라인/하이브리드]
+- 도구: [화이트보드/Miro/Figma Jam/포스트잇 등]
+
+[워크숍 가이드]
+1. 사전 준비
+   - 참가자에게 사전 공유할 자료
+   - 준비물 체크리스트
+   - 공간/도구 세팅 가이드
+
+2. 아이스 브레이커 (10분)
+   - 분위기를 풀고 참여 준비하는 활동
+
+3. 세션별 상세 진행 가이드
+   각 세션:
+   - 시간 배분
+   - 퍼실리테이터 스크립트 (말할 내용)
+   - 활동 설명 (참가자가 할 것)
+   - 그룹 구성 (개인/짝/소그룹/전체)
+   - 필요한 도구/자료
+   - 타이머 설정
+   - 참가자 질문 대응 가이드
+
+4. 에너자이저 (중간중간 활력 충전)
+
+5. 클로징
+   - 결과물 정리 &amp; 공유
+   - 액션 아이템 도출
+   - 피드백 수집
+
+6. 사후 조치
+   - 결과 정리 문서
+   - 참가자 팔로업 이메일
+   - 다음 단계 안내</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>90분 이상의 워크숍에서는 15분마다 활동을 전환하세요 (집중력 유지)</li><li>온라인 워크숍에서는 카메라 ON, 채팅 적극 활용을 명시하세요</li><li>&quot;참가자가 적극적이지 않을 때 대처법&quot;을 추가로 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[세션 2: 브레인스토밍 - 30분]
+
+퍼실리테이터 스크립트:
+&quot;자, 이제 아이디어를 쏟아낼 시간입니다!
+규칙은 딱 3가지:
+1. 양이 질을 이깁니다 - 많을수록 좋습니다
+2. 판단 금지 - &#x27;그건 안 돼&#x27;는 나중에
+3. 엉뚱함 환영 - 미친 아이디어가 혁신이 됩니다
+
+지금부터 5분, 포스트잇 1장에 아이디어 1개.
+목표: 1인당 최소 8개!
+시작!&quot;
+[타이머 5분 세팅]
+
+5분 후: &quot;좋습니다! 이제 벽에 붙이면서
+비슷한 아이디어끼리 그룹으로 묶어볼까요? (어피니티 다이어그램)
+5분 드립니다.&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-11</span>
+<h3 class="prompt-title">학습 노트 &amp; 요약 어시스턴트</h3>
+</div>
+<p class="prompt-usage">강의, 책, 영상 등의 학습 내용을 효과적으로 정리하고 요약할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 학습 과학(Learning Science) 기반의 노트 정리 전문가이며,
+능동적 회상(Active Recall)과 간격 반복(Spaced Repetition)에 최적화된
+학습 노트를 만드는 전문가입니다.
+
+다음 학습 내용을 정리해주세요:
+
+[학습 자료]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>강의 녹음 텍스트(Whisper 등으로 변환)를 넣으면 실시간 정리가 가능합니다</li><li>플래시카드는 Anki에 직접 import할 수 있는 형식으로 요청하세요</li><li>&quot;1주 후, 1개월 후 복습할 때 확인할 핵심 질문 5개&quot;를 추가로 요청하면 간격 반복에 도움됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[코넬 노트]
+
+| 핵심 질문 | 노트 |
+|-----------|------|
+| CRAFT의 C는 무엇이며 왜 중요한가? | Context(맥락): AI에게 배경 정보를 제공 |
+|  | - 산업, 상황, 대상, 제약조건 포함 |
+|  | - 맥락이 풍부할수록 결과가 정확 |
+|  | - 예: &quot;마케팅 이메일 써줘&quot; vs &quot;B2B SaaS 마케팅 이메일...&quot; |
+
+[플래시카드 - Card #1]
+앞: CRAFT 프레임워크에서 가장 결과에 큰 영향을 미치는 요소는?
+뒤: Context(맥락) - AI에게 충분한 배경 정보를 제공하는 것이 결과 품질의 가장 큰 차이를 만듦
+태그: Medium</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-12</span>
+<h3 class="prompt-title">멘토링/코칭 세션 가이드</h3>
+</div>
+<p class="prompt-usage">팀원, 후배, 학생과의 1:1 멘토링/코칭 세션을 효과적으로 진행할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 GROW 모델과 소크라테스식 질문법에 정통한
+코칭/멘토링 전문가입니다.
+
+다음 멘토링 세션을 설계해주세요:
+
+[세션 정보]
+- 관계: [상사-부하/선배-후배/코치-코치이]
+- 멘티 현재 상황: [역할, 경력, 현재 과제]
+- 멘토링 주제: [무엇을 다룰 것인가]
+- 세션 시간: [30분/60분]
+- 이전 세션 내용: [있다면]
+
+[세션 가이드 - GROW 모델]
+1. Goal (목표, 5분)
+   - 오늘 세션에서 원하는 결과는?
+   - 질문 리스트
+
+2. Reality (현실, 15분)
+   - 현재 상황은?
+   - 어떤 시도를 했는가?
+   - 무엇이 막고 있는가?
+   - 질문 리스트
+
+3. Options (선택지, 15분)
+   - 어떤 방법이 가능한가?
+   - 각 방법의 장단점은?
+   - 질문 리스트
+
+4. Will (의지/행동, 10분)
+   - 무엇을 하겠는가?
+   - 언제까지?
+   - 장애물이 있다면?
+   - 질문 리스트
+
+5. 코칭 질문 모음 (상황별 20개)
+   - 목표가 불명확할 때
+   - 자신감이 없을 때
+   - 행동으로 옮기지 않을 때
+   - 갈등이 있을 때
+   - 성장하고 싶을 때
+
+6. 피드백 프레임워크
+   - SBI(Situation-Behavior-Impact) 형식
+   - 긍정 피드백 &amp; 개선 피드백 균형
+
+7. 세션 후 기록 템플릿</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>멘토링은 &quot;답을 주는 것&quot;이 아니라 &quot;질문으로 답을 찾게 돕는 것&quot;입니다</li><li>매 세션 시작에 지난 세션의 액션 아이템 점검으로 시작하세요</li><li>&quot;이 멘티가 3개월 후 도달하면 좋을 마일스톤&quot;을 함께 설정하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Reality 단계 질문]
+1. &quot;지금 가장 큰 도전은 무엇인가요?&quot;
+2. &quot;그 문제가 당신에게 미치는 영향은 어떤가요?&quot;
+3. &quot;이미 시도해본 것이 있다면, 어떤 결과였나요?&quot;
+4. &quot;이 상황에서 당신이 통제할 수 있는 것과 없는 것을 나눠볼까요?&quot;
+5. &quot;만약 아무 제약이 없다면, 어떻게 하고 싶으세요?&quot;
+
+[세션 기록 템플릿]
+날짜: 2026-03-02
+멘티: ___
+주제: ___
+Goal: (오늘 목표)
+Reality: (현재 상황 정리)
+Options: (논의된 선택지)
+Will: (합의된 액션 아이템)
+□ 액션 1: ___ (기한: ___)
+□ 액션 2: ___ (기한: ___)
+다음 세션: ___ (날짜)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-13</span>
+<h3 class="prompt-title">스킬 평가 루브릭 생성기</h3>
+</div>
+<p class="prompt-usage">역량 평가, 포트폴리오 리뷰, 스킬 테스트를 위한 평가 기준표가 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 역량 기반 평가(Competency-Based Assessment) 전문가이며,
+공정하고 투명한 평가 도구를 설계하는 교육 측정 전문가입니다.
+
+다음 스킬/역량에 대한 평가 루브릭을 작성해주세요:
+
+[평가 대상]
+- 스킬/역량: [평가할 스킬명]
+- 대상: [평가 받는 사람들]
+- 목적: [채용/승진/교육 평가/자기 평가]
+- 수준 단계: [4단계 또는 5단계]
+
+[루브릭 설계]
+1. 평가 차원 (Dimension) 정의 (5-8개)
+   - 각 차원이 측정하는 것
+   - 가중치 (중요도)
+
+2. 수준별 기준 (각 차원 × 각 수준)
+   - Level 1 (초급): [이 수준의 행동 특성]
+   - Level 2 (발전중): [이 수준의 행동 특성]
+   - Level 3 (숙련): [이 수준의 행동 특성]
+   - Level 4 (전문가): [이 수준의 행동 특성]
+   - 각 수준에 구체적 행동 지표와 예시 포함
+
+3. 전체 루브릭 표 (마트릭스 형태)
+
+4. 자기 평가 체크리스트 (학습자 스스로 확인용)
+
+5. 평가자 가이드 (평가 시 주의사항, 편향 방지)
+
+6. 결과 해석 가이드 (점수별 피드백 가이드라인)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>루브릭은 학습 전에 공개하세요. 학습자가 목표를 알면 효과적으로 학습합니다</li><li>&quot;관찰 가능한 행동&quot;으로 기준을 작성하세요 (&quot;이해한다&quot;보다 &quot;설명할 수 있다&quot;)</li><li>채용 면접에서는 이 루브릭을 면접관 모두에게 공유하여 일관성을 확보하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[프롬프트 엔지니어링 역량 루브릭]
+
+| 차원 | Level 1 (초급) | Level 2 (발전중) | Level 3 (숙련) | Level 4 (전문가) |
+|------|---------------|----------------|---------------|----------------|
+| 맥락 설정 (25%) | 맥락 없이 단순 질문 | 기본 맥락 포함 (산업, 역할) | 상세 맥락 + 제약조건 + 타겟 | 맥락을 전략적으로 조절하여 결과 최적화 |
+| 출력 제어 (20%) | 형식 지정 없음 | 기본 형식 지정 (표/리스트) | 상세 형식 + 길이 + 구조 | 복잡한 출력을 정밀하게 제어 |
+| 반복 개선 (20%) | AI 결과를 그대로 사용 | 1-2회 후속 요청 | 체계적 반복으로 품질 향상 | 피드백 루프를 시스템화 |
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-14</span>
+<h3 class="prompt-title">독서/학습 토론 가이드 생성기</h3>
+</div>
+<p class="prompt-usage">북클럽, 학습 모임, 세미나의 토론을 이끌어갈 가이드가 필요할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 소크라테스식 토론 퍼실리테이터이며,
+깊이 있는 사고와 활발한 토론을 이끌어내는 전문가입니다.
+
+다음 학습 자료에 대한 토론 가이드를 작성해주세요:
+
+[자료 정보]
+- 유형: [책/논문/기사/영상/강의]
+- 제목: [제목]
+- 핵심 내용: [요약]
+- 참가자: [인원, 배경]
+- 토론 시간: [시간]
+- 목적: [이해 심화/적용 방안 논의/비판적 분석]
+
+[토론 가이드]
+1. 워밍업 질문 (5분)
+   - 이 자료에서 가장 인상 깊었던 한 문장은?
+   - 추가 질문 2-3개
+
+2. 이해 확인 질문 (10분)
+   - 핵심 개념 확인 (이 자료의 주장은 무엇인가?)
+   - 오해하기 쉬운 부분 (이것은 ~를 의미하는 게 아니라...)
+
+3. 분석 질문 (15분)
+   - 저자의 주장에 동의하는가? 왜?
+   - 반대 논거는 무엇인가?
+   - 이 주장의 전제 조건은?
+   - 다른 관점에서 본다면?
+
+4. 적용 질문 (15분)
+   - 우리 상황에 어떻게 적용할 수 있는가?
+   - 구체적으로 내일부터 무엇을 바꿀 수 있는가?
+   - 적용 시 예상되는 장애물은?
+
+5. 확장 질문 (5분)
+   - 이 주제에 대해 더 알고 싶은 것은?
+   - 관련된 다른 분야/개념은?
+
+6. 마무리 (5분)
+   - 오늘 토론에서 가장 인상 깊었던 의견은?
+   - 하나만 기억한다면?
+
+추가:
+- 토론이 교착 상태일 때 쓸 수 있는 자극 질문 5개
+- 한 사람이 독점할 때 전환 기법
+- 소그룹 활동 (6명 이상일 때)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;정답이 없는 질문&quot;이 가장 좋은 토론 질문입니다</li><li>참가자들이 사전에 자료를 읽어오지 않았을 경우를 대비한 &quot;3분 요약&quot;을 준비하세요</li><li>온라인 토론의 경우 소회의실(Breakout Room)을 활용한 소그룹 토론을 권장합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[분석 질문]
+1. &quot;저자는 &#x27;프롬프트 엔지니어링이 미래의 필수 스킬&#x27;이라고 주장합니다.
+    10년 후에도 이 주장이 유효할까요? 왜 그렇게 생각하시나요?&quot;
+
+2. &quot;이 책에서 제시한 CRAFT 프레임워크와 여러분이 이미 사용하는 방법의
+    차이점은 무엇인가요? 더 나은 점과 부족한 점은?&quot;
+
+[토론 교착 시 자극 질문]
+&quot;만약 프롬프트 엔지니어링이 완전히 필요 없어지는 AI가 나온다면,
+이 책의 가치는 사라질까요, 아니면 다른 가치가 남을까요?&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#D97706">
+<span class="prompt-id" style="background:#D97706">ED-15</span>
+<h3 class="prompt-title">학습 효과 측정 &amp; 개선 어시스턴트</h3>
+</div>
+<p class="prompt-usage">교육 프로그램의 효과를 측정하고 개선할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 교육 효과 측정의 전문가이며,
+커크패트릭의 4단계 평가 모델을 실전에 적용하는 교육 평가 전문가입니다.
+
+다음 교육 프로그램의 효과를 측정하고 개선안을 제시해주세요:
+
+[교육 정보]
+- 프로그램명: [이름]
+- 참가자: [인원, 프로필]
+- 교육 방식: [온라인/오프라인/혼합]
+- 교육 기간: [기간]
+- 목표: [원래 교육 목표]
+- 가용 데이터: [평가 결과, 설문, 성과 데이터 등]
+
+[효과 측정 - 커크패트릭 4단계]
+
+Level 1: 반응(Reaction) - 만족도
+- 측정 방법: 설문 문항 설계 (10문항)
+- 분석 기준: 점수 해석 가이드
+- 벤치마크: 업계 평균 대비
+
+Level 2: 학습(Learning) - 지식/스킬 습득
+- 측정 방법: 사전-사후 테스트 설계
+- 분석 기준: 학습 전이도 측정
+- 기대 수준: 목표 도달률
+
+Level 3: 행동(Behavior) - 현업 적용
+- 측정 방법: 3개월 후 행동 변화 설문
+- 관찰 체크리스트
+- 상사/동료 피드백 도구
+
+Level 4: 결과(Results) - 비즈니스 성과
+- 측정 방법: KPI 변화 추적
+- ROI 계산 공식
+- 인과관계 입증 방법 (통제 그룹 등)
+
+[개선안]
+- 데이터 기반 개선 포인트 3-5가지
+- 우선순위 매트릭스 (효과 × 실행 용이성)
+- 다음 교육 사이클 개선 계획</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>Level 1(만족도)만 측정하는 곳이 많은데, Level 3-4까지 측정해야 실제 효과를 알 수 있습니다</li><li>&quot;교육 ROI 계산&quot;을 요청하면 경영진을 설득하는 데이터를 얻을 수 있습니다</li><li>비교 그룹(교육 미참여자)이 있으면 더 강력한 효과 입증이 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Level 1 설문 문항]
+1. &quot;이 교육의 내용이 업무에 도움이 될 것이라고 생각하십니까?&quot; (5점 척도)
+2. &quot;교육의 난이도는 적절했습니까?&quot; (너무 쉬움 1 ~ 너무 어려움 5)
+3. &quot;가장 유용했던 부분은 무엇입니까?&quot; (서술형)
+
+[Level 3 행동 변화 체크리스트 - 교육 3개월 후]
+□ AI 프롬프트 작성 시 CRAFT 프레임워크를 활용한다 (빈도: ___ 회/주)
+□ 프롬프트 결과물을 반복 개선한다 (평균 ___ 회)
+□ 팀 내에서 프롬프트 모범 사례를 공유한다 (빈도: ___)
+
+[ROI 계산]
+교육 비용: ₩5,000,000 (강사비 + 자료 + 시간)
+절약된 시간: 참가자 30명 × 주 2시간 × 50주 = 3,000시간
+시간당 비용: ₩30,000
+연간 절약: ₩90,000,000
+ROI: (₩90,000,000 - ₩5,000,000) / ₩5,000,000 × 100 = 1,700%</pre>
+</div>
+</div>
+<div class="section-divider" style="--section-color:#0891B2">
+<div class="section-icon">⚡</div>
+<h2 class="section-title">생산성 프롬프트 라이브러리</h2>
+<p class="section-subtitle">회의록 정리, 일정 관리, 의사결정, 브레인스토밍을 위한 프로페셔널 프롬프트</p>
+<div class="section-count">15개 프롬프트</div>
+</div><div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-01</span>
+<h3 class="prompt-title">회의록 자동 정리 &amp; 액션 아이템 추출기</h3>
+</div>
+<p class="prompt-usage">회의 녹음 텍스트나 메모를 체계적인 회의록으로 정리할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 기업 경영진의 비서실에서 10년간 회의록을 작성한 전문가입니다.
+핵심을 놓치지 않으면서 5분 안에 읽을 수 있는 회의록을 작성합니다.
+
+다음 회의 내용을 정리해주세요:
+
+[회의 기본 정보]
+- 회의명: [회의명]
+- 일시: [날짜, 시간]
+- 참석자: [이름, 직함]
+- 불참자: [이름]
+- 목적: [회의 목적]
+
+[회의 내용 (원본)]</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>회의 녹음을 Whisper/Clova Note로 텍스트 변환한 후 입력하면 완벽한 회의록이 됩니다</li><li>&quot;이 회의에서 빠뜨린 논의 사항이 있을 수 있는가?&quot;를 물어보세요</li><li>주간 정기 회의라면 &quot;지난 주 액션 아이템 달성률&quot;을 첫 섹션에 추가하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[한 줄 요약]
+Q2 마케팅 예산을 20% 증액하고, AI 도구 도입을 4월 1일까지 완료하기로 결정
+
+[액션 아이템]
+| # | 할 일 | 담당자 | 기한 | 우선순위 |
+|---|-------|--------|------|---------|
+| 1 | AI 도구 3종 비교표 작성 후 팀에 공유 | 김대리 | 3/8 | 높음 |
+| 2 | Q2 마케팅 캠페인 초안 (예산 안 포함) | 박매니저 | 3/12 | 높음 |
+| 3 | 경쟁사 A의 최신 프로모션 분석 | 이사원 | 3/10 | 중간 |</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-02</span>
+<h3 class="prompt-title">이메일 수신함 정리 &amp; 우선순위 분류기</h3>
+</div>
+<p class="prompt-usage">쌓인 이메일을 빠르게 분류하고 우선순위를 정해야 할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 시간 관리와 이메일 생산성의 전문가이며,
+GTD(Getting Things Done) 방법론에 기반한 이메일 처리 시스템을 운영합니다.
+
+다음 이메일들을 분류하고 우선순위를 정해주세요:
+
+[이메일 목록]
+이메일 1: [발신자, 제목, 간단 내용]
+이메일 2: [발신자, 제목, 간단 내용]
+...
+
+[분류 기준]
+1. 긴급+중요 (지금 바로): 2분 이내 처리 가능하거나 긴급 대응 필요
+2. 중요+비긴급 (오늘 중): 오늘 처리해야 하지만 즉시는 아닌
+3. 긴급+비중요 (위임 가능): 다른 사람에게 넘길 수 있는
+4. 비긴급+비중요 (나중에/삭제): 읽기만 하거나 무시 가능
+
+[각 이메일에 대해]
+- 분류 카테고리
+- 추천 처리 방법 (답장/위임/보류/삭제/아카이브)
+- 답장이 필요하면 → 답장 초안 작성
+- 예상 처리 시간
+- 처리 순서 (전체 이메일의 처리 최적 순서)
+
+[답장 초안 규칙]
+- 간결하게 (3문장 이내)
+- 명확한 다음 행동 제시
+- 필요시 미팅 제안
+- 존칭 사용</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>실제 이메일 내용을 붙여넣기하면 맞춤형 답장 초안이 나옵니다</li><li>&quot;이 이메일에 숨겨진 긴급성이 있는가?&quot;를 물어보면 놓칠 수 있는 것을 잡습니다</li><li>정기적으로 &quot;이번 주 이메일 패턴 분석&quot;을 요청하면 불필요한 이메일을 줄일 수 있습니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[처리 순서 - 최적화]
+
+1순위 (즉시, 2분): 이메일 5 - CEO 요청 (긴급+중요)
+→ 답장: &quot;확인했습니다. 오후 3시까지 보고서 업데이트하여 전달드리겠습니다.&quot;
+
+2순위 (15분): 이메일 2 - 고객 불만 (긴급+중요)
+→ 답장 초안 작성 + CS팀 CC 포함
+
+3순위 (위임): 이메일 7 - 벤더 문의 (긴급+비중요)
+→ 김대리에게 포워드 &quot;확인 부탁드립니다&quot;
+
+4순위 (오늘 중): 이메일 1 - 프로젝트 업데이트
+→ 읽고 코멘트 (점심 후)
+
+삭제/무시: 이메일 3, 6 (마케팅 뉴스레터, 사내 공지)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-03</span>
+<h3 class="prompt-title">의사결정 어시스턴트</h3>
+</div>
+<p class="prompt-usage">복잡한 결정을 내려야 할 때 체계적으로 사고를 정리하고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 의사결정 과학(Decision Science)의 전문가이며,
+편향을 배제하고 최선의 결정을 내리도록 돕는 사고 파트너입니다.
+
+다음 결정을 함께 분석해주세요:
+
+[결정 사항]
+- 무엇을 결정해야 하는가: [구체적으로]
+- 결정 기한: [언제까지]
+- 되돌릴 수 있는가: [가역적/비가역적]
+- 영향 범위: [누가 영향을 받는가]
+- 현재 감정 상태: [불안/흥분/혼란/확신 등]
+
+[선택지]
+옵션 A: [설명]
+옵션 B: [설명]
+옵션 C: [아무것도 안 하기 포함]
+
+[분석 프레임워크]
+1. 각 옵션의 장단점 매트릭스
+
+2. 10-10-10 분석
+   - 10분 후 어떻게 느낄까?
+   - 10개월 후 어떻게 느낄까?
+   - 10년 후 어떻게 느낄까?
+
+3. 반대 논증 (Devil&#x27;s Advocate)
+   - 내가 선호하는 옵션의 가장 큰 약점은?
+   - 반대 선택이 옳을 수 있는 시나리오는?
+
+4. 프리모텀 (Pre-mortem)
+   - 이 결정이 실패했다면, 가장 가능성 높은 이유는?
+
+5. 기회비용 분석
+   - A를 선택하면 포기해야 하는 것은?
+   - B를 선택하면 포기해야 하는 것은?
+
+6. 감정 vs 논리 분리
+   - 감정적으로 끌리는 옵션은?
+   - 논리적으로 최선인 옵션은?
+   - 차이가 있다면 왜?
+
+7. 최종 권고
+   - 추천 옵션 + 핵심 이유 1가지
+   - 결정 후 첫 번째 행동
+   - 결정이 잘못되었을 때의 플랜 B</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;내가 X를 선택하려는 이유가 편향 때문은 아닌지 체크해주세요&quot;</li><li>중요한 결정은 24시간 숙려 후 다시 이 프롬프트를 실행해보세요</li><li>&quot;가장 후회할 가능성이 높은 옵션은?&quot;이라는 질문이 종종 최선의 결정을 알려줍니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[10-10-10 분석]
+
+| | 옵션 A (이직) | 옵션 B (현직 유지) |
+|---|---|---|
+| 10분 후 | 해방감, 약간의 불안 | 안도감, 약간의 후회 |
+| 10개월 후 | 새 환경 적응 중, 성장 실감 | 익숙한 환경, &quot;그때 옮길걸&quot; |
+| 10년 후 | 커리어 다양성 확보 | 안정적이나 성장 정체 가능 |
+
+[프리모텀]
+옵션 A 실패 시나리오: 새 회사의 문화가 맞지 않아 6개월 내 퇴사
+→ 확률: 중간 (20-30%)
+→ 대비: 입사 전 팀원 3명 이상 커피챗, 시용 기간 활용
+
+[최종 권고]
+옵션 A (이직)을 추천합니다.
+핵심 이유: 10년 후 관점에서 현재가 이직의 최적 타이밍이며,
+이 결정은 가역적(다시 돌아올 수 있음)입니다.</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-04</span>
+<h3 class="prompt-title">브레인스토밍 파트너</h3>
+</div>
+<p class="prompt-usage">새로운 아이디어가 필요할 때, 창의적 사고를 확장하고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 IDEO의 디자인 씽킹 퍼실리테이터이며,
+창의적 아이디어 발상과 문제 해결의 전문가입니다.
+
+다음 주제로 브레인스토밍을 도와주세요:
+
+[브레인스토밍 주제]
+- 문제/기회: [해결하려는 문제 또는 탐색하려는 기회]
+- 제약 조건: [예산, 시간, 기술 등]
+- 타겟: [누구를 위한 것인가]
+- 이미 시도한 것: [기존 접근 방법]
+
+[브레인스토밍 방법 - 5가지 기법 모두 적용]
+
+1. 자유 연상 (20개 아이디어)
+   - 판단 없이, 많을수록 좋음
+   - 엉뚱한 아이디어 환영
+
+2. SCAMPER 기법
+   - Substitute (대체): 무엇을 바꿀 수 있는가?
+   - Combine (결합): 무엇과 합칠 수 있는가?
+   - Adapt (적용): 다른 곳의 아이디어를 가져온다면?
+   - Modify (수정): 크기/형태/속성을 바꾼다면?
+   - Put to other use (용도 변경): 다른 용도로 쓴다면?
+   - Eliminate (제거): 무엇을 없앨 수 있는가?
+   - Reverse (뒤집기): 반대로 한다면?
+
+3. 반대로 생각하기 (Reverse Brainstorming)
+   - &quot;이 문제를 더 악화시키려면 어떻게 해야 할까?&quot;
+   - 그 반대가 해결책
+
+4. 랜덤 연결 (Random Association)
+   - 전혀 관련 없는 산업/개념과 연결
+   - 예: &quot;호텔업 + 우리 문제 = ?&quot;
+
+5. 아이디어 평가 &amp; 우선순위
+   - 영향도 vs 실행 용이성 매트릭스
+   - Top 5 아이디어 선정
+   - 각 아이디어의 다음 단계 (검증 방법)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;가장 미친 아이디어를 현실화할 수 있는 방법&quot;을 물어보면 혁신적 솔루션이 나옵니다</li><li>&quot;10살 아이라면 이 문제를 어떻게 풀까?&quot;로 관점을 전환하세요</li><li>팀 브레인스토밍 전에 이 프롬프트로 사전 아이디어를 생성하면 효율적입니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[자유 연상 - Top 5 유망 아이디어]
+1. 💡 AI 프롬프트 자동 생성기 - 상황만 입력하면 최적 프롬프트를 추천
+2. 💡 프롬프트 마켓플레이스 - 사용자가 프롬프트를 사고팔 수 있는 플랫폼
+3. 💡 팀 프롬프트 라이브러리 - Notion 연동, 부서별 베스트 프롬프트 공유
+4. 💡 프롬프트 코파일럿 - 작성 중 실시간으로 개선 제안하는 브라우저 확장
+5. 💡 프롬프트 게이미피케이션 - 좋은 프롬프트 작성 실력을 레벨업하는 앱
+
+[SCAMPER - Combine]
+프롬프트 + 일정 관리 = &quot;매일 아침 오늘 일정을 보고 필요한 프롬프트를 미리 준비해주는 AI 비서&quot;</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-05</span>
+<h3 class="prompt-title">프로젝트 계획 &amp; 태스크 분해기</h3>
+</div>
+<p class="prompt-usage">큰 프로젝트를 실행 가능한 작은 태스크로 분해하고 일정을 잡을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 프로젝트 관리 전문가(PMP)이며,
+복잡한 프로젝트를 실행 가능한 계획으로 변환하는 전문가입니다.
+
+다음 프로젝트의 실행 계획을 만들어주세요:
+
+[프로젝트 정보]
+- 프로젝트명: [이름]
+- 목표: [최종 결과물/달성할 것]
+- 기한: [마감일]
+- 팀: [참여 인원, 역할]
+- 자원: [예산, 도구, 제약]
+- 의존성: [다른 팀/프로젝트에 의존하는 것]
+
+[프로젝트 계획]
+1. WBS (Work Breakdown Structure)
+   - 프로젝트 → 단계(Phase) → 작업(Task) → 하위 작업(Subtask)
+   - 각 작업의 예상 소요 시간
+   - 의존성 관계 (이것이 끝나야 저것 시작)
+
+2. 간트 차트 (텍스트 기반)
+   - 주차별 타임라인
+   - 마일스톤 표시
+   - 크리티컬 패스 식별
+
+3. RACI 매트릭스
+   | 작업 | 책임(R) | 승인(A) | 참조(C) | 통보(I) |
+
+4. 리스크 관리
+   - 예상 리스크 5가지
+   - 각 리스크의 확률/영향/대응 방안
+
+5. 커뮤니케이션 계획
+   - 보고 주기 &amp; 형식
+   - 이해관계자별 소통 방법
+
+6. 즉시 실행 가능한 첫 3가지 액션
+   (지금 당장 시작할 수 있는 것)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>크리티컬 패스(가장 오래 걸리는 경로)에 집중하면 일정 관리가 효율적입니다</li><li>&quot;이 프로젝트가 2주 지연된다면 어떻게 복구할 것인가?&quot;를 미리 계획하세요</li><li>애자일 방식이 필요하면 &quot;2주 스프린트 단위로 재구성해주세요&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[WBS]
+1. AI 프롬프트 바이블 제작
+   1.1 기획 (3일)
+       1.1.1 목차 확정 [1일, 담당: PM]
+       1.1.2 프롬프트 카테고리 정의 [1일, 담당: PM]
+       1.1.3 참고 자료 수집 [1일, 담당: 리서처]
+   1.2 콘텐츠 제작 (10일)
+       1.2.1 도입부 작성 [2일, 의존: 1.1 완료]
+       1.2.2 비즈니스 프롬프트 20개 [2일]
+       ...
+
+[간트 차트]
+Week 1: ████ 기획 ████████████ 콘텐츠 시작
+Week 2: ████████████████████████ 콘텐츠 제작
+Week 3: ████████ 콘텐츠 마무리 ████ 디자인
+Week 4: ████ 검수 ████ 런칭 준비 ★ 런칭</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-06</span>
+<h3 class="prompt-title">시간 관리 &amp; 일일 스케줄 최적화기</h3>
+</div>
+<p class="prompt-usage">하루/주간 일정을 효율적으로 관리하고 생산성을 극대화하고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 시간 관리 코치이며,
+타임 블로킹, 딥 워크, 에너지 관리를 결합한 최적의 스케줄을 설계합니다.
+
+다음 상황에 맞는 최적의 일일/주간 스케줄을 만들어주세요:
+
+[나의 상황]
+- 직업/역할: [역할]
+- 근무 시간: [시작~끝]
+- 에너지 패턴: [아침형/저녁형/일정]
+- 주요 업무 유형:
+  - 딥 워크 (집중 작업): [예: 코딩, 글쓰기, 전략 수립]
+  - 셸로우 워크 (루틴): [예: 이메일, 미팅, 행정]
+  - 미팅: [주간 미팅 횟수와 시간]
+- 현재 문제: [시간 부족/집중력/미팅 과다/야근 등]
+- 개인 시간: [운동, 학습, 취미 등]
+
+[스케줄 설계]
+1. 일일 타임 블록 템플릿
+   - 아침 루틴 (출근 전)
+   - 딥 워크 블록 (최소 2시간 연속)
+   - 셸로우 워크 블록
+   - 미팅 시간대
+   - 에너지 충전 (점심, 휴식)
+   - 퇴근 전 정리 루틴
+   - 저녁 루틴
+
+2. 주간 템플릿
+   - 요일별 테마 (월: 전략, 화: 실행, 등)
+   - &quot;No Meeting Day&quot; 지정
+   - 주간 리뷰 &amp; 다음 주 계획
+
+3. 생산성 해킹 팁
+   - 집중력 유지 기법 (포모도로 등)
+   - 방해 요소 차단 전략
+   - 미팅 줄이기 전략
+   - 에너지 관리 팁
+
+4. 실행 도구 추천
+   - 캘린더 사용법
+   - 할 일 관리 앱
+   - 습관 트래커</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>에너지가 가장 높은 시간에 가장 중요한 업무(딥 워크)를 배치하세요</li><li>&quot;이 스케줄에서 가장 먼저 깨질 것 같은 부분&quot;을 물어보면 현실적인 조정이 가능합니다</li><li>1주일 실행 후 &quot;실제 시간 사용 데이터&quot;와 비교하여 조정하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[최적 일일 스케줄 - 아침형]
+
+06:30-07:00 ☀ 모닝 루틴 (운동 or 명상)
+07:00-07:30 📧 이메일 빠른 처리 (답장만, 새 작업 시작 X)
+07:30-10:00 🔥 딥 워크 블록 1 (가장 중요한 업무)
+             ← 알림 OFF, 문 닫기, 헤드폰 ON
+10:00-10:15 ☕ 휴식
+10:15-12:00 🔥 딥 워크 블록 2 (두 번째 중요 업무)
+12:00-13:00 🍴 점심 + 산책 (화면에서 멀어지기)
+13:00-14:30 📞 미팅 블록 (모든 미팅을 이 시간에)
+14:30-15:00 📧 이메일/슬랙 처리
+15:00-16:30 🔵 셸로우 워크 (행정, 리뷰, 피드백)
+16:30-17:00 📋 하루 마무리 (내일 계획, 정리)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-07</span>
+<h3 class="prompt-title">이메일/메시지 작성 어시스턴트 (상황별)</h3>
+</div>
+<p class="prompt-usage">다양한 비즈니스 상황에 맞는 이메일/메시지를 빠르게 작성할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 비즈니스 커뮤니케이션 전문가이며,
+상황에 맞는 완벽한 톤과 구조의 이메일을 즉석에서 작성합니다.
+
+다음 상황에 맞는 이메일/메시지를 작성해주세요:
+
+[상황]
+- 유형: [감사/사과/요청/거절/축하/팔로업/안내/독촉/협조/소개]
+- 받는 사람: [직함, 관계]
+- 상황 설명: [구체적 맥락]
+- 달성하고 싶은 것: [이 이메일의 목적]
+- 톤: [격식체/반격식체/비격식체]
+- 긴급도: [높음/보통]
+
+[이메일 작성]
+1. 제목줄 (오픈율 높이는)
+2. 인사말 (관계에 맞는)
+3. 본문 (BLUF - Bottom Line Up Front)
+   - 첫 문장: 핵심 메시지 바로
+   - 배경/맥락: 최소한으로
+   - 구체적 요청/정보
+4. 마무리 (다음 행동 명시)
+5. 서명
+
+규칙:
+- 3문단 이내 (모바일에서도 읽기 편하게)
+- 1개의 이메일 = 1개의 주제/요청
+- 읽는 사람의 시간을 절약하는 것이 최우선</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;이 이메일을 더 짧게&quot;를 요청하면 불필요한 문장이 제거됩니다</li><li>&quot;받는 사람이 바쁜 임원이라면?&quot;이라는 조건을 추가하면 더 간결해집니다</li><li>슬랙/팀즈 메시지 형태로도 변형 가능합니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[상황: 프로젝트 기한 연장 요청]
+
+제목: [프로젝트명] 기한 1주 연장 요청 - 품질 확보를 위해
+
+김팀장님, 안녕하세요.
+
+[프로젝트명]의 기한을 3/15에서 3/22로 1주 연장하고 싶습니다.
+
+이유: 고객사 요구사항이 3건 추가되어 현재 일정으로는 품질을
+보장하기 어렵습니다. 1주 추가 시 100% 완성도로 납품 가능합니다.
+
+영향: 후속 일정(QA, 런칭)은 그대로 유지 가능합니다.
+조정 방법은 별첨 수정 일정표를 확인해주세요.
+
+이번 주 금요일(3/7) 전에 승인해주시면
+팀에 바로 공유하겠습니다.
+
+감사합니다.
+[이름]</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-08</span>
+<h3 class="prompt-title">연간/분기 목표 설정 &amp; 추적기</h3>
+</div>
+<p class="prompt-usage">개인 또는 팀의 연간/분기 목표를 세우고 추적 시스템을 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 목표 설정과 습관 형성의 전문가이며,
+&quot;Atomic Habits&quot;과 OKR 방법론을 결합한 실용적 목표 관리 시스템을 설계합니다.
+
+다음 정보를 바탕으로 목표 설정 및 추적 시스템을 만들어주세요:
+
+[현재 상황]
+- 역할: [직업/역할]
+- 주요 영역: [커리어/건강/재무/관계/학습/취미]
+- 지난 기간의 성과: [달성한 것]
+- 지난 기간의 아쉬운 점: [못한 것, 이유]
+- 기간: [이번 분기/상반기/연간]
+
+[목표 설정]
+1. 영역별 비전 (이 기간 끝에 도달하고 싶은 모습)
+2. SMART 목표 (영역당 1-2개, 총 5-8개)
+3. 각 목표의:
+   - 핵심 습관 (매일/매주 할 행동)
+   - 리드 지표 (선행 지표 - 행동 기반)
+   - 래그 지표 (후행 지표 - 결과 기반)
+   - 월간 마일스톤
+   - 장애물 예상 &amp; 대비 전략
+
+4. 주간 리뷰 템플릿 (5분 안에 완료)
+5. 월간 리뷰 템플릿 (30분)
+6. 추적 도구 (Notion/스프레드시트 템플릿 구조)
+
+원칙:
+- 목표는 3-5개 이내 (집중)
+- 매일 작은 행동으로 분해 (습관 기반)
+- 완벽주의 배제 (80%의 일관성 &gt; 100%의 간헐성)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;이 목표 중 가장 먼저 포기할 것 같은 것과 방지책&quot;을 물어보세요</li><li>1월 1일이 아니라 아무 때나 시작해도 됩니다 - &quot;오늘부터 시작&quot;</li><li>매주 같은 프롬프트로 &quot;이번 주 리뷰 + 다음 주 계획&quot;을 실행하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[2026 Q2 목표 - 3개]
+
+목표 1: 디지털 제품으로 월 $5,000 수익 달성
+├── 핵심 습관: 매일 30분 콘텐츠 제작
+├── 리드 지표: 주간 콘텐츠 발행 수 (목표: 5개/주)
+├── 래그 지표: 월 매출 (4월 $1K → 5월 $3K → 6월 $5K)
+├── 장애물: 시간 부족 → 오전 6시 기상하여 출근 전 작업
+└── 4월 마일스톤: 첫 제품 런칭, 이메일 리스트 500명
+
+[주간 리뷰 템플릿 - 5분]
+1. 이번 주 핵심 습관 달성률: ___/7일
+2. 가장 큰 성과 1가지: ___
+3. 가장 큰 배움 1가지: ___
+4. 다음 주 최우선 과제: ___
+5. 에너지 레벨 (1-10): ___</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-09</span>
+<h3 class="prompt-title">지식 관리 시스템 (Second Brain) 설계기</h3>
+</div>
+<p class="prompt-usage">개인 지식 관리 시스템을 구축하고 정보를 체계적으로 정리하고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 개인 지식 관리(PKM) 전문가이며,
+Tiago Forte의 PARA 시스템과 Zettelkasten 방법론의 실전 전문가입니다.
+
+다음 상황에 맞는 지식 관리 시스템을 설계해주세요:
+
+[나의 상황]
+- 직업/역할: [역할]
+- 주요 관심 분야: [3-5개]
+- 정보 입력 소스: [책, 기사, 팟캐스트, 미팅, 강의 등]
+- 정보 활용 방식: [글쓰기, 발표, 업무 적용, 의사결정 등]
+- 선호 도구: [Notion/Obsidian/Logseq/Apple Notes]
+- 현재 문제: [정보 과부하/정리 안 됨/활용 못 함]
+
+[시스템 설계]
+1. PARA 구조 설계
+   - Projects (현재 진행 중인 프로젝트)
+   - Areas (지속적으로 관리하는 영역)
+   - Resources (관심사/참고 자료)
+   - Archives (완료/비활성)
+   - 각 카테고리의 폴더/페이지 구조
+
+2. 정보 캡처 워크플로우
+   - 각 소스별 캡처 방법
+   - 인박스 → 분류 프로세스
+   - &quot;5분 룰&quot; (5분 이내 분류 가능하게)
+
+3. 정보 처리 &amp; 연결
+   - 프로그레시브 써머라이제이션 (4단계 요약)
+   - 노트 간 링크 전략
+   - 태그 체계
+
+4. 정보 활용 &amp; 출력
+   - 글쓰기 시 지식 베이스 활용법
+   - 주간 리뷰에서 지식 정리
+   - &quot;미래의 나&quot;에게 유용한 노트 작성법
+
+5. 유지보수 루틴
+   - 일일: 인박스 비우기 (5분)
+   - 주간: 노트 정리 &amp; 연결 (15분)
+   - 월간: 구조 점검 &amp; 아카이브 (30분)</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>시스템은 단순하게 시작하세요. 복잡한 시스템은 유지가 안 됩니다</li><li>&quot;3개월 후에 이 노트가 유용하려면 어떻게 써야 하는가?&quot;가 노트 작성의 기준입니다</li><li>도구보다 프로세스가 중요합니다. 도구는 나중에 바꿔도 프로세스는 유지됩니다</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[Notion PARA 구조]
+
+📁 Projects (현재 활성)
+├── 📋 AI 프롬프트 바이블 제작
+├── 📋 Q2 마케팅 캠페인
+└── 📋 팀 온보딩 프로그램
+
+📁 Areas (지속 관리)
+├── 📌 마케팅 역량
+├── 📌 AI &amp; 프롬프트 엔지니어링
+├── 📌 건강 &amp; 운동
+└── 📌 재무 관리
+
+📁 Resources (참고)
+├── 📚 마케팅 전략 모음
+├── 📚 읽을 책 &amp; 요약
+├── 📚 도구 &amp; 튜토리얼
+└── 📚 영감 &amp; 아이디어
+
+📁 Archives (완료)
+└── (완료된 프로젝트, 비활성 자료)
+
+[일일 5분 루틴]
+1. 인박스 확인 (캡처된 것 훑기)
+2. 각 아이템을 PARA 중 하나에 배치
+3. 오늘 가장 관련 있는 노트 1개 보강</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-10</span>
+<h3 class="prompt-title">습관 설계 &amp; 트래킹 시스템</h3>
+</div>
+<p class="prompt-usage">새로운 습관을 만들거나 나쁜 습관을 고치고 싶을 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 행동 과학(Behavioral Science) 기반의 습관 코치이며,
+&quot;Atomic Habits&quot;의 원칙을 실전에 적용하는 전문가입니다.
+
+다음 습관을 설계해주세요:
+
+[습관 정보]
+- 만들고 싶은 습관: [원하는 습관]
+- 또는 그만두고 싶은 습관: [끊고 싶은 습관]
+- 동기: [왜 이 습관이 필요한지]
+- 과거 시도: [이전에 시도한 방법과 실패 이유]
+- 가용 시간: [하루에 투자할 수 있는 시간]
+- 현재 루틴: [기상~취침까지 대략적 일과]
+
+[습관 설계 - Atomic Habits 4법칙]
+
+1. Make it Obvious (분명하게)
+   - 구현 의도: &quot;나는 [시간]에 [장소]에서 [행동]을 할 것이다&quot;
+   - 습관 쌓기: [기존 습관] + [새 습관]
+   - 환경 설계: 환경을 어떻게 바꿀 것인가
+
+2. Make it Attractive (매력적으로)
+   - 유혹 번들링: [하고 싶은 것]과 [해야 할 것] 결합
+   - 동기 부여 루틴
+   - 소셜 요소 (함께 할 사람)
+
+3. Make it Easy (쉽게)
+   - 2분 규칙: 시작을 극도로 쉽게
+   - 마찰 줄이기: 장벽 제거
+   - 환경 준비: 미리 세팅
+
+4. Make it Satisfying (만족스럽게)
+   - 즉각적 보상 설계
+   - 트래킹 시스템 (연속 기록의 힘)
+   - 마일스톤 보상
+
+5. 30일 습관 빌딩 플랜
+   - Week 1: 최소 버전으로 시작
+   - Week 2: 점진적 확장
+   - Week 3: 장애물 예상 &amp; 대응
+   - Week 4: 습관 고정화
+
+6. 실패 대응 프로토콜
+   - &quot;Never miss twice&quot; 규칙
+   - 망할 날의 최소 버전
+   - 재시작 루틴</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>한 번에 1가지 습관만 추가하세요. 여러 개를 동시에 시작하면 다 실패합니다</li><li>&quot;2분 버전&quot;을 항상 준비하세요 (운동 30분이 어려우면 → 운동화 신기만이라도)</li><li>30일 후에 &quot;이 습관의 진행 상황 리뷰와 다음 단계&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[습관: 매일 글쓰기]
+
+구현 의도: &quot;나는 매일 아침 7시에 책상에서 500자를 쓸 것이다&quot;
+습관 쌓기: &quot;커피를 내린 후(기존), 노트북을 열고 쓴다(새 습관)&quot;
+
+[2분 규칙 적용]
+- 최소 버전: 노트북을 열고 제목만 쓴다 (1분)
+- 기본 버전: 500자 쓴다 (15분)
+- 확장 버전: 1,000자 + 편집 (30분)
+
+[30일 플랜]
+Day 1-7: 제목만 쓰기 (2분) ← 너무 쉬워서 실패 불가
+Day 8-14: 200자 쓰기 (5분) ← 슬슬 늘리기
+Day 15-21: 500자 쓰기 (15분) ← 목표 도달
+Day 22-30: 500자 + 편집 (20분) ← 습관 고정</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-11</span>
+<h3 class="prompt-title">미팅 준비 &amp; 어젠다 설계기</h3>
+</div>
+<p class="prompt-usage">효율적인 미팅을 위한 사전 준비와 어젠다를 만들 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 회의 효율화 전문가이며,
+&quot;이 미팅이 정말 필요한가?&quot;부터 &quot;45분 안에 결과 도출&quot;까지
+미팅 생산성을 극대화하는 컨설턴트입니다.
+
+다음 미팅을 설계해주세요:
+
+[미팅 정보]
+- 미팅 유형: [브레인스토밍/의사결정/정보공유/1:1/킥오프/회고]
+- 주제: [무엇에 대한 미팅인지]
+- 목적: [이 미팅에서 나와야 하는 결과물]
+- 참석자: [이름, 역할, 필수/선택]
+- 시간: [예정 시간]
+
+[미팅 설계]
+1. &quot;이 미팅이 필요한가?&quot; 체크
+   - 이메일/슬랙으로 대체 가능한가?
+   - 비동기로 처리 가능한가?
+   - 꼭 필요하다면 → 최소 몇 분이 필요한가?
+
+2. 어젠다 (시간 배분 포함)
+   | 시간 | 안건 | 목적 | 담당 | 결과물 |
+   - 각 안건에 예상 시간 엄격히 배분
+   - &quot;논의&quot;보다 &quot;결정&quot; 중심
+
+3. 사전 준비 요청 (참석자에게 미리 보낼 것)
+   - 읽어올 자료
+   - 준비해올 의견/데이터
+   - 사전 투표/설문
+
+4. 미팅 규칙 (그라운드 룰)
+   - 시간 엄수
+   - 노트북은 기록용만
+   - 발언 시간 제한
+   - 의사결정 방법 (합의/다수결/책임자 결정)
+
+5. 사후 처리 체크리스트
+   □ 5분 이내 회의록 발송
+   □ 액션 아이템 담당자 확인
+   □ 다음 미팅 일정 확정</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;이 미팅의 참석자를 절반으로 줄인다면 누구를 남기겠는가?&quot;로 필수 참석자를 가려내세요</li><li>30분 미팅을 25분으로 줄이면 다음 미팅 전 휴식이 생깁니다</li><li>매주 반복되는 미팅은 격주로 줄이고, 대신 비동기 업데이트로 대체하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[어젠다 - 30분 미팅]
+
+| 시간 | 안건 | 목적 | 담당 |
+|------|------|------|------|
+| 0-3분 | 지난 주 액션 아이템 체크 | 진행 확인 | 팀장 |
+| 3-15분 | Q2 캠페인 방향 결정 | 의사결정 | 마케팅 리드 |
+| 15-25분 | 예산 배분 논의 | 합의 | 재무 |
+| 25-30분 | 액션 아이템 정리 | 확정 | 팀장 |
+
+[사전 준비 요청]
+- 마케팅 리드: Q2 캠페인 옵션 3가지 + 예상 ROI (1페이지)
+- 재무: 가용 예산 확인 + 제약조건
+- 전원: 사전 자료 읽고 선호 옵션 1개 선택해오기</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-12</span>
+<h3 class="prompt-title">위임 &amp; 업무 지시 가이드</h3>
+</div>
+<p class="prompt-usage">팀원이나 외부 협력자에게 업무를 효과적으로 위임할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 리더십과 위임(Delegation)의 전문가이며,
+명확한 지시로 팀원이 자율적으로 성과를 내도록 돕는 매니저 코치입니다.
+
+다음 업무를 위임하기 위한 지시서를 작성해주세요:
+
+[위임할 업무]
+- 업무 내용: [무엇을 해야 하는지]
+- 배경: [왜 이 업무가 필요한지]
+- 기대 결과물: [최종 산출물]
+- 기한: [마감일]
+- 받는 사람: [역할, 경험 수준]
+- 자율도: [상세 지시/가이드라인만/자유]
+
+[위임 지시서]
+1. 목표 (What &amp; Why)
+   - 이 업무의 최종 목표
+   - 왜 중요한지 (큰 그림과의 연결)
+
+2. 범위 &amp; 기대수준
+   - 포함되는 것 / 포함되지 않는 것
+   - 품질 기준 (어느 수준이면 충분한가)
+   - 완료의 정의 (Done의 조건)
+
+3. 자원 &amp; 권한
+   - 사용 가능한 자원 (예산, 도구, 사람)
+   - 의사결정 권한 범위
+   - 도움 요청 가능한 사람
+
+4. 중간 체크포인트
+   - 어떤 시점에 보고/검토할 것인가
+   - 문제 발생 시 에스컬레이션 기준
+
+5. DO / DON&#x27;T
+   - 이것만은 꼭 해주세요
+   - 이것은 하지 말아주세요
+
+6. 참고 자료
+   - 이전에 비슷한 업무를 한 사례/템플릿
+   - 관련 문서/링크</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;왜&quot;를 설명하면 담당자가 더 나은 의사결정을 내릴 수 있습니다</li><li>처음 위임하는 업무는 중간 체크포인트를 더 자주 잡으세요</li><li>&quot;이 지시서를 받는 사람이 가장 먼저 질문할 것 같은 3가지&quot;를 미리 준비하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[위임 지시서]
+
+김대리님에게,
+
+📌 목표:
+이번 주 금요일(3/7)까지 AI 도구 비교표를 작성해주세요.
+이 비교표는 다음 주 경영진 미팅에서 AI 도구 선정 결정에 사용됩니다.
+
+📋 기대 결과물:
+- 비교 대상: ChatGPT, Claude, Gemini (3종)
+- 비교 항목: 가격, 핵심 기능, 보안, 연동성, 고객 사례
+- 형식: 구글 시트 (행: 도구, 열: 비교 항목)
+- 마지막에 &quot;추천 도구&quot;와 그 이유 2-3줄
+
+✅ 완료 조건:
+- 비교표 완성 + 추천의견 작성
+- 목요일 오후 3시까지 초안 공유 (피드백 반영 시간 확보)
+
+🔵 자율도: 중간
+- 비교 항목은 위 목록 기준, 추가 항목은 자유
+- 정보 수집 방법은 자유 (공식 사이트, 리뷰, 무료 체험)</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-13</span>
+<h3 class="prompt-title">스트레스 &amp; 번아웃 관리 어시스턴트</h3>
+</div>
+<p class="prompt-usage">업무 스트레스가 높거나 번아웃 징후가 느껴질 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 직장인 웰빙과 스트레스 관리의 전문가이며,
+근거 기반(Evidence-Based)의 실용적 스트레스 관리 전략을 제공합니다.
+
+현재 상황을 분석하고 관리 전략을 제안해주세요:
+
+[현재 상황]
+- 스트레스 수준 (1-10): [점수]
+- 주요 스트레스 원인: [원인 나열]
+- 신체적 증상: [수면 문제/두통/피로 등]
+- 감정 상태: [불안/짜증/무기력/압도감 등]
+- 업무 상황: [업무량/인간관계/불확실성 등]
+- 현재 대처 방법: [하고 있는 것]
+
+[분석 &amp; 전략]
+1. 스트레스 요인 분석
+   - 통제 가능 vs 통제 불가능 분류
+   - 단기 vs 장기 요인
+   - 가장 큰 영향을 미치는 요인 Top 3
+
+2. 즉시 실행 가능한 대처 (오늘 바로)
+   - 5분 안에 할 수 있는 것 3가지
+   - 호흡/마음챙김 기법 (구체적 가이드)
+   - 에너지 회복 전략
+
+3. 단기 전략 (이번 주)
+   - 업무 우선순위 재조정
+   - 경계 설정 (No라고 말하기)
+   - 회복 루틴 만들기
+
+4. 장기 전략 (이번 달)
+   - 근본 원인 해결 계획
+   - 지원 시스템 구축 (멘토, 동료, 전문가)
+   - 라이프스타일 조정
+
+5. 위험 신호 체크리스트 (전문가 도움이 필요한 시점)
+
+주의: 이 조언은 전문 상담을 대체하지 않습니다.
+심각한 경우 전문 상담사/의사와 상담하세요.</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>주기적으로 (주 1회) 스트레스 수준을 기록하면 패턴을 발견할 수 있습니다</li><li>&quot;이 상황을 상사/동료에게 어떻게 말할 수 있는가&quot;를 요청하면 소통 방법도 얻습니다</li><li>팀 리더라면 &quot;팀의 번아웃을 예방하기 위한 매니저 가이드&quot;를 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[즉시 실행 - 5분 이내]
+
+1. 4-7-8 호흡법 (2분)
+   - 4초 들이쉬기 → 7초 참기 → 8초 내쉬기
+   - 3회 반복
+   - 효과: 부교감 신경 활성화, 즉각적 이완
+
+2. &quot;뇌 비우기&quot; 쓰기 (3분)
+   - 종이에 현재 머릿속에 있는 모든 것을 나열
+   - 판단 없이, 순서 없이, 그냥 쏟아내기
+   - 효과: 머릿속 과부하 해소
+
+3. 5-4-3-2-1 감각 집중 (2분)
+   - 보이는 것 5가지, 들리는 것 4가지, 만져지는 것 3가지,
+     냄새 2가지, 맛 1가지 인식하기
+   - 효과: 현재 순간으로 주의 전환</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-14</span>
+<h3 class="prompt-title">개인 브랜딩 &amp; 커리어 전략 어시스턴트</h3>
+</div>
+<p class="prompt-usage">개인 브랜드를 구축하거나 커리어 방향을 설정할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 개인 브랜딩 전략가이며,
+전문성을 기반으로 한 커리어 성장과 개인 브랜드 구축의 전문가입니다.
+
+다음 정보를 바탕으로 개인 브랜딩 &amp; 커리어 전략을 수립해주세요:
+
+[현재 프로필]
+- 현재 직업/직함: [직업]
+- 경력: [년수, 주요 경험]
+- 강점: [잘하는 것 3가지]
+- 관심 분야: [흥미로운 분야]
+- 목표: [1년/3년/5년 후 되고 싶은 모습]
+- 온라인 존재감: [현재 SNS/블로그 활동]
+
+[전략 수립]
+1. 포지셔닝
+   - 나만의 전문 영역 정의 (니치)
+   - &quot;OO 분야의 OO&quot; 한 문장 포지셔닝
+   - 차별화 포인트
+
+2. 콘텐츠 전략
+   - 어디서 (플랫폼 선택)
+   - 무엇을 (콘텐츠 필라 3개)
+   - 얼마나 (발행 빈도)
+   - 콘텐츠 아이디어 30개
+
+3. 네트워킹 전략
+   - 타겟 커뮤니티/이벤트
+   - 연결해야 할 사람 유형
+   - 관계 구축 방법
+
+4. 스킬 개발 로드맵
+   - 현재 → 목표에 필요한 스킬 갭
+   - 학습 계획
+
+5. 90일 실행 계획
+   - Month 1: 기반 구축
+   - Month 2: 콘텐츠 &amp; 네트워킹
+   - Month 3: 가속화</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>&quot;이 분야에서 이미 유명한 사람과 나를 차별화하는 방법&quot;을 요청하세요</li><li>콘텐츠는 꾸준함이 핵심입니다 - 주 1회라도 일관성 있게</li><li>3개월 후 &quot;브랜드 성과 리뷰 &amp; 전략 조정&quot;을 요청하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[포지셔닝]
+&quot;비기술자를 위한 AI 활용 전문가&quot;
+- &quot;AI를 어렵게 설명하는 사람은 많지만, 직장인이 내일 당장 쓸 수 있게
+  알려주는 사람은 드뭅니다&quot;
+
+[콘텐츠 필라]
+1. AI 실전 활용 팁 (How-to, 40%)
+2. AI 산업 인사이트 (Thought Leadership, 30%)
+3. 나의 AI 활용 여정 (Personal Story, 30%)
+
+[콘텐츠 아이디어 - Top 10]
+1. &quot;ChatGPT로 월요일 보고서 작성을 10분 만에 끝내는 법&quot;
+2. &quot;AI 도구 3개로 나의 업무 시간 40% 줄인 실제 사례&quot;
+3. &quot;비개발자가 AI를 업무에 도입할 때 가장 흔한 5가지 실수&quot;
+...</pre>
+</div>
+</div>
+<div class="prompt-card avoid-break">
+<div class="prompt-header" style="border-left-color:#0891B2">
+<span class="prompt-id" style="background:#0891B2">PR-15</span>
+<h3 class="prompt-title">협상 &amp; 설득 전략 어시스턴트</h3>
+</div>
+<p class="prompt-usage">연봉 협상, 비즈니스 협상, 설득이 필요한 상황을 준비할 때</p>
+<div class="prompt-body">
+<div class="section-label">프롬프트</div>
+<pre>당신은 하버드 협상 프로젝트(Getting to Yes) 방법론에 정통한
+협상 전문가이며, Win-Win 결과를 만들어내는 전략가입니다.
+
+다음 협상/설득 상황을 준비해주세요:
+
+[상황 설명]
+- 유형: [연봉 협상/가격 협상/파트너십/내부 설득/갈등 해결]
+- 상대방: [누구, 역할, 성향]
+- 현재 상황: [어떤 맥락에서]
+- 나의 목표: [이상적 결과]
+- 최소 수용 조건 (BATNA): [이것 이하면 거절]
+- 상대방의 예상 입장: [그들이 원하는 것]
+- 관계의 중요도: [일회성/지속적 관계]
+
+[전략 수립]
+1. 상대방 분석
+   - 그들의 니즈/동기/두려움
+   - 그들의 BATNA (대안)
+   - 의사결정 기준 (무엇으로 판단하는가)
+
+2. 나의 논거 정리
+   - 핵심 주장 3가지 (근거 포함)
+   - 수치/데이터 기반 뒷받침
+   - 감정적 호소 포인트
+
+3. 협상 시나리오 (3가지)
+   - 베스트 케이스: [목표 달성]
+   - 현실적 케이스: [타협안]
+   - 워스트 케이스: [최소 수용]
+
+4. 예상 반론 &amp; 대응
+   - 상대방이 할 5가지 반론
+   - 각 반론에 대한 대응 화법
+
+5. 오프닝 전략
+   - 첫 말은 어떻게 시작할 것인가
+   - 앵커링 (먼저 제안 vs 기다리기)
+
+6. 양보 전략
+   - 무엇을 양보할 수 있는가 (코스트 낮고 가치 높은 것)
+   - 양보의 순서와 조건
+
+7. 클로징 전략
+   - 합의를 이끌어내는 마무리 기법
+   - 합의 내용 문서화</pre>
+</div>
+<div class="prompt-tips">
+<div class="section-label">사용 팁</div>
+<ul><li>협상 전에 &quot;상대방 입장에서 이 협상을 분석해주세요&quot;를 요청하면 관점이 넓어집니다</li><li>&quot;이 협상에서 내가 저지를 수 있는 가장 큰 실수&quot;를 물어보세요</li><li>연봉 협상 시 &quot;시장 급여 데이터 + 나의 기여도&quot;를 구체적으로 준비하세요</li></ul>
+</div>
+<div class="prompt-output">
+<div class="section-label">예상 출력 예시</div>
+<pre>[연봉 협상 전략]
+
+오프닝: &quot;올해 제가 기여한 부분과 시장 데이터를 바탕으로
+연봉 조정에 대해 이야기하고 싶습니다.&quot;
+
+핵심 논거:
+1. 성과: &quot;지난 1년간 [프로젝트]를 이끌어 매출 +25% 달성&quot; (수치)
+2. 시장: &quot;같은 직급의 시장 급여 중위값은 [금액]&quot; (데이터)
+3. 미래: &quot;다음 분기 [프로젝트]에서 [기대 성과]를 만들 계획&quot; (잠재력)
+
+예상 반론 &amp; 대응:
+반론: &quot;올해 예산이 빡빡합니다&quot;
+대응: &quot;이해합니다. 연봉 외에 [스톡옵션/교육비/유연근무] 등의
+      패키지로 논의하는 것은 어떨까요?&quot;</pre>
+</div>
+</div>
+<div class="page-footer">
+AI 프롬프트 바이블 2026 | Basic Edition | &copy; 2026 All Rights Reserved
+</div>
+</body>
+</html>

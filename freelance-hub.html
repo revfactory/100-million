@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI & Full-Stack Developer Hub</title>
+<title>AI & 풀스택 개발자 허브</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -51,7 +51,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 </head>
 <body>
 <!-- Toast -->
-<div id="copyToast" class="copy-toast">Copied!</div>
+<div id="copyToast" class="copy-toast">복사 완료!</div>
 
 <!-- Modal -->
 <div id="modalOverlay" class="modal-overlay" onclick="if(event.target===this)closeModal()">
@@ -62,7 +62,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 </div>
 <div id="modalBody" class="text-gray-300 text-sm leading-relaxed"></div>
 <div class="mt-4 flex gap-2">
-<button onclick="copyModalContent()" class="px-4 py-2 bg-accent-600 hover:bg-accent-700 rounded-lg text-sm font-medium transition">Copy Content</button>
+<button onclick="copyModalContent()" class="px-4 py-2 bg-accent-600 hover:bg-accent-700 rounded-lg text-sm font-medium transition" data-i18n="copyContent">내용 복사</button>
 </div>
 </div>
 </div>
@@ -75,10 +75,15 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24">
 <div class="flex items-center gap-2 mb-4">
 <span class="pulse-dot inline-block w-2.5 h-2.5 bg-green-400 rounded-full"></span>
-<span class="text-green-400 text-sm font-medium">Available Now</span>
+<span class="text-green-400 text-sm font-medium" data-i18n="available">지금 바로 가능</span>
+<div class="ml-auto flex items-center gap-2">
+<span class="text-xs text-gray-500" data-i18n="langLabel">언어:</span>
+<button onclick="toggleLang('ko')" id="lang-ko" class="px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium">KO</button>
+<button onclick="toggleLang('en')" id="lang-en" class="px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium">EN</button>
 </div>
-<h1 class="text-4xl md:text-6xl font-black mb-3 bg-gradient-to-r from-white via-accent-400 to-violet-300 bg-clip-text text-transparent leading-tight">AI & Full-Stack Developer</h1>
-<p class="text-lg md:text-xl text-gray-400 mb-6 max-w-2xl">ChatGPT, Claude API, LangChain, RAG, Next.js, Supabase -- Enterprise AI Solutions from Concept to Production</p>
+</div>
+<h1 class="text-4xl md:text-6xl font-black mb-3 bg-gradient-to-r from-white via-accent-400 to-violet-300 bg-clip-text text-transparent leading-tight" data-i18n="heroTitle">AI & 풀스택 개발자</h1>
+<p class="text-lg md:text-xl text-gray-400 mb-6 max-w-2xl" data-i18n="heroDesc">ChatGPT, Claude API, LangChain, RAG, Next.js, Supabase -- 기획부터 운영까지 기업용 AI 솔루션 원스톱 개발</p>
 <div class="flex flex-wrap gap-2 mb-8">
 <span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">Next.js</span>
 <span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">TypeScript</span>
@@ -92,10 +97,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 <span class="px-3 py-1 text-xs font-medium rounded-full bg-accent-600/20 text-accent-400 border border-accent-600/30">n8n</span>
 </div>
 <div class="flex flex-wrap gap-6">
-<div class="text-center"><div class="text-3xl font-black text-white">50+</div><div class="text-xs text-gray-500 mt-1">Projects</div></div>
-<div class="text-center"><div class="text-3xl font-black text-white">98%</div><div class="text-xs text-gray-500 mt-1">Satisfaction</div></div>
-<div class="text-center"><div class="text-3xl font-black text-white">10+</div><div class="text-xs text-gray-500 mt-1">Years Exp.</div></div>
-<div class="text-center"><div class="text-3xl font-black text-white">$85-120</div><div class="text-xs text-gray-500 mt-1">/hr Rate</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">50+</div><div class="text-xs text-gray-500 mt-1" data-i18n="statProjects">프로젝트</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">98%</div><div class="text-xs text-gray-500 mt-1" data-i18n="statSatisfaction">고객 만족도</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">10+</div><div class="text-xs text-gray-500 mt-1" data-i18n="statYears">경력 (년)</div></div>
+<div class="text-center"><div class="text-3xl font-black text-white">$85-120</div><div class="text-xs text-gray-500 mt-1" data-i18n="statRate">시간당 단가</div></div>
 </div>
 </div>
 </header>
@@ -104,11 +109,11 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 <div class="max-w-6xl mx-auto px-4 mb-4">
 <div class="glass rounded-xl p-4">
 <div class="flex flex-wrap items-center gap-3">
-<span class="text-xs font-semibold text-accent-400 whitespace-nowrap">Variable Replace:</span>
-<input id="varName" type="text" placeholder="[Name / Your Name]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
-<input id="varClient" type="text" placeholder="[Client Name]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
-<input id="varProject" type="text" placeholder="[Project Name]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
-<button onclick="applyVariables()" class="px-4 py-1.5 bg-accent-600 hover:bg-accent-700 rounded-lg text-sm font-semibold transition whitespace-nowrap">Apply</button>
+<span class="text-xs font-semibold text-accent-400 whitespace-nowrap" data-i18n="varReplace">변수 치환:</span>
+<input id="varName" type="text" data-ph-ko="[이름 / 본인 이름]" data-ph-en="[Name / Your Name]" placeholder="[이름 / 본인 이름]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<input id="varClient" type="text" data-ph-ko="[의뢰인명]" data-ph-en="[Client Name]" placeholder="[의뢰인명]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<input id="varProject" type="text" data-ph-ko="[프로젝트명]" data-ph-en="[Project Name]" placeholder="[프로젝트명]" class="flex-1 min-w-[120px] bg-dark-800 border border-dark-600 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<button onclick="applyVariables()" class="px-4 py-1.5 bg-accent-600 hover:bg-accent-700 rounded-lg text-sm font-semibold transition whitespace-nowrap" data-i18n="varApply">적용</button>
 </div>
 </div>
 </div>
@@ -116,7 +121,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 <!-- Search Bar -->
 <div class="max-w-6xl mx-auto px-4 mb-6">
 <div class="relative">
-<input id="searchInput" type="text" placeholder="Search all content..." oninput="handleSearch(this.value)" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
+<input id="searchInput" type="text" data-ph-ko="전체 콘텐츠 검색..." data-ph-en="Search all content..." placeholder="전체 콘텐츠 검색..." oninput="handleSearch(this.value)" class="w-full bg-dark-800 border border-dark-600 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-500">
 <svg class="absolute left-3 top-3.5 w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
 </div>
 </div>
@@ -124,11 +129,11 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 <!-- TAB NAV -->
 <nav class="max-w-6xl mx-auto px-4 mb-8">
 <div class="flex flex-wrap gap-2">
-<button onclick="switchTab('portfolio')" id="tab-portfolio" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition">Portfolio</button>
-<button onclick="switchTab('profiles')" id="tab-profiles" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Profiles</button>
-<button onclick="switchTab('proposals')" id="tab-proposals" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Proposals</button>
-<button onclick="switchTab('quickreplies')" id="tab-quickreplies" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Quick Replies</button>
-<button onclick="switchTab('services')" id="tab-services" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition">Services & Pricing</button>
+<button onclick="switchTab('portfolio')" id="tab-portfolio" class="tab-btn tab-active px-4 py-2.5 rounded-xl text-sm font-semibold transition" data-i18n="tabPortfolio">포트폴리오</button>
+<button onclick="switchTab('profiles')" id="tab-profiles" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition" data-i18n="tabProfiles">플랫폼 프로필</button>
+<button onclick="switchTab('proposals')" id="tab-proposals" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition" data-i18n="tabProposals">제안서</button>
+<button onclick="switchTab('quickreplies')" id="tab-quickreplies" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition" data-i18n="tabQuickReplies">빠른 답변</button>
+<button onclick="switchTab('services')" id="tab-services" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-dark-700 hover:bg-dark-600 transition" data-i18n="tabServices">서비스 & 가격</button>
 </div>
 </nav>
 
@@ -138,45 +143,40 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 <!-- ==================== PORTFOLIO TAB ==================== -->
 <section id="sec-portfolio" class="tab-section fade-in">
 <div class="flex items-center justify-between mb-6">
-<h2 class="text-2xl font-bold">Portfolio Projects</h2>
-<div class="flex items-center gap-2">
-<span class="text-xs text-gray-500">Language:</span>
-<button onclick="toggleLang('ko')" id="lang-ko" class="px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium">KO</button>
-<button onclick="toggleLang('en')" id="lang-en" class="px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium">EN</button>
-</div>
+<h2 class="text-2xl font-bold" data-i18n="secPortfolio">포트폴리오 프로젝트</h2>
 </div>
 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="portfolioGrid"></div>
 </section>
 
 <!-- ==================== PROFILES TAB ==================== -->
 <section id="sec-profiles" class="tab-section hidden fade-in">
-<h2 class="text-2xl font-bold mb-4">Platform Profiles</h2>
+<h2 class="text-2xl font-bold mb-4" data-i18n="secProfiles">플랫폼 프로필</h2>
 <div class="flex flex-wrap gap-2 mb-6">
-<button onclick="switchSubTab('prof','kmong')" id="prof-kmong" class="sub-tab sub-tab-active px-4 py-2 text-sm font-medium border-b-2 border-accent-500 text-accent-400 transition">Kmong</button>
-<button onclick="switchSubTab('prof','soomgo')" id="prof-soomgo" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition">Soomgo</button>
-<button onclick="switchSubTab('prof','upwork')" id="prof-upwork" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition">Upwork</button>
-<button onclick="switchSubTab('prof','wishket')" id="prof-wishket" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition">Wishket</button>
+<button onclick="switchSubTab('prof','kmong')" id="prof-kmong" class="sub-tab sub-tab-active px-4 py-2 text-sm font-medium border-b-2 border-accent-500 text-accent-400 transition" data-i18n="profKmong">크몽</button>
+<button onclick="switchSubTab('prof','soomgo')" id="prof-soomgo" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition" data-i18n="profSoomgo">숨고</button>
+<button onclick="switchSubTab('prof','upwork')" id="prof-upwork" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition" data-i18n="profUpwork">Upwork</button>
+<button onclick="switchSubTab('prof','wishket')" id="prof-wishket" class="sub-tab px-4 py-2 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition" data-i18n="profWishket">위시켓</button>
 </div>
 <div id="prof-content"></div>
 </section>
 
 <!-- ==================== PROPOSALS TAB ==================== -->
 <section id="sec-proposals" class="tab-section hidden fade-in">
-<h2 class="text-2xl font-bold mb-4">Proposal Templates</h2>
+<h2 class="text-2xl font-bold mb-4" data-i18n="secProposals">제안서 템플릿</h2>
 <div class="flex flex-wrap gap-2 mb-4">
-<span class="text-xs text-gray-500 self-center mr-1">Type:</span>
-<button onclick="filterProposals('all')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium" data-type="all">All</button>
-<button onclick="filterProposals('chatbot')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="chatbot">Chatbot</button>
-<button onclick="filterProposals('data')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="data">Data Analysis</button>
-<button onclick="filterProposals('webapp')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="webapp">Web App</button>
-<button onclick="filterProposals('automation')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="automation">Automation</button>
-<button onclick="filterProposals('consulting')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="consulting">Consulting</button>
+<span class="text-xs text-gray-500 self-center mr-1" data-i18n="filterType">유형:</span>
+<button onclick="filterProposals('all')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium" data-type="all" data-i18n="typeAll">전체</button>
+<button onclick="filterProposals('chatbot')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="chatbot" data-i18n="typeChatbot">챗봇</button>
+<button onclick="filterProposals('data')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="data" data-i18n="typeData">데이터 분석</button>
+<button onclick="filterProposals('webapp')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="webapp" data-i18n="typeWebapp">웹앱</button>
+<button onclick="filterProposals('automation')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="automation" data-i18n="typeAutomation">자동화</button>
+<button onclick="filterProposals('consulting')" class="prop-type-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-type="consulting" data-i18n="typeConsulting">컨설팅</button>
 </div>
 <div class="flex flex-wrap gap-2 mb-6">
-<span class="text-xs text-gray-500 self-center mr-1">Platform:</span>
-<button onclick="filterProposalsPlatform('all')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium" data-plat="all">All</button>
-<button onclick="filterProposalsPlatform('kmong')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="kmong">Kmong</button>
-<button onclick="filterProposalsPlatform('soomgo')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="soomgo">Soomgo</button>
+<span class="text-xs text-gray-500 self-center mr-1" data-i18n="filterPlatform">플랫폼:</span>
+<button onclick="filterProposalsPlatform('all')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-accent-600 text-white font-medium" data-plat="all" data-i18n="platAll">전체</button>
+<button onclick="filterProposalsPlatform('kmong')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="kmong">크몽</button>
+<button onclick="filterProposalsPlatform('soomgo')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="soomgo">숨고</button>
 <button onclick="filterProposalsPlatform('upwork')" class="prop-plat-btn px-3 py-1 text-xs rounded-lg bg-dark-700 text-gray-400 font-medium" data-plat="upwork">Upwork</button>
 </div>
 <div id="proposalsList"></div>
@@ -184,18 +184,18 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 
 <!-- ==================== QUICK REPLIES TAB ==================== -->
 <section id="sec-quickreplies" class="tab-section hidden fade-in">
-<h2 class="text-2xl font-bold mb-6">Quick Reply Templates</h2>
+<h2 class="text-2xl font-bold mb-6" data-i18n="secQuickReplies">빠른 답변 템플릿</h2>
 <div class="grid md:grid-cols-2 gap-4" id="quickRepliesGrid"></div>
 </section>
 
 <!-- ==================== SERVICES TAB ==================== -->
 <section id="sec-services" class="tab-section hidden fade-in">
-<h2 class="text-2xl font-bold mb-6">Services & Pricing</h2>
+<h2 class="text-2xl font-bold mb-6" data-i18n="secServices">서비스 & 가격</h2>
 <div class="mb-6 glass rounded-xl p-4">
-<h3 class="text-lg font-bold text-accent-400 mb-2">Upwork Hourly Rate</h3>
+<h3 class="text-lg font-bold text-accent-400 mb-2" data-i18n="hourlyRateTitle">Upwork 시간당 단가</h3>
 <div class="flex items-center gap-3">
 <span class="text-3xl font-black text-white">$85 - $120</span>
-<span class="text-gray-400 text-sm">/ hour (Expert positioning)</span>
+<span class="text-gray-400 text-sm" data-i18n="hourlyRateDesc">/ 시간 (전문가 포지셔닝)</span>
 </div>
 </div>
 <div id="servicesContent"></div>
@@ -208,35 +208,35 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:0.85rem;line-height:1.7
 const portfolioData = [
   {
     id: 1, icon:'&#x1F916;',
-    title_ko:'AI Customer Support Chatbot',
+    title_ko:'AI 고객 상담 챗봇',
     title_en:'E-commerce AI Customer Support Chatbot',
     tags:['ChatGPT API','LangChain','RAG','Next.js','Supabase'],
-    stats_ko:'Response Time 73% reduced | CS Cost 60% reduced',
+    stats_ko:'응답 시간 73% 단축 | CS 비용 60% 절감',
     stats_en:'Response Time 73% reduced | CS Cost 60% reduced',
-    desc_ko:`Project: E-commerce AI Customer Support Chatbot System
+    desc_ko:`프로젝트: 이커머스 AI 고객 상담 챗봇 시스템
 
-[Problem]
-Mid-size e-commerce company handling 500+ daily customer inquiries with 3 CS agents. Average response time exceeded 2 hours, no night/weekend coverage. Customer satisfaction declining and scaling team was cost-prohibitive.
+[문제점]
+중견 이커머스 기업, 일 500건 이상의 고객 문의를 CS 직원 3명이 수동 처리. 평균 응답 시간 2시간 초과, 야간/주말 대응 불가. 고객 만족도 하락, 인력 확충은 비용 부담.
 
-[Solution]
-ChatGPT API + RAG based AI customer support chatbot full-stack development
+[솔루션]
+ChatGPT API + RAG 기반 AI 고객 상담 챗봇 풀스택 개발
 
-- FAQ auto-response (order tracking, shipping, returns/exchanges)
-- RAG-based product knowledge from 10,000+ product pages
-- Auto-escalation to human agents for complex inquiries (with conversation history)
-- Admin dashboard: real-time conversation monitoring, satisfaction stats, AI tuning
+- FAQ 자동 응답 (주문 조회, 배송 추적, 반품/교환)
+- 10,000+ 상품 페이지 기반 RAG 상품 지식 학습
+- 복잡한 문의는 상담원 자동 전환 (대화 이력 포함)
+- 관리자 대시보드: 실시간 대화 모니터링, 만족도 통계, AI 튜닝
 
-[Tech Stack]
+[기술 스택]
 ChatGPT API, LangChain, RAG (pgvector), Next.js, TypeScript, Supabase, Vercel
 
-[Results]
-- Customer response time: 2 hours -> 30 seconds (73% reduction)
-- CS team workload: 60% decrease
-- 24/7/365 availability achieved
-- Customer satisfaction: 4.2 -> 4.8
-- Annual CS cost savings: ~54M KRW (~$45,000)
+[성과]
+- 고객 응답 시간: 2시간 → 30초 (73% 단축)
+- CS 팀 업무량: 60% 감소
+- 24/7/365 무중단 서비스 달성
+- 고객 만족도: 4.2 → 4.8
+- 연간 CS 비용 절감: 약 5,400만원 (~$45,000)
 
-[Timeline] 3 weeks | [Budget] 25M KRW (~$18,000)`,
+[기간] 3주 | [예산] 2,500만원 (~$18,000)`,
     desc_en:`Project: E-commerce AI Customer Support Chatbot
 
 PROBLEM:
@@ -264,36 +264,36 @@ TIMELINE: 3 weeks | BUDGET: $18,000`
   },
   {
     id:2, icon:'&#x1F4DA;',
-    title_ko:'RAG Legal Document Search AI',
+    title_ko:'RAG 법률 문서 검색 AI',
     title_en:'RAG-Powered Legal Document Search System',
     tags:['OpenAI Embeddings','pgvector','LangChain','Next.js','Supabase'],
-    stats_ko:'Search Time 85% reduced | Productivity 2x',
+    stats_ko:'검색 시간 85% 단축 | 생산성 2배 향상',
     stats_en:'Search Time 85% reduced | Productivity 2x',
-    desc_ko:`Project: Law Firm AI Document Search System
+    desc_ko:`프로젝트: 법률사무소 AI 문서 검색 시스템
 
-[Problem]
-Mid-size law firm (30+ attorneys) with 10+ years of accumulated case files, contracts, and legal documents (tens of thousands of files). Finding relevant precedents took 30-60 minutes per search. Junior attorney onboarding required 3+ months.
+[문제점]
+중견 로펌 (변호사 30명+), 10년 이상 축적된 사건 기록, 계약서, 법률 문서 수만 건. 관련 판례 검색에 건당 30~60분 소요. 신입 변호사 온보딩에 3개월 이상 필요.
 
-[Solution]
-RAG-based AI document search system full-stack development
+[솔루션]
+RAG 기반 AI 문서 검색 시스템 풀스택 개발
 
-- Document parsing pipeline: PDF, Word, HWP -> text -> chunking -> vector embedding
-- Hybrid search: semantic + keyword search for maximum accuracy
-- Natural language queries -> AI finds relevant docs & provides summary with source citations
-- Department-level RLS-based document access control
-- Admin panel: document upload, search stats, usage analytics
+- 문서 파싱 파이프라인: PDF, Word, HWP → 텍스트 → 청킹 → 벡터 임베딩
+- 하이브리드 검색: 시맨틱 + 키워드 검색으로 최대 정확도
+- 자연어 질의 → AI가 관련 문서 찾아 출처와 함께 요약 제공
+- 부서별 RLS 기반 문서 접근 권한 관리
+- 관리자 패널: 문서 업로드, 검색 통계, 사용 분석
 
-[Tech Stack]
+[기술 스택]
 OpenAI Embeddings, pgvector, LangChain, Next.js, TypeScript, Supabase, PostgreSQL
 
-[Results]
-- Document search time: 30 min -> 30 sec (85% reduction)
-- Attorney productivity: 2x improvement
-- Junior attorney onboarding: 3 months -> 1 month
-- Search accuracy: 99.2% (senior attorney verified)
-- Annual savings: ~50M KRW (~$60,000)
+[성과]
+- 문서 검색 시간: 30분 → 30초 (85% 단축)
+- 변호사 생산성: 2배 향상
+- 신입 변호사 온보딩: 3개월 → 1개월
+- 검색 정확도: 99.2% (시니어 변호사 검증)
+- 연간 절감 비용: 약 5,000만원 (~$60,000)
 
-[Timeline] 5 weeks | [Budget] 30M KRW (~$22,000)`,
+[기간] 5주 | [예산] 3,000만원 (~$22,000)`,
     desc_en:`Project: RAG-Powered Legal Document Search System
 
 PROBLEM:
@@ -322,37 +322,37 @@ TIMELINE: 5 weeks | BUDGET: $22,000`
   },
   {
     id:3, icon:'&#x1F4CA;',
-    title_ko:'AI Marketing Analytics SaaS',
+    title_ko:'AI 마케팅 분석 SaaS',
     title_en:'AI-Powered Marketing Analytics SaaS Platform',
     tags:['Next.js 14','TypeScript','Supabase','Stripe','OpenAI API'],
-    stats_ko:'Reports 100% automated | 50 paying customers in Month 1',
+    stats_ko:'리포트 100% 자동화 | 1개월 만에 유료 고객 50명',
     stats_en:'Reports fully automated | 50 paying customers in Month 1',
-    desc_ko:`Project: AI-Based Marketing Analytics SaaS Platform
+    desc_ko:`프로젝트: AI 기반 마케팅 분석 SaaS 플랫폼
 
-[Problem]
-Digital marketing agency manually compiling ad performance data from dozens of clients. 20+ hours/week on reports. Insights always delayed 24+ hours. No anomaly detection.
+[문제점]
+디지털 마케팅 에이전시, 수십 개 고객사의 광고 성과 데이터를 수동 취합. 주당 20시간 이상 리포트 작성. 인사이트 항상 24시간 이상 지연. 이상 징후 감지 불가.
 
-[Solution]
-AI-based marketing analytics SaaS full-stack development
+[솔루션]
+AI 기반 마케팅 분석 SaaS 풀스택 개발
 
-- Google Ads, Meta Ads, Naver Search Ads API auto-collection
-- Real-time dashboard: Revenue, ROAS, CPA, CVR, CTR key metrics
-- AI auto-analysis reports: daily/weekly/monthly + key insights summary
-- Anomaly detection alerts: budget overrun, performance changes
-- Multi-tenant architecture + Stripe subscription billing
-- White-label option for agency clients
+- Google Ads, Meta Ads, 네이버 검색광고 API 자동 수집
+- 실시간 대시보드: 매출, ROAS, CPA, CVR, CTR 핵심 지표
+- AI 자동 분석 리포트: 일간/주간/월간 + 핵심 인사이트 요약
+- 이상 징후 알림: 예산 초과, 성과 급변 감지
+- 멀티 테넌트 아키텍처 + Stripe 구독 결제
+- 에이전시 고객용 화이트라벨 옵션
 
-[Tech Stack]
+[기술 스택]
 Next.js 14, TypeScript, Supabase, Stripe, OpenAI API, Vercel, PostgreSQL
 
-[Results]
-- Report generation: 20 hrs/week -> 0 hrs (fully automated)
-- Anomaly detection saved 30% in wasted ad spend
-- 50 paying subscribers within first month
-- MRR: 5M KRW ($3,500) achieved in month 1
-- 99.9% uptime
+[성과]
+- 리포트 생성: 주당 20시간 → 0시간 (완전 자동화)
+- 이상 징후 감지로 광고비 낭비 30% 절감
+- 첫 달 유료 구독자 50명 확보
+- MRR: 500만원 ($3,500) 첫 달 달성
+- 99.9% 가동률
 
-[Timeline] 6 weeks (MVP 2 weeks) | [Budget] 50M KRW (~$37,000)`,
+[기간] 6주 (MVP 2주) | [예산] 5,000만원 (~$37,000)`,
     desc_en:`Project: AI-Powered Marketing Analytics SaaS Platform
 
 PROBLEM:
@@ -382,38 +382,38 @@ TIMELINE: 6 weeks (MVP in 2 weeks) | BUDGET: $37,000`
   },
   {
     id:4, icon:'&#x26A1;',
-    title_ko:'Order Processing Full Automation',
+    title_ko:'주문 처리 완전 자동화',
     title_en:'End-to-End Order Processing Automation',
     tags:['n8n','Python','Supabase','KakaoTalk API','Next.js'],
-    stats_ko:'4min -> 10sec per order | 300M KRW/month savings',
+    stats_ko:'건당 4분 → 10초 | 월 300만원 인건비 절감',
     stats_en:'4min -> 10sec per order | $2,200/month savings',
-    desc_ko:`Project: E-commerce Order Processing Full Automation System
+    desc_ko:`프로젝트: 이커머스 주문 처리 완전 자동화 시스템
 
-[Problem]
-Online shopping mall processing 300+ daily orders with 2 staff members manually. Order confirmation -> inventory check -> invoice -> customer notification -> reconciliation. 4 min per order, 20+ hours/day. 5% error rate.
+[문제점]
+온라인 쇼핑몰, 일 300건 이상의 주문을 직원 2명이 수동 처리. 주문 확인 → 재고 확인 → 송장 발행 → 고객 알림 → 정산. 건당 4분, 하루 20시간 이상 소요. 오류율 5%.
 
-[Solution]
-AI + Workflow automation system
+[솔루션]
+AI + 워크플로우 자동화 시스템
 
-- Real-time order detection (API webhook based)
-- Auto inventory check + low-stock reorder alerts
-- Carrier API integration for auto shipping labels
-- KakaoTalk notification-based customer auto-alerts (order/shipping/delivery)
-- Auto financial reconciliation + daily/weekly reports
-- AI-based fraud order detection
-- Next.js admin monitoring dashboard
+- 실시간 주문 감지 (API 웹훅 기반)
+- 자동 재고 확인 + 부족 시 재주문 알림
+- 택배사 API 연동 자동 운송장 생성
+- 카카오톡 알림톡 기반 고객 자동 알림 (주문/발송/배달)
+- 자동 매출 정산 + 일간/주간 리포트
+- AI 기반 사기 주문 탐지
+- Next.js 관리자 모니터링 대시보드
 
-[Tech Stack]
-n8n, Python, Supabase, KakaoTalk Notification API, Next.js, PostgreSQL
+[기술 스택]
+n8n, Python, Supabase, 카카오톡 알림톡 API, Next.js, PostgreSQL
 
-[Results]
-- Order processing: 4 min -> 10 seconds (fully automated)
-- Staff: 2 full-time -> 0.5 (monitoring only)
-- Monthly labor savings: 3M KRW ($2,200)
-- Error rate: 5% -> 0.1%
-- 12 fraudulent orders caught in first month
+[성과]
+- 주문 처리: 건당 4분 → 10초 (완전 자동화)
+- 인력: 정규직 2명 → 0.5명 (모니터링만)
+- 월 인건비 절감: 300만원 ($2,200)
+- 오류율: 5% → 0.1%
+- 첫 달 사기 주문 12건 적발
 
-[Timeline] 3 weeks | [Budget] 15M KRW (~$11,000)`,
+[기간] 3주 | [예산] 1,500만원 (~$11,000)`,
     desc_en:`Project: End-to-End E-commerce Order Processing Automation
 
 PROBLEM:
@@ -444,37 +444,37 @@ TIMELINE: 3 weeks | BUDGET: $11,000`
   },
   {
     id:5, icon:'&#x1F3E0;',
-    title_ko:'AI Multi-Agent Real Estate Platform',
+    title_ko:'AI 멀티에이전트 부동산 분석 플랫폼',
     title_en:'AI Multi-Agent Real Estate Analysis Platform',
     tags:['Claude API','LangChain','Multi-Agent','Next.js','Supabase','Python'],
-    stats_ko:'Analysis: 2hrs -> 5min | 3 investment firms adopted',
+    stats_ko:'분석 시간: 2시간 → 5분 | 투자사 3곳 도입',
     stats_en:'Analysis: 2hrs -> 5min | Adopted by 3 firms',
-    desc_ko:`Project: AI Multi-Agent Real Estate Analysis Platform
+    desc_ko:`프로젝트: AI 멀티에이전트 부동산 분석 플랫폼
 
-[Problem]
-Real estate investors manually reviewing hundreds of listings, calculating yields, comparing prices, analyzing locations. 2 hours per property, max 10 per day. Inconsistent subjective analysis.
+[문제점]
+부동산 투자자들이 수백 개 매물을 수동 검토, 수익률 계산, 가격 비교, 입지 분석 수행. 매물당 2시간 소요, 하루 최대 10건 처리. 주관적이고 일관성 없는 분석.
 
-[Solution]
-Claude API based multi-agent AI system design & development
+[솔루션]
+Claude API 기반 멀티에이전트 AI 시스템 설계 및 개발
 
-- Data Collection Agent: Auto-scraping from real estate platforms & normalization
-- Yield Analysis Agent: Rental yield, capital gains, price trend prediction
-- Location Analysis Agent: Transit (station proximity), schools, commercial zones, demographics
-- NLP Interface: "Find properties near Gangnam Station within 5 min, yield above 5%"
-- Comparison Dashboard: Side-by-side analysis + AI summaries
-- New listing alerts: Instant notification when criteria match
+- 데이터 수집 에이전트: 부동산 플랫폼 자동 크롤링 및 정규화
+- 수익률 분석 에이전트: 임대 수익률, 시세 차익, 가격 추이 예측
+- 입지 분석 에이전트: 교통(역세권), 학군, 상권, 인구 통계
+- 자연어 인터페이스: "강남역 도보 5분 이내, 수익률 5% 이상 매물 찾아줘"
+- 비교 대시보드: 나란히 비교 분석 + AI 요약
+- 신규 매물 알림: 조건 일치 시 즉시 알림
 
-[Tech Stack]
+[기술 스택]
 Claude API, LangChain, Multi-Agent Orchestration, Next.js, TypeScript, Supabase, Python, Vercel
 
-[Results]
-- Property analysis: 2 hours -> 5 minutes (AI automated)
-- Daily capacity: 10 properties -> 500 properties
-- Investment decision speed: 3x faster
-- User satisfaction: 4.9/5.0
-- Adopted by 3 investment firms
+[성과]
+- 매물 분석: 2시간 → 5분 (AI 자동화)
+- 일일 처리량: 10건 → 500건
+- 투자 의사결정 속도: 3배 향상
+- 사용자 만족도: 4.9/5.0
+- 투자사 3곳 도입
 
-[Timeline] 4 weeks | [Budget] 20M KRW (~$15,000)`,
+[기간] 4주 | [예산] 2,000만원 (~$15,000)`,
     desc_en:`Project: AI Multi-Agent Real Estate Analysis Platform
 
 PROBLEM:
@@ -508,8 +508,9 @@ const profilesData = {
   kmong: {
     title:'Kmong (kmong.com)',
     checklist:['Upload professional profile photo','Register expert introduction','Register service 1: AI Chatbot','Register service 2: Data Analysis','Register service 3: Automation','Set package pricing','Add portfolio 5 items','Set response time to "within 1 hour"'],
+    checklist_ko:['전문 프로필 사진 업로드','전문가 소개 등록','서비스 1 등록: AI 챗봇','서비스 2 등록: 데이터 분석','서비스 3 등록: 자동화','패키지 가격 설정','포트폴리오 5건 추가','응답 시간 "1시간 이내" 설정'],
     sections:[
-      {title:'Expert Introduction',content:`AI Developer | Chatbot, Automation, SaaS Full-Stack Development
+      {title:'Expert Introduction',title_ko:'전문가 소개',content:`AI Developer | Chatbot, Automation, SaaS Full-Stack Development
 
 "I don't just talk. I prove with results."
 
@@ -539,8 +540,38 @@ Project Highlights:
 - SaaS Dashboard -> MVP in 2 weeks, 50 paying customers in month 1
 
 Free 30-min video consultation available.
-Message me and I'll respond within 24 hours.`},
-      {title:'Service 1: AI Chatbot Development',content:`ChatGPT/Claude AI Chatbot Custom Development | Customer Support, Business AI Specialist
+Message me and I'll respond within 24 hours.`,content_ko:`AI 개발자 | 챗봇, 자동화, SaaS 풀스택 개발
+
+"말만 하지 않습니다. 결과로 증명합니다."
+
+안녕하세요, AI 솔루션 전문 개발자입니다.
+
+ChatGPT, Claude 등 최신 AI 모델을 활용한 챗봇 개발부터, 업무 자동화 시스템, SaaS 웹 플랫폼까지 -- 기획, 개발, 배포, 운영을 원스톱으로 책임지는 풀스택 AI 엔지니어입니다.
+
+왜 저를 선택해야 할까요?
+
+- AI + 풀스택 동시 가능 → 별도 팀 불필요, 커뮤니케이션 비용 제로
+- 98% 납기 준수율 → 약속은 반드시 지킵니다
+- 1개월 무료 유지보수 → 납품 후 안정적 운영 보장
+- 소스코드 100% 인수인계 → 완전한 소유권 이전, 종속 없음
+- 마일스톤 기반 결제 → 단계별 검증 후 결제, 리스크 제로
+
+기술 스택:
+AI/LLM: ChatGPT API, Claude API, LangChain, RAG, Embeddings, AI Agent
+프론트엔드: Next.js, React, TypeScript, Tailwind CSS
+백엔드: Node.js, Python, Supabase, PostgreSQL
+인프라: Vercel, AWS, Docker
+자동화: n8n, Make, Zapier, Python 스크립트
+
+주요 실적:
+- AI 고객 상담 챗봇 → 응답 속도 73% 향상, CS 비용 60% 절감
+- RAG 문서 검색 AI → 검색 시간 85% 단축
+- AI 자동화 시스템 → 주당 40시간 수작업 → 2시간
+- SaaS 대시보드 → 2주 만에 MVP, 첫 달 유료 고객 50명
+
+무료 30분 화상 상담 가능합니다.
+메시지 주시면 24시간 이내 응답 드리겠습니다.`},
+      {title:'Service 1: AI Chatbot Development',title_ko:'서비스 1: AI 챗봇 개발',content:`ChatGPT/Claude AI Chatbot Custom Development | Customer Support, Business AI Specialist
 
 Business-tailored AI chatbot, custom-built for you.
 
@@ -559,8 +590,27 @@ Services:
 - RAG-based Internal Document Search AI (PDF upload -> AI answers)
 - Custom AI Agents (automated tasks: reservations, analysis, reports)
 - AI Assistant Web Interface (Chat UI + Admin Dashboard)
-- Existing System AI Integration (Slack, KakaoTalk, website widgets)`},
-      {title:'Service 2: AI Data Analysis & Visualization',content:`AI Data Analysis & Visualization Dashboard | Business Insights Automation
+- Existing System AI Integration (Slack, KakaoTalk, website widgets)`,content_ko:`ChatGPT/Claude AI 챗봇 맞춤 개발 | 고객 상담, 비즈니스 AI 전문
+
+비즈니스에 딱 맞는 AI 챗봇, 맞춤 제작해 드립니다.
+
+"AI 챗봇을 도입하고 싶은데 어디서부터 시작해야 할지 모르겠다?"
+→ 기획, 개발, 배포, 운영까지 원스톱으로 해결해 드립니다.
+
+이런 분께 추천합니다:
+- 고객 상담을 자동화하고 싶은 이커머스/서비스 운영자
+- AI 문서/매뉴얼 검색이 필요한 기업 팀
+- 자체 서비스에 맞춤 AI 어시스턴트를 넣고 싶은 스타트업
+- 현재 챗봇 성능에 불만족하시는 분
+- ChatGPT/Claude API로 서비스를 만들고 싶은 분
+
+제공 서비스:
+- AI 고객 상담 챗봇 (FAQ 자동 응답, 주문/배송 추적)
+- RAG 기반 사내 문서 검색 AI (PDF 업로드 → AI가 답변)
+- 커스텀 AI 에이전트 (자동화 업무: 예약, 분석, 리포트)
+- AI 어시스턴트 웹 인터페이스 (채팅 UI + 관리자 대시보드)
+- 기존 시스템 AI 연동 (Slack, 카카오톡, 웹사이트 위젯)`},
+      {title:'Service 2: AI Data Analysis & Visualization',title_ko:'서비스 2: AI 데이터 분석 & 시각화',content:`AI Data Analysis & Visualization Dashboard | Business Insights Automation
 
 Not just viewing data -- AI finds the insights for you.
 
@@ -572,8 +622,20 @@ Services:
 - Real-time Dashboard (revenue, KPI, marketing metrics)
 - Data Pipeline (auto-collection -> cleaning -> storage -> visualization)
 - Auto Report Generation (daily/weekly/monthly auto-reports)
-- Predictive Analytics (revenue forecasting, churn prediction, demand forecasting)`},
-      {title:'Service 3: AI Automation System',content:`AI Business Automation / RPA System | Guaranteed 90% Reduction in Repetitive Work
+- Predictive Analytics (revenue forecasting, churn prediction, demand forecasting)`,content_ko:`AI 데이터 분석 & 시각화 대시보드 | 비즈니스 인사이트 자동화
+
+데이터를 보는 게 아닙니다 -- AI가 인사이트를 찾아줍니다.
+
+아직도 엑셀 파일 수십 개 열어서 보고서 쓰고 계신가요?
+→ AI 기반 자동 분석 + 실시간 대시보드로 의사결정 속도 10배 향상.
+
+제공 서비스:
+- AI 자동 데이터 분석 (자연어 질의 → AI 결과)
+- 실시간 대시보드 (매출, KPI, 마케팅 지표)
+- 데이터 파이프라인 (자동 수집 → 정제 → 저장 → 시각화)
+- 자동 리포트 생성 (일간/주간/월간 자동 보고서)
+- 예측 분석 (매출 예측, 이탈 예측, 수요 예측)`},
+      {title:'Service 3: AI Automation System',title_ko:'서비스 3: AI 자동화 시스템',content:`AI Business Automation / RPA System | Guaranteed 90% Reduction in Repetitive Work
 
 Stop wasting time on repetitive tasks. Let AI handle it.
 
@@ -585,14 +647,27 @@ Automation Areas:
 - Email/Message Auto-Classification & Response (AI-based classification + auto-reply)
 - Document Auto-Generation (contracts, quotes, reports)
 - Workflow Automation (approval processes, notifications, data sync)
-- AI-based Decision Automation (rule-based + AI judgment hybrid)`}
+- AI-based Decision Automation (rule-based + AI judgment hybrid)`,content_ko:`AI 업무 자동화 / RPA 시스템 | 반복 업무 90% 감소 보장
+
+반복 작업에 시간 낭비하지 마세요. AI가 대신합니다.
+
+매일 같은 작업을 반복하고 계신가요?
+→ AI 자동화로 주당 40시간 수작업을 2시간으로 줄여드립니다.
+
+자동화 영역:
+- 데이터 수집 & 정리 (웹 스크래핑, API 연동, 엑셀 자동 처리)
+- 이메일/메시지 자동 분류 & 응답 (AI 기반 분류 + 자동 회신)
+- 문서 자동 생성 (계약서, 견적서, 보고서)
+- 워크플로우 자동화 (승인 프로세스, 알림, 데이터 동기화)
+- AI 기반 의사결정 자동화 (규칙 기반 + AI 판단 하이브리드)`}
     ]
   },
   soomgo: {
     title:'Soomgo (soomgo.com)',
     checklist:['Register expert profile','Set service categories (3 types)','Upload portfolio 5 items','Set availability hours','Enable notification alerts','Set response within 30 minutes'],
+    checklist_ko:['전문가 프로필 등록','서비스 카테고리 설정 (3종)','포트폴리오 5건 업로드','가능 시간 설정','알림 설정 활성화','30분 이내 응답 설정'],
     sections:[
-      {title:'Expert Introduction',content:`AI Developer | Chatbot, Automation, SaaS, Data Analysis
+      {title:'Expert Introduction',title_ko:'전문가 소개',content:`AI Developer | Chatbot, Automation, SaaS, Data Analysis
 
 Hello, I am an AI solutions specialist full-stack developer.
 
@@ -628,39 +703,96 @@ Service Features:
 - 100% refund guarantee if first milestone unsatisfactory
 
 Available: Weekdays 09:00~21:00 (weekends negotiable)
-Response: Within 30 minutes`},
-      {title:'Category 1: AI Chatbot/Agent Development',content:`Service: AI Chatbot/Agent Custom Development
+Response: Within 30 minutes`,content_ko:`AI 개발자 | 챗봇, 자동화, SaaS, 데이터 분석
+
+안녕하세요, AI 솔루션 전문 풀스택 개발자입니다.
+
+ChatGPT, Claude 등 최신 AI 모델을 활용한 챗봇 개발부터, 업무 자동화 시스템, SaaS 웹 플랫폼 개발까지 -- 기획부터 배포, 운영까지 원스톱으로 처리합니다.
+
+경력: AI/풀스택 개발 7년+
+완료 프로젝트: 100건+
+평균 납기 준수율: 98%
+재주문율: 65%
+
+핵심 역량:
+
+1. AI 챗봇 & 에이전트 개발
+   - ChatGPT, Claude API 연동 맞춤형 챗봇
+   - RAG 기반 지능형 문서 검색 AI
+   - 멀티에이전트 시스템 설계
+
+2. AI 업무 자동화
+   - 반복 업무 자동화 (데이터 입력, 보고서, 이메일)
+   - 워크플로우 자동화 (n8n, Make, 커스텀)
+   - AI 기반 의사결정 지원 시스템
+
+3. 웹/앱 풀스택 개발
+   - Next.js + Supabase SaaS 플랫폼 개발
+   - 관리자 대시보드 & 데이터 시각화
+   - 결제 연동 (토스페이먼츠, Stripe)
+
+서비스 특징:
+- 무료 30분 기술 상담
+- 마일스톤 기반 결제 (리스크 최소화)
+- 소스코드 100% 인수인계
+- 1개월 무료 유지보수 포함
+- 첫 마일스톤 불만족 시 100% 환불 보장
+
+가능 시간: 평일 09:00~21:00 (주말 협의 가능)
+응답: 30분 이내`},
+      {title:'Category 1: AI Chatbot/Agent Development',title_ko:'카테고리 1: AI 챗봇/에이전트 개발',content:`Service: AI Chatbot/Agent Custom Development
 
 Custom chatbots using ChatGPT, Claude and latest AI.
 Customer support automation, internal document search AI, business support agents -- implementing AI solutions your business needs.
 
 Price Range: 500K ~ 3M KRW
 Timeline: 1~4 weeks
-Includes: Planning, development, deployment, source code, 1 month maintenance`},
-      {title:'Category 2: AI Automation System',content:`Service: AI Automation / RPA System Build
+Includes: Planning, development, deployment, source code, 1 month maintenance`,content_ko:`서비스: AI 챗봇/에이전트 맞춤 개발
+
+ChatGPT, Claude 등 최신 AI를 활용한 맞춤형 챗봇.
+고객 상담 자동화, 사내 문서 검색 AI, 업무 지원 에이전트 -- 비즈니스에 필요한 AI 솔루션을 구현합니다.
+
+가격대: 50만원 ~ 300만원
+기간: 1~4주
+포함: 기획, 개발, 배포, 소스코드, 1개월 유지보수`},
+      {title:'Category 2: AI Automation System',title_ko:'카테고리 2: AI 자동화 시스템',content:`Service: AI Automation / RPA System Build
 
 Replace repetitive manual work with AI automation.
 Data entry, report writing, email handling, document generation -- reduce 40 hours/week manual work to 2 hours.
 
 Price Range: 800K ~ 5M KRW
 Timeline: 1~6 weeks
-Includes: Process analysis, automation design, development, monitoring dashboard`},
-      {title:'Category 3: Web/App SaaS Full-Stack',content:`Service: Next.js + Supabase SaaS/WebApp Full-Stack Development
+Includes: Process analysis, automation design, development, monitoring dashboard`,content_ko:`서비스: AI 자동화 / RPA 시스템 구축
+
+반복적인 수작업을 AI 자동화로 대체하세요.
+데이터 입력, 보고서 작성, 이메일 처리, 문서 생성 -- 주당 40시간 수작업을 2시간으로 줄여드립니다.
+
+가격대: 80만원 ~ 500만원
+기간: 1~6주
+포함: 프로세스 분석, 자동화 설계, 개발, 모니터링 대시보드`},
+      {title:'Category 3: Web/App SaaS Full-Stack',title_ko:'카테고리 3: 웹/앱 SaaS 풀스택',content:`Service: Next.js + Supabase SaaS/WebApp Full-Stack Development
 
 Full-stack development of SaaS platforms, admin dashboards, web applications based on Next.js + Supabase. AI feature integration available.
 
 Price Range: 1M ~ 8M KRW
 Timeline: 2~8 weeks
-Includes: UI/UX design, frontend, backend, payment integration, deployment`}
+Includes: UI/UX design, frontend, backend, payment integration, deployment`,content_ko:`서비스: Next.js + Supabase SaaS/웹앱 풀스택 개발
+
+Next.js + Supabase 기반 SaaS 플랫폼, 관리자 대시보드, 웹 애플리케이션 풀스택 개발. AI 기능 통합 가능.
+
+가격대: 100만원 ~ 800만원
+기간: 2~8주
+포함: UI/UX 디자인, 프론트엔드, 백엔드, 결제 연동, 배포`}
     ]
   },
   upwork: {
     title:'Upwork (upwork.com)',
     checklist:['Set "Available Now" badge to active','Set hourly rate: $85-$120','Upload professional profile photo','Add all 15 skill tags','Upload 5 portfolio projects with screenshots','Enable email notifications','Purchase monthly Connects package ($50)','Set up RSS alerts for target keywords'],
+    checklist_ko:['"Available Now" 배지 활성화','시간당 단가 설정: $85-$120','전문 프로필 사진 업로드','스킬 태그 15개 전체 추가','포트폴리오 5건 스크린샷 포함 업로드','이메일 알림 활성화','월간 Connects 패키지 구매 ($50)','타겟 키워드 RSS 알림 설정'],
     sections:[
-      {title:'Profile Title',content:`Senior AI Engineer & Full-Stack Developer | AI Agents, LLM Integration, RAG Systems | Next.js + Supabase`},
-      {title:'Hourly Rate',content:`$85 - $120/hr`},
-      {title:'Profile Overview',content:`I help businesses turn complex AI ideas into production-ready systems that deliver measurable ROI.
+      {title:'Profile Title',title_ko:'프로필 타이틀',content:`Senior AI Engineer & Full-Stack Developer | AI Agents, LLM Integration, RAG Systems | Next.js + Supabase`,content_ko:`시니어 AI 엔지니어 & 풀스택 개발자 | AI 에이전트, LLM 통합, RAG 시스템 | Next.js + Supabase`},
+      {title:'Hourly Rate',title_ko:'시간당 단가',content:`$85 - $120/hr`,content_ko:`$85 - $120/시간`},
+      {title:'Profile Overview',title_ko:'프로필 개요',content:`I help businesses turn complex AI ideas into production-ready systems that deliver measurable ROI.
 
 Over the past 7+ years, I've built AI-powered solutions that have saved companies thousands of hours and millions in operational costs. My recent work includes an AI customer support chatbot that reduced response times by 73% and a RAG-based document search system that cut research time by 85%.
 
@@ -697,8 +829,45 @@ RESULTS I'VE DELIVERED:
 - AI marketing analytics SaaS -> 50 paying customers within first month
 - Automated order processing -> 40 hours/week -> 2 hours/week
 
-Send me a message for a free 15-minute technical consultation. Immediate availability.`},
-      {title:'Skill Tags (15)',content:`1. Artificial Intelligence
+Send me a message for a free 15-minute technical consultation. Immediate availability.`,content_ko:`복잡한 AI 아이디어를 측정 가능한 ROI를 제공하는 프로덕션 시스템으로 전환해 드립니다.
+
+7년 이상 AI 기반 솔루션을 구축하여 기업들의 수천 시간과 수백만 원의 운영 비용을 절감했습니다. 최근 작업으로는 응답 시간을 73% 단축한 AI 고객 상담 챗봇과 검색 시간을 85% 줄인 RAG 기반 문서 검색 시스템이 있습니다.
+
+구축 분야:
+
+→ AI 에이전트 & 챗봇
+  ChatGPT, Claude, LangChain을 활용한 맞춤형 대화형 AI. 간단한 FAQ 봇부터 복잡한 비즈니스 워크플로우를 자율 처리하는 멀티에이전트 시스템까지.
+
+→ RAG 시스템 & 지식 베이스
+  벡터 데이터베이스(pgvector, Pinecone) 기반 엔터프라이즈급 문서 검색. 자연어로 질문하면 AI가 문서에서 즉시 답변을 찾아줍니다.
+
+→ AI 기반 SaaS & 웹 애플리케이션
+  Next.js, TypeScript, Supabase로 풀스택 개발. 프론트엔드, 백엔드, 인증, 결제, 배포까지 프로덕션 레디 제품 구축.
+
+→ AI 워크플로우 자동화
+  주당 40시간의 수작업을 지능형 자동화로 대체. 데이터 파이프라인, 리포트 생성, 이메일 처리, 의사결정 지원 시스템.
+
+기술 스택:
+AI/LLM: ChatGPT API, Claude API, LangChain, RAG, Embeddings, AI Agents, Function Calling
+프론트엔드: Next.js 14+, React, TypeScript, Tailwind CSS
+백엔드: Node.js, Python, Supabase, PostgreSQL, pgvector
+인프라: Vercel, AWS, Docker
+자동화: n8n, Make, 커스텀 Python 스크립트
+
+선택 이유:
+- AI 네이티브 개발 -- 기존 개발 대비 2~3배 빠름
+- 풀스택 AI 엔지니어 -- 별도 전문가 고용 불필요
+- 48시간 내 프로토타입 -- 계약 전 작동하는 PoC 제공
+- 마일스톤 기반 결제 -- 만족할 때만 결제
+
+주요 성과:
+- AI 고객 상담 봇 → 응답 시간 73% 단축, CS 비용 60% 절감
+- RAG 문서 검색 시스템 → 문서 검색 시간 85% 단축
+- AI 마케팅 분석 SaaS → 첫 달 유료 고객 50명
+- 주문 처리 자동화 → 주당 40시간 → 2시간
+
+무료 15분 기술 상담을 위해 메시지 보내주세요. 즉시 시작 가능합니다.`},
+      {title:'Skill Tags (15)',title_ko:'스킬 태그 (15개)',content:`1. Artificial Intelligence
 2. Machine Learning
 3. LLM (Large Language Models)
 4. GPT API / OpenAI API
@@ -712,14 +881,29 @@ Send me a message for a free 15-minute technical consultation. Immediate availab
 12. Supabase
 13. PostgreSQL
 14. Python
-15. API Development`}
+15. API Development`,content_ko:`1. 인공지능 (Artificial Intelligence)
+2. 머신러닝 (Machine Learning)
+3. LLM (대규모 언어 모델)
+4. GPT API / OpenAI API
+5. Claude API / Anthropic
+6. LangChain
+7. RAG (검색 증강 생성)
+8. TypeScript
+9. Next.js
+10. React
+11. Node.js
+12. Supabase
+13. PostgreSQL
+14. Python
+15. API 개발`}
     ]
   },
   wishket: {
     title:'Wishket (wishket.com)',
     checklist:['Register developer/team profile','Add technology stack details','Upload 5 project histories','Set bidding alerts for target keywords','Prepare bid templates','Set available for immediate start'],
+    checklist_ko:['개발자/팀 프로필 등록','기술 스택 상세 추가','프로젝트 이력 5건 업로드','타겟 키워드 입찰 알림 설정','입찰 템플릿 준비','즉시 시작 가능 설정'],
     sections:[
-      {title:'Developer/Team Introduction',content:`AI Solutions Specialist Full-Stack Development Team
+      {title:'Developer/Team Introduction',title_ko:'개발자/팀 소개',content:`AI Solutions Specialist Full-Stack Development Team
 
 Hello, we are an AI + Full-Stack specialist development team.
 
@@ -766,8 +950,55 @@ Contract Terms:
 - 100% source code handover
 - 1 month free maintenance included
 - NDA (confidentiality agreement) available
-- Tax invoice issuable`},
-      {title:'Technology Stack Detail',content:`AI / Machine Learning:
+- Tax invoice issuable`,content_ko:`AI 솔루션 전문 풀스택 개발팀
+
+안녕하세요, AI + 풀스택 전문 개발팀입니다.
+
+최신 AI 기술(ChatGPT, Claude)과 Next.js, Supabase 기반 풀스택 개발 역량을 결합하여 기술로 비즈니스 문제를 해결합니다.
+
+단순 코딩이 아닌 -- 비즈니스 임팩트를 만드는 개발을 추구합니다.
+
+팀 소개:
+팀 구성: AI 엔지니어 1명 + 풀스택 개발자 1명 + UI/UX 디자이너 (외부 협업)
+총 경력: AI/풀스택 개발 7년+
+완료 프로젝트: 100건+
+평균 납기 준수율: 98%
+재주문율: 65%
+
+핵심 강점:
+
+1. AI + 풀스택 원스톱 개발
+   → AI 전문가와 풀스택 개발자를 따로 찾을 필요 없음
+   → 한 팀이 일관된 아키텍처와 코드 품질 보장
+
+2. 빠른 프로토타입 → 안정적 프로덕션
+   → 2주 이내 작동하는 프로토타입
+   → 반복 개선으로 프로덕션 수준까지
+
+3. 비즈니스 임팩트 중심 개발
+   → 모든 프로젝트가 구체적인 비즈니스 지표 목표: 비용 절감, 효율 향상, 매출 성장
+
+4. 투명한 커뮤니케이션
+   → 주 2회 진행 보고
+   → 마일스톤별 데모 및 피드백 수집
+   → Slack/카카오톡/이메일 실시간 소통
+
+서비스 영역:
+- AI 챗봇 & 에이전트 개발 (ChatGPT, Claude API 연동)
+- RAG 기반 사내 문서 검색 AI 시스템
+- AI 자동화 & RPA 시스템 구축
+- SaaS 플랫폼 풀스택 개발 (Next.js + Supabase)
+- AI 데이터 분석 & 시각화 대시보드
+- AI MVP 빠른 개발 (아이디어 → 2주 내 프로토타입)
+- 기존 시스템 AI 기능 통합
+
+계약 조건:
+- 마일스톤 기반 단계별 결제
+- 소스코드 100% 인수인계
+- 1개월 무료 유지보수 포함
+- NDA (비밀유지계약) 가능
+- 세금계산서 발행 가능`},
+      {title:'Technology Stack Detail',title_ko:'기술 스택 상세',content:`AI / Machine Learning:
 - ChatGPT API (GPT-4/4o): Conversational AI, function calling, streaming, Assistants API
 - Claude API (Claude 4): Long context, structured output, multimodal
 - LangChain: Chain composition, agents, memory, tool integration
@@ -803,13 +1034,49 @@ Payment & Integration:
 - Toss Payments: Domestic payment, recurring billing
 - Stripe: Global payments, subscriptions, invoices
 - KakaoTalk API: Notification, friend messages, channel messages
-- Slack API: Bot development, webhooks, workflows`}
+- Slack API: Bot development, webhooks, workflows`,content_ko:`AI / 머신러닝:
+- ChatGPT API (GPT-4/4o): 대화형 AI, 함수 호출, 스트리밍, Assistants API
+- Claude API (Claude 4): 긴 컨텍스트, 구조화된 출력, 멀티모달
+- LangChain: 체인 구성, 에이전트, 메모리, 도구 통합
+- RAG: 문서 임베딩, 벡터 검색, 청킹 전략
+- Embeddings: 텍스트 임베딩, 시맨틱 검색, 유사도 분석
+- AI Agent / Multi-Agent: 자율 에이전트 설계, 멀티에이전트 오케스트레이션
+- 프롬프트 엔지니어링: 시스템 프롬프트 설계, few-shot, chain-of-thought
+
+프론트엔드:
+- Next.js 14+ (App Router): SSR, SSG, ISR, 서버 컴포넌트, 미들웨어
+- React 18+: Hooks, Context, Suspense, 상태 관리
+- TypeScript: 엄격한 타입, 제네릭, 유틸리티 타입
+- Tailwind CSS: 반응형 디자인, 커스텀 디자인 시스템
+
+백엔드:
+- Node.js: Express, Fastify, API 설계, 미들웨어
+- Python: FastAPI, 데이터 처리, 자동화 스크립트
+- Supabase: Auth, Database, Storage, Realtime, Edge Functions
+- PostgreSQL: 쿼리 최적화, pgvector, RLS, 마이그레이션
+
+인프라 & DevOps:
+- Vercel: 배포, 도메인, 환경 변수, Edge Functions
+- AWS (EC2, S3, Lambda): 서버 운영, 파일 저장, 서버리스
+- Docker: 컨테이너화, Docker Compose
+- GitHub Actions: CI/CD 파이프라인, 자동 테스트/배포
+
+자동화:
+- n8n: 워크플로우 자동화, API 연동, 스케줄링
+- Make (Integromat): 비즈니스 프로세스 자동화
+- Python 자동화: 웹 스크래핑, 데이터 처리, API 자동화
+
+결제 & 연동:
+- 토스페이먼츠: 국내 결제, 정기 결제
+- Stripe: 글로벌 결제, 구독, 인보이스
+- 카카오톡 API: 알림톡, 친구 메시지, 채널 메시지
+- Slack API: 봇 개발, 웹훅, 워크플로우`}
     ]
   }
 };
 
 const proposalsData = [
-  {type:'chatbot',platforms:['kmong','soomgo'],title:'AI Chatbot - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+  {type:'chatbot',platforms:['kmong','soomgo'],title:'AI Chatbot - Korean (Kmong/Soomgo)',title_ko:'AI 챗봇 - 한국어 (크몽/숨고)',content:`[Client Name] nim, annyeonghaseyo.
 
 Requested [AI Chatbot/Agent Project] has been thoroughly reviewed.
 
@@ -832,8 +1099,31 @@ Timeline: 1-4 weeks depending on scope
 Packages: Basic 500K / Standard 1.2M / Premium 3M KRW
 
 Free 30-min video consultation available.
-[Name]`},
-  {type:'chatbot',platforms:['upwork'],title:'AI Chatbot - English (Upwork)',content:`Hi [Client Name],
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요.
+
+요청하신 [AI 챗봇/에이전트 프로젝트] 꼼꼼히 검토했습니다.
+
+프로젝트 이해:
+1. [핵심 요구사항 1 - 예: "고객 문의 24/7 AI 챗봇"]
+2. [핵심 요구사항 2 - 예: "기존 상품 데이터 학습하여 정확한 추천"]
+3. [핵심 요구사항 3 - 예: "복잡한 문의는 상담원 자동 연결"]
+
+기술적 접근:
+1. LLM 기반 자연어 이해 - ChatGPT/Claude API로 정확한 의도 파악
+2. RAG 지식 학습 - 고객 데이터를 벡터 DB에 임베딩하여 출처 포함 정확한 답변
+3. 워크플로우 자동화 - 주문 조회, 배송 추적 등 API 연동
+4. 관리자 대시보드 - 실시간 대화 모니터링 & 통계
+
+유사 프로젝트 경험:
+- 이커머스 AI 챗봇: 응답 73% 빨라짐, CS 비용 60% 절감
+- 법률 RAG 문서 검색: 85% 시간 단축, 생산성 2배 향상
+
+기간: 범위에 따라 1~4주
+패키지: 베이직 50만원 / 스탠다드 120만원 / 프리미엄 300만원
+
+무료 30분 화상 상담 가능합니다.
+[이름]`},
+  {type:'chatbot',platforms:['upwork'],title:'AI Chatbot - English (Upwork)',title_ko:'AI 챗봇 - 영문 (Upwork)',content:`Hi [Client Name],
 
 I read your project description carefully -- you need [1-line summary of chatbot requirements]. This is exactly the type of project I specialize in.
 
@@ -864,7 +1154,7 @@ Best,
 [Name]
 
 P.S. I guarantee satisfaction on the first milestone -- full refund if not happy.`},
-  {type:'data',platforms:['kmong','soomgo'],title:'Data Analysis - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+  {type:'data',platforms:['kmong','soomgo'],title:'Data Analysis - Korean (Kmong/Soomgo)',title_ko:'데이터 분석 - 한국어 (크몽/숨고)',content:`[Client Name] nim, annyeonghaseyo.
 
 Requested [Data Analysis/Visualization Project] has been thoroughly reviewed.
 
@@ -887,8 +1177,31 @@ Timeline: 2-6 weeks
 Packages: Basic 800K / Standard 2M / Premium 5M KRW
 
 Free 30-min consultation available.
-[Name]`},
-  {type:'data',platforms:['upwork'],title:'Data Analysis - English (Upwork)',content:`Hi [Client Name],
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요.
+
+요청하신 [데이터 분석/시각화 프로젝트] 꼼꼼히 검토했습니다.
+
+프로젝트 이해:
+1. [핵심 요구사항 1 - 예: "흩어진 매출/마케팅 데이터를 한눈에 보는 대시보드"]
+2. [핵심 요구사항 2 - 예: "수작업 대신 AI가 리포트 자동 생성"]
+3. [핵심 요구사항 3 - 예: "데이터 기반 인사이트로 의사결정 지원"]
+
+기술적 접근:
+1. 데이터 파이프라인 - 다중 소스 자동 수집 (DB, API, Excel, CSV), ETL 파이프라인
+2. AI 분석 엔진 - 자연어 질의, 트렌드 감지, 이상 징후 알림, 예측
+3. 인터랙티브 대시보드 - 실시간 차트, 드릴다운, 필터, 모바일 반응형
+4. 자동 리포트 - 일간/주간/월간 AI 리포트 이메일/Slack 발송
+
+유사 프로젝트 경험:
+- 마케팅 분석 SaaS: 주당 20시간 → 완전 자동화, 광고비 30% 절감
+- 이커머스 매출 대시보드: 실시간 트렌드, AI 예측 정확도 92%
+
+기간: 2~6주
+패키지: 베이직 80만원 / 스탠다드 200만원 / 프리미엄 500만원
+
+무료 30분 상담 가능합니다.
+[이름]`},
+  {type:'data',platforms:['upwork'],title:'Data Analysis - English (Upwork)',title_ko:'데이터 분석 - 영문 (Upwork)',content:`Hi [Client Name],
 
 I carefully reviewed your project -- you need [1-line summary, e.g., "a real-time analytics dashboard with AI-powered insights"]. I've built several similar systems.
 
@@ -917,7 +1230,7 @@ Available to start immediately.
 
 Best,
 [Name]`},
-  {type:'webapp',platforms:['kmong','soomgo'],title:'Web App / SaaS - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+  {type:'webapp',platforms:['kmong','soomgo'],title:'Web App / SaaS - Korean (Kmong/Soomgo)',title_ko:'웹앱 / SaaS - 한국어 (크몽/숨고)',content:`[Client Name] nim, annyeonghaseyo.
 
 Requested [Web/App Project] has been thoroughly reviewed.
 
@@ -941,8 +1254,32 @@ Timeline: 2-8 weeks
 Packages: Basic 1M / Standard 3M / Premium 8M KRW
 
 Free 30-min consultation available.
-[Name]`},
-  {type:'webapp',platforms:['upwork'],title:'Web App / SaaS - English (Upwork)',content:`Hi [Client Name],
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요.
+
+요청하신 [웹/앱 프로젝트] 꼼꼼히 검토했습니다.
+
+프로젝트 이해:
+1. [핵심 요구사항 1 - 예: "인증과 결제가 있는 SaaS 웹 플랫폼"]
+2. [핵심 요구사항 2 - 예: "사용자 대시보드 + 관리자 대시보드"]
+3. [핵심 요구사항 3 - 예: "모바일 반응형 + SEO 최적화"]
+
+기술적 접근:
+1. 프론트엔드 (Next.js + TypeScript) - SSR/SSG로 빠른 로딩 + SEO, Tailwind CSS 모던 UI
+2. 백엔드 (Supabase) - 인증, PostgreSQL DB, 파일 저장, 실시간, Row Level Security
+3. 결제 시스템 - 토스페이먼츠 (국내) / Stripe (글로벌), 구독 결제 지원
+4. 배포 - Vercel 자동 CI/CD, 글로벌 CDN, 99.9% 가동률
+5. AI 기능 (선택) - 챗봇, 추천, 자동 분석
+
+유사 프로젝트 경험:
+- 마케팅 분석 SaaS: 첫 달 유료 고객 50명, Stripe 구독 결제
+- 부동산 AI 플랫폼: 2주 만에 MVP, 투자사 3곳 도입
+
+기간: 2~8주
+패키지: 베이직 100만원 / 스탠다드 300만원 / 프리미엄 800만원
+
+무료 30분 상담 가능합니다.
+[이름]`},
+  {type:'webapp',platforms:['upwork'],title:'Web App / SaaS - English (Upwork)',title_ko:'웹앱 / SaaS - 영문 (Upwork)',content:`Hi [Client Name],
 
 I've carefully reviewed your project -- you need [1-line summary, e.g., "a full-stack SaaS platform with auth, billing, and admin dashboard"]. I've built multiple production SaaS platforms.
 
@@ -971,7 +1308,7 @@ Working prototype within 2 weeks. Available to start immediately.
 
 Best,
 [Name]`},
-  {type:'automation',platforms:['kmong','soomgo'],title:'Automation - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+  {type:'automation',platforms:['kmong','soomgo'],title:'Automation - Korean (Kmong/Soomgo)',title_ko:'자동화 - 한국어 (크몽/숨고)',content:`[Client Name] nim, annyeonghaseyo.
 
 Requested [Automation Project] has been thoroughly reviewed.
 
@@ -1001,8 +1338,38 @@ Timeline: 1-6 weeks
 Packages: Basic 800K / Standard 2M / Premium 5M KRW
 
 Free 30-min process analysis consultation available.
-[Name]`},
-  {type:'automation',platforms:['upwork'],title:'Automation - English (Upwork)',content:`Hi [Client Name],
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요.
+
+요청하신 [자동화 프로젝트] 꼼꼼히 검토했습니다.
+
+프로젝트 이해:
+1. [핵심 요구사항 1 - 예: "매일 반복되는 데이터 입력을 AI로 자동화"]
+2. [핵심 요구사항 2 - 예: "시스템 간 데이터 자동 동기화"]
+3. [핵심 요구사항 3 - 예: "정기 보고서 자동 생성 및 발송"]
+
+현재 상태 (Before):
+- 데이터 입력: 하루 [N]시간 수작업 → 오류 발생
+- 시스템 간 데이터 이동: 복사/붙여넣기 반복 → 누락 위험
+- 보고서 작성: 주 [N]시간 → 항상 지연
+예상 절감: 주 [N]시간, 월 [N]만원 인건비
+
+기술적 접근:
+1. 프로세스 분석 & 자동화 설계 - 현행 워크플로우 매핑, ROI 기반 우선순위
+2. 워크플로우 엔진 - n8n/Make 비주얼 워크플로우, API 연동, 이벤트 기반 트리거
+3. AI 지능형 처리 - AI 분류/판단, 문서 자동 생성, 이상 징후 감지
+4. 모니터링 대시보드 - 실시간 실행 현황, 성공/실패 추적, 자동 알림
+
+유사 프로젝트 경험:
+- 이커머스 주문 자동화: 건당 4분 → 10초, 월 300만원 절감
+- HR 채용 자동화: 채용 담당자 업무량 70% 감소
+- 마케팅 리포트 자동화: 주 10시간 → 완전 자동화
+
+기간: 1~6주
+패키지: 베이직 80만원 / 스탠다드 200만원 / 프리미엄 500만원
+
+무료 30분 프로세스 분석 상담 가능합니다.
+[이름]`},
+  {type:'automation',platforms:['upwork'],title:'Automation - English (Upwork)',title_ko:'자동화 - 영문 (Upwork)',content:`Hi [Client Name],
 
 I reviewed your project in detail -- you need [1-line summary, e.g., "an automated workflow that eliminates manual data entry"]. I've built similar automation systems that saved clients 40+ hours/week.
 
@@ -1036,7 +1403,7 @@ Let's do a free 15-minute call to map your process. Available to start today.
 
 Best,
 [Name]`},
-  {type:'consulting',platforms:['kmong','soomgo'],title:'AI Consulting - Korean (Kmong/Soomgo)',content:`[Client Name] nim, annyeonghaseyo.
+  {type:'consulting',platforms:['kmong','soomgo'],title:'AI Consulting - Korean (Kmong/Soomgo)',title_ko:'AI 컨설팅 - 한국어 (크몽/숨고)',content:`[Client Name] nim, annyeonghaseyo.
 
 Requested [Consulting/Advisory Topic] has been thoroughly reviewed.
 
@@ -1067,8 +1434,39 @@ Packages:
 - CTO-as-a-Service: 3M-8M KRW/month (ongoing advisory)
 
 Free 30-min preliminary consultation available.
-[Name]`},
-  {type:'consulting',platforms:['upwork'],title:'AI Consulting - English (Upwork)',content:`Hi [Client Name],
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요.
+
+요청하신 [컨설팅/자문 주제] 꼼꼼히 검토했습니다.
+
+프로젝트 이해:
+1. [핵심 요구사항 1 - 예: "우리 회사에 AI를 어떻게 도입할지 전문가 의견"]
+2. [핵심 요구사항 2 - 예: "현재 시스템 아키텍처 검토 및 개선 방향"]
+3. [핵심 요구사항 3 - 예: "AI 프로젝트 실행 로드맵 및 예산 계획"]
+
+"AI가 필요한 건 알겠는데, 뭘 어떻게 해야 할지 모르겠다"
+→ 이 고민을 명확한 실행 계획으로 바꿔드립니다.
+
+컨설팅 프레임워크:
+1. 현황 파악 - 비즈니스 프로세스 분석, 기술 인프라 평가, 팀 역량 평가
+2. 기회 매핑 - AI 적용 영역, ROI 추정, 기술 실현 가능성 평가
+3. 아키텍처 설계 - 추천 기술 스택, 시스템 통합 방안, 데이터 파이프라인 설계
+4. 실행 로드맵 - 단계별 계획 (3/6/12개월), 예산, 필요 인력, 리스크 대응
+5. 파일럿 지원 (선택) - PoC 개발, 성과 측정
+
+유사 컨설팅 경험:
+- 제조업 AI 컨설팅: 고ROI 영역 5개 발굴, 불량률 30% 감소, 연간 2억원 절감
+- 스타트업 CTO 자문: 아키텍처 재설계, 개발팀 생산성 2배 향상
+- 이커머스 AI 컨설팅: CS 비용 60% 절감, 3배 ROI 달성 계획
+
+패키지:
+- 스팟 컨설팅: 50만~100만원 (2시간 집중 세션)
+- 베이직 패키지: 300만~500만원 (진단 + 분석 + 3개월 로드맵)
+- 풀 패키지: 500만~1,500만원 (전체 + 파일럿 PoC)
+- CTO-as-a-Service: 월 300만~800만원 (상시 자문)
+
+무료 30분 사전 상담 가능합니다.
+[이름]`},
+  {type:'consulting',platforms:['upwork'],title:'AI Consulting - English (Upwork)',title_ko:'AI 컨설팅 - 영문 (Upwork)',content:`Hi [Client Name],
 
 I see you're looking for [1-line summary, e.g., "expert guidance on integrating AI into your business"]. Having built and deployed AI systems across multiple industries, I can help.
 
@@ -1098,7 +1496,7 @@ Free 30-minute consultation -- no obligation.
 
 Best,
 [Name]`},
-  {type:'chatbot',platforms:['kmong','soomgo','upwork'],title:'General Proposal - Korean (All Platforms)',content:`[Client Name] nim, annyeonghaseyo.
+  {type:'chatbot',platforms:['kmong','soomgo','upwork'],title:'General Proposal - Korean (All Platforms)',title_ko:'범용 제안서 - 한국어 (전체 플랫폼)',content:`[Client Name] nim, annyeonghaseyo.
 
 Requested [Project Summary] has been thoroughly reviewed.
 
@@ -1129,11 +1527,42 @@ Differentiation:
 - 98% on-time delivery -> Schedule promises kept
 
 Free 30-min video consultation available.
-[Name]`}
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요.
+
+요청하신 [프로젝트 요약] 꼼꼼히 검토했습니다.
+
+핵심 이해:
+- 요구사항 1
+- 요구사항 2
+- 요구사항 3
+
+유사 프로젝트 경험:
+- [프로젝트 1]: [성과 지표]
+- [프로젝트 2]: [성과 지표]
+
+제안 접근법:
+1. [기술 접근 1 - 예: "ChatGPT API + RAG로 정확한 답변"]
+2. [기술 접근 2 - 예: "Next.js 반응형 UI로 PC/모바일 대응"]
+3. [기술 접근 3 - 예: "Supabase 실시간 DB로 즉시 데이터 동기화"]
+
+개발 계획:
+1단계 (1주차): 기획 & 설계
+2단계 (2주차): 핵심 기능 개발
+3단계 (3주차): 고도화 & 테스트
+4단계 (4주차): 배포 & 인수인계
+
+차별점:
+- AI + 풀스택 원스톱 → 커뮤니케이션 비용 제로
+- 48시간 프로토타입 → 결과로 먼저 증명
+- 첫 마일스톤 100% 환불 보장 → 리스크 제로
+- 98% 납기 준수 → 약속은 반드시 지킴
+
+무료 30분 화상 상담 가능합니다.
+[이름]`}
 ];
 
 const quickRepliesData = [
-  {id:1,icon:'&#x1F4E9;',cat:'Inquiry',title:'First Inquiry Response',content:`Hello [Client Name]! Thank you for your inquiry.
+  {id:1,icon:'&#x1F4E9;',cat:'Inquiry',cat_ko:'문의',title:'First Inquiry Response',title_ko:'첫 문의 응답',content:`Hello [Client Name]! Thank you for your inquiry.
 
 I've reviewed your request regarding [project/service type].
 [Core requirement 1-line summary] -- is that correct?
@@ -1150,8 +1579,25 @@ Alternatively, we can discuss directly via a free 30-min video/phone consultatio
 Please let me know your preference!
 
 Thank you.
-[Name]`},
-  {id:2,icon:'&#x1F4B0;',cat:'Quote',title:'Quote Response',content:`Hello [Client Name]! Thank you for your quote inquiry.
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요! 문의 주셔서 감사합니다.
+
+[프로젝트/서비스 유형]에 대한 요청 검토했습니다.
+[핵심 요구사항 한 줄 요약] -- 맞으실까요?
+
+유사 프로젝트 경험이 풍부한 AI 전문 풀스택 개발자입니다.
+
+정확한 견적을 위해 몇 가지 확인하고 싶습니다:
+
+1. [확인 질문 1 - 예: "현재 사용 중인 시스템이 있으신가요?"]
+2. [확인 질문 2 - 예: "희망 완료일이 있으신가요?"]
+3. [확인 질문 3 - 예: "예산 범위를 알려주시면 맞춤 제안 드리겠습니다"]
+
+또는 무료 30분 화상/전화 상담으로 직접 논의도 가능합니다.
+편한 방식을 알려주세요!
+
+감사합니다.
+[이름]`},
+  {id:2,icon:'&#x1F4B0;',cat:'Quote',cat_ko:'견적',title:'Quote Response',title_ko:'견적 응답',content:`Hello [Client Name]! Thank you for your quote inquiry.
 
 Here's the quote for [project type]:
 
@@ -1168,8 +1614,25 @@ Exact quote will be finalized after detailed requirement review.
 Shall we schedule a free 30-min consultation to confirm scope and pricing?
 
 Thank you.
-[Name]`},
-  {id:3,icon:'&#x1F4C5;',cat:'Schedule',title:'Schedule Coordination',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요! 견적 문의 감사합니다.
+
+[프로젝트 유형] 관련 견적입니다:
+
+견적서:
+- 베이직: [가격] / [포함 항목] / 약 [N]주
+- 어드밴스드: [가격] / 베이직 + [추가 기능] / 약 [N]주
+- 프리미엄: [가격] / 어드밴스드 + [프리미엄 기능] / 약 [N]주
+
+* 전 패키지 소스코드 100% 인수인계 포함
+* 마일스톤 기반 분할 결제 가능
+* 1개월 무료 유지보수 포함
+
+정확한 견적은 상세 요구사항 검토 후 확정됩니다.
+범위와 가격 확인을 위한 무료 30분 상담 잡아볼까요?
+
+감사합니다.
+[이름]`},
+  {id:3,icon:'&#x1F4C5;',cat:'Schedule',cat_ko:'일정',title:'Schedule Coordination',title_ko:'일정 조율',content:`Hello [Client Name]!
 
 Regarding the consultation/meeting schedule:
 
@@ -1188,8 +1651,27 @@ Meeting format:
 Please let me know your preference!
 
 Thank you.
-[Name]`},
-  {id:4,icon:'&#x2795;',cat:'Additional',title:'Additional Requirements Response',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+상담/미팅 일정 관련입니다:
+
+가능한 시간:
+- [날짜 1] [시간] (예: 3/4 화 14:00~15:00)
+- [날짜 2] [시간] (예: 3/5 수 10:00~11:00)
+- [날짜 3] [시간] (예: 3/5 수 16:00~17:00)
+
+편한 시간을 알려주세요. 다른 시간이 필요하시면 최대한 맞추겠습니다.
+
+미팅 방식:
+- 화상 통화 (Zoom/Google Meet)
+- 전화 통화
+- 카카오톡 채팅
+
+선호하시는 방식을 알려주세요!
+
+감사합니다.
+[이름]`},
+  {id:4,icon:'&#x2795;',cat:'Additional',cat_ko:'추가사항',title:'Additional Requirements Response',title_ko:'추가 요구사항 응답',content:`Hello [Client Name]!
 
 Additional requirements confirmed.
 
@@ -1213,8 +1695,32 @@ Updated total timeline: [Duration]
 Shall we proceed with this? Feel free to ask any questions.
 
 Thank you.
-[Name]`},
-  {id:5,icon:'&#x1F680;',cat:'Kickoff',title:'Project Kickoff Notice',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+추가 요구사항 확인했습니다.
+
+요약:
+1. [추가 요구사항 1]
+2. [추가 요구사항 2]
+3. [추가 요구사항 3]
+
+위 내용이 맞는지 확인 부탁드립니다.
+
+기존 범위 내 포함 가능:
+- [해당 항목]
+
+추가 비용/일정 필요:
+- [항목]: 추가 [금액], 추가 [일정]
+- [항목]: 추가 [금액], 추가 [일정]
+
+수정된 총 견적: [금액]
+수정된 총 일정: [기간]
+
+이대로 진행할까요? 궁금한 점 편하게 질문해 주세요.
+
+감사합니다.
+[이름]`},
+  {id:5,icon:'&#x1F680;',cat:'Kickoff',cat_ko:'킥오프',title:'Project Kickoff Notice',title_ko:'프로젝트 킥오프 안내',content:`Hello [Client Name]!
 
 Project kickoff information:
 
@@ -1243,8 +1749,37 @@ Required Materials:
 Please send whenever convenient and I'll begin immediately!
 
 Thank you.
-[Name]`},
-  {id:6,icon:'&#x1F4CB;',cat:'Progress',title:'Progress Report',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+프로젝트 킥오프 안내드립니다:
+
+프로젝트 정보:
+- 프로젝트명: [프로젝트명]
+- 시작일: [날짜]
+- 예상 완료일: [날짜]
+- 계약 금액: [금액]
+
+진행 방식:
+- 소통: [Slack/카카오톡/이메일]로 상시 커뮤니케이션
+- 진행 보고: 주 [N]회
+- 마일스톤 데모: 각 단계 완료 시 제공
+
+마일스톤 일정:
+마일스톤 1 ([날짜]): [내용]
+마일스톤 2 ([날짜]): [내용]
+마일스톤 3 ([날짜]): [내용]
+최종 납품 ([날짜]): [내용]
+
+필요 자료:
+1. [필요 자료 1 - 예: "현재 시스템 접근 계정"]
+2. [필요 자료 2 - 예: "로고, 브랜드 가이드라인"]
+3. [필요 자료 3 - 예: "참고 사이트/앱 목록"]
+
+편하실 때 보내주시면 바로 시작하겠습니다!
+
+감사합니다.
+[이름]`},
+  {id:6,icon:'&#x1F4CB;',cat:'Progress',cat_ko:'진행보고',title:'Progress Report',title_ko:'진행 상황 보고',content:`Hello [Client Name]!
 
 [Project Name] progress update:
 
@@ -1272,8 +1807,36 @@ Overall Progress:
 Please share any feedback or revision requests!
 
 Thank you.
-[Name]`},
-  {id:7,icon:'&#x1F527;',cat:'Revision',title:'Feedback/Revision Response',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+[프로젝트명] 진행 상황 안내드립니다:
+
+이번 주 진행 현황:
+
+완료:
+- [완료 항목 1]
+- [완료 항목 2]
+- [완료 항목 3]
+
+진행 중:
+- [항목 1] (약 [N]% 완료)
+- [항목 2] (약 [N]% 완료)
+
+다음 주 계획:
+- [계획 항목 1]
+- [계획 항목 2]
+
+전체 진행률:
+- 총: [N]% 완료
+- 예상 완료일: [날짜] (일정 준수 중)
+
+[데모 링크/스크린샷 있으면 첨부]
+
+피드백이나 수정 요청 편하게 말씀해 주세요!
+
+감사합니다.
+[이름]`},
+  {id:7,icon:'&#x1F527;',cat:'Revision',cat_ko:'수정',title:'Feedback/Revision Response',title_ko:'피드백/수정 응답',content:`Hello [Client Name]!
 
 Thank you for the feedback. Revision requests confirmed.
 
@@ -1293,8 +1856,28 @@ These revisions are within existing scope -- no additional cost.
 Please confirm if you'd like to proceed.
 
 Thank you.
-[Name]`},
-  {id:8,icon:'&#x2705;',cat:'Completion',title:'Completion Report & Delivery',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+피드백 감사합니다. 수정 요청 확인했습니다.
+
+수정 요약:
+1. [수정 1] → [대응 계획]
+2. [수정 2] → [대응 계획]
+3. [수정 3] → [대응 계획]
+
+예상 수정 기간: [N]일
+예상 완료일: [날짜]
+
+[무료 수정 범위 내인 경우]
+이번 수정은 기존 범위 내 -- 추가 비용 없습니다.
+
+[추가 비용 필요한 경우]
+[항목]은 기존 범위를 초과합니다. 추가 [금액] / [일정] 필요합니다.
+진행 여부 확인 부탁드립니다.
+
+감사합니다.
+[이름]`},
+  {id:8,icon:'&#x2705;',cat:'Completion',cat_ko:'완료',title:'Completion Report & Delivery',title_ko:'완료 보고 및 납품',content:`Hello [Client Name]!
 
 [Project Name] is now complete.
 
@@ -1321,8 +1904,35 @@ Please review and share any questions or additional revision needs.
 If satisfied, a review would be greatly appreciated! :)
 
 Thank you for working together!
-[Name]`},
-  {id:9,icon:'&#x2B50;',cat:'Review Request',title:'Review Request',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+[프로젝트명] 개발이 완료되었습니다.
+
+납품 항목:
+1. [납품물 1 - 예: "프로덕션 배포 (URL: ...)"]
+2. [납품물 2 - 예: "소스코드 (GitHub 저장소 접근 권한 부여)"]
+3. [납품물 3 - 예: "운영 매뉴얼 (첨부)"]
+4. [납품물 4 - 예: "관리자 계정 정보 (별도 전달)"]
+
+주요 기능:
+- [기능 1]: [간단한 설명]
+- [기능 2]: [간단한 설명]
+- [기능 3]: [간단한 설명]
+
+유지보수 안내:
+- 무료 유지보수 기간: [날짜] ~ [날짜] ([N]개월)
+  - 버그 수정
+  - 소규모 수정
+  - 기술 문의
+- 연장 유지보수: 월 [금액]
+
+검토 후 궁금한 점이나 추가 수정 필요하시면 말씀해 주세요.
+
+만족하셨다면 리뷰 한 줄 남겨주시면 큰 힘이 됩니다!
+
+함께 작업해 주셔서 감사합니다!
+[이름]`},
+  {id:9,icon:'&#x2B50;',cat:'Review Request',cat_ko:'리뷰 요청',title:'Review Request',title_ko:'리뷰 요청',content:`Hello [Client Name]!
 
 How is [Project Name] working for you?
 If there's anything inconvenient or if you need additional help, please let me know anytime.
@@ -1345,8 +1955,31 @@ For any future development/AI work, please feel free to reach out.
 I'll prioritize your projects.
 
 Thank you!
-[Name]`},
-  {id:10,icon:'&#x1F504;',cat:'Re-order',title:'Re-order / Additional Project Proposal',content:`Hello [Client Name]!
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+[프로젝트명] 잘 사용하고 계신가요?
+불편한 점이나 추가 도움이 필요하시면 언제든 말씀해 주세요.
+
+부탁이 하나 있는데요 --
+프로젝트에 만족하셨다면, [플랫폼명]에 리뷰 한 줄 남겨주실 수 있을까요?
+
+리뷰 한 줄이 큰 힘이 됩니다.
+이런 내용을 언급해 주시면 좋습니다:
+
+- 어떤 서비스를 받았는지
+- 결과물 만족도
+- 소통/일정 준수 여부
+
+[리뷰 링크 또는 작성 방법]
+
+간단하게 "감사합니다, 잘 만들어 주셨어요!" 한 줄이면 충분합니다!
+
+추후 개발/AI 관련 작업이 필요하시면 편하게 연락 주세요.
+우선적으로 진행해 드리겠습니다.
+
+감사합니다!
+[이름]`},
+  {id:10,icon:'&#x1F504;',cat:'Re-order',cat_ko:'재주문',title:'Re-order / Additional Project Proposal',title_ko:'재주문 / 추가 프로젝트 제안',content:`Hello [Client Name]!
 
 I've been wondering how things are going since [Previous Project Name].
 
@@ -1372,56 +2005,188 @@ If any of these interest you, please feel free to reach out.
 Even a quick consultation can help set direction.
 
 Thank you!
-[Name]`}
+[Name]`,content_ko:`[의뢰인명]님, 안녕하세요!
+
+[이전 프로젝트명] 이후로 잘 사용하고 계신지 궁금했습니다.
+
+이전 프로젝트 진행하면서 비즈니스에 도움이 될 추가 영역을 발견했습니다.
+
+추가 제안:
+
+제안 1: [추가 기능/프로젝트]
+- [예상 효과 한 줄]
+- 예상 비용: [금액], 기간: [N]주
+
+제안 2: [추가 기능/프로젝트]
+- [예상 효과 한 줄]
+- 예상 비용: [금액], 기간: [N]주
+
+재주문 고객 혜택:
+
+- 10% 재주문 할인
+- 우선 착수 (대기 없음)
+- 기존 시스템 파악 완료 → 더 빠른 진행
+
+관심 있으시면 편하게 연락 주세요.
+간단한 상담만으로도 방향 설정에 도움이 됩니다.
+
+감사합니다!
+[이름]`}
 ];
 
 const servicesData = [
   {
     title:'Service 1: AI Chatbot/Agent Custom Development',
+    title_ko:'서비스 1: AI 챗봇/에이전트 맞춤 개발',
     subtitle:'ChatGPT/Claude AI Chatbot | Customer Support, Business AI, Internal AI Specialist',
+    subtitle_ko:'ChatGPT/Claude AI 챗봇 | 고객 상담, 비즈니스 AI, 사내 AI 전문',
     packages:[
-      {name:'Basic',price:'500K KRW',items:['Simple FAQ chatbot','GPT-3.5 Turbo','5 basic scenarios','No RAG','No admin dashboard','No external integration','Basic template UI','1 revision','Source code included','2 weeks maintenance','5-7 days']},
-      {name:'Standard',price:'1.2M KRW',items:['RAG intelligent chatbot','GPT-4 / Claude','15 custom scenarios','100 pages RAG','Basic admin dashboard','1 platform integration','Custom design','3 revisions','Source code included','1 month maintenance','2-3 weeks']},
-      {name:'Premium',price:'3M KRW',items:['Multi-agent AI system','GPT-4 + Claude multi-model','Unlimited custom scenarios','Unlimited RAG','Advanced dashboard (analytics)','3 platform integrations','Premium custom design','Unlimited revisions','Source code included','2 months maintenance','3-4 weeks']}
+      {name:'Basic',name_ko:'베이직',price:'50만원',items:['Simple FAQ chatbot','GPT-3.5 Turbo','5 basic scenarios','No RAG','No admin dashboard','No external integration','Basic template UI','1 revision','Source code included','2 weeks maintenance','5-7 days'],items_ko:['간단한 FAQ 챗봇','GPT-3.5 Turbo','기본 시나리오 5개','RAG 미포함','관리자 대시보드 없음','외부 연동 없음','기본 템플릿 UI','수정 1회','소스코드 포함','2주 유지보수','5~7일']},
+      {name:'Standard',name_ko:'스탠다드',price:'120만원',items:['RAG intelligent chatbot','GPT-4 / Claude','15 custom scenarios','100 pages RAG','Basic admin dashboard','1 platform integration','Custom design','3 revisions','Source code included','1 month maintenance','2-3 weeks'],items_ko:['RAG 지능형 챗봇','GPT-4 / Claude','맞춤 시나리오 15개','100페이지 RAG','기본 관리자 대시보드','1개 플랫폼 연동','맞춤 디자인','수정 3회','소스코드 포함','1개월 유지보수','2~3주']},
+      {name:'Premium',name_ko:'프리미엄',price:'300만원',items:['Multi-agent AI system','GPT-4 + Claude multi-model','Unlimited custom scenarios','Unlimited RAG','Advanced dashboard (analytics)','3 platform integrations','Premium custom design','Unlimited revisions','Source code included','2 months maintenance','3-4 weeks'],items_ko:['멀티에이전트 AI 시스템','GPT-4 + Claude 멀티모델','무제한 맞춤 시나리오','무제한 RAG','고급 대시보드 (분석)','3개 플랫폼 연동','프리미엄 맞춤 디자인','무제한 수정','소스코드 포함','2개월 유지보수','3~4주']}
     ]
   },
   {
     title:'Service 2: AI Business Automation / RPA System',
+    title_ko:'서비스 2: AI 업무 자동화 / RPA 시스템',
     subtitle:'AI Business Automation | Guaranteed 90% Reduction in Repetitive Work',
+    subtitle_ko:'AI 업무 자동화 | 반복 업무 90% 감소 보장',
     packages:[
-      {name:'Basic',price:'800K KRW',items:['Single process (1)','Basic rule-based','2 external integrations','n8n/Make basic','Daily scheduling','No monitoring dashboard','Basic error alerts','1 revision','2 weeks maintenance','1 week']},
-      {name:'Standard',price:'2M KRW',items:['Complex processes (3)','AI classification/judgment','5 external integrations','n8n + custom code','Real-time capable','Basic monitoring','Auto-retry + alerts','3 revisions','1 month maintenance','2-3 weeks']},
-      {name:'Premium',price:'5M KRW',items:['Enterprise automation (unlimited)','Advanced AI agents','Unlimited integrations','Full custom system','Real-time + event triggers','Advanced monitoring (alerts)','Auto-recovery + escalation','Unlimited revisions','2 months maintenance','4-6 weeks']}
+      {name:'Basic',name_ko:'베이직',price:'80만원',items:['Single process (1)','Basic rule-based','2 external integrations','n8n/Make basic','Daily scheduling','No monitoring dashboard','Basic error alerts','1 revision','2 weeks maintenance','1 week'],items_ko:['단일 프로세스 (1개)','기본 규칙 기반','외부 연동 2개','n8n/Make 기본','일간 스케줄링','모니터링 대시보드 없음','기본 오류 알림','수정 1회','2주 유지보수','1주']},
+      {name:'Standard',name_ko:'스탠다드',price:'200만원',items:['Complex processes (3)','AI classification/judgment','5 external integrations','n8n + custom code','Real-time capable','Basic monitoring','Auto-retry + alerts','3 revisions','1 month maintenance','2-3 weeks'],items_ko:['복합 프로세스 (3개)','AI 분류/판단','외부 연동 5개','n8n + 커스텀 코드','실시간 처리 가능','기본 모니터링','자동 재시도 + 알림','수정 3회','1개월 유지보수','2~3주']},
+      {name:'Premium',name_ko:'프리미엄',price:'500만원',items:['Enterprise automation (unlimited)','Advanced AI agents','Unlimited integrations','Full custom system','Real-time + event triggers','Advanced monitoring (alerts)','Auto-recovery + escalation','Unlimited revisions','2 months maintenance','4-6 weeks'],items_ko:['엔터프라이즈 자동화 (무제한)','고급 AI 에이전트','무제한 연동','풀 커스텀 시스템','실시간 + 이벤트 트리거','고급 모니터링 (알림)','자동 복구 + 에스컬레이션','무제한 수정','2개월 유지보수','4~6주']}
     ]
   },
   {
     title:'Service 3: Next.js + Supabase SaaS / Web App Development',
+    title_ko:'서비스 3: Next.js + Supabase SaaS / 웹앱 개발',
     subtitle:'Full-Stack SaaS/WebApp Development | AI Feature Integration Available',
+    subtitle_ko:'풀스택 SaaS/웹앱 개발 | AI 기능 통합 가능',
     packages:[
-      {name:'Basic',price:'1M KRW',items:['5-8 pages','Email auth','Basic CRUD','No payment system','No admin panel','No AI features','Basic template','Responsive','1 revision','2 weeks maintenance','1-2 weeks']},
-      {name:'Standard',price:'3M KRW',items:['10-15 pages','Social login included','CRUD + search/filter/sort','Toss/Stripe basic','Basic admin panel','1 basic AI feature','Custom design','Responsive','3 revisions','1 month maintenance','3-4 weeks']},
-      {name:'Premium',price:'8M KRW',items:['20+ pages','Social + SSO','Complex business logic','Subscription + one-time','Advanced admin (stats/permissions)','Full AI integration','Premium custom design','Responsive (PWA)','Unlimited revisions','2 months maintenance','6-8 weeks']}
+      {name:'Basic',name_ko:'베이직',price:'100만원',items:['5-8 pages','Email auth','Basic CRUD','No payment system','No admin panel','No AI features','Basic template','Responsive','1 revision','2 weeks maintenance','1-2 weeks'],items_ko:['5~8 페이지','이메일 인증','기본 CRUD','결제 시스템 없음','관리자 패널 없음','AI 기능 없음','기본 템플릿','반응형','수정 1회','2주 유지보수','1~2주']},
+      {name:'Standard',name_ko:'스탠다드',price:'300만원',items:['10-15 pages','Social login included','CRUD + search/filter/sort','Toss/Stripe basic','Basic admin panel','1 basic AI feature','Custom design','Responsive','3 revisions','1 month maintenance','3-4 weeks'],items_ko:['10~15 페이지','소셜 로그인 포함','CRUD + 검색/필터/정렬','토스/Stripe 기본','기본 관리자 패널','기본 AI 기능 1개','맞춤 디자인','반응형','수정 3회','1개월 유지보수','3~4주']},
+      {name:'Premium',name_ko:'프리미엄',price:'800만원',items:['20+ pages','Social + SSO','Complex business logic','Subscription + one-time','Advanced admin (stats/permissions)','Full AI integration','Premium custom design','Responsive (PWA)','Unlimited revisions','2 months maintenance','6-8 weeks'],items_ko:['20+ 페이지','소셜 + SSO','복잡한 비즈니스 로직','구독 + 단건 결제','고급 관리자 (통계/권한)','풀 AI 통합','프리미엄 맞춤 디자인','반응형 (PWA)','무제한 수정','2개월 유지보수','6~8주']}
     ]
   },
   {
     title:'Service 4: RAG Internal Document Search AI',
+    title_ko:'서비스 4: RAG 사내 문서 검색 AI',
     subtitle:'RAG Document Search AI System | PDF, Manuals, Knowledge Base AI',
+    subtitle_ko:'RAG 문서 검색 AI 시스템 | PDF, 매뉴얼, 지식 베이스 AI',
     packages:[
-      {name:'Basic',price:'1M KRW',items:['100 pages','PDF, TXT','Basic semantic search','Simple Q&A','No permissions','No admin panel','Web UI only','1 revision','2 weeks maintenance','1-2 weeks']},
-      {name:'Standard',price:'2.5M KRW',items:['1,000 pages','PDF, Word, HWP, Excel','Hybrid (semantic+keyword)','Multi-turn conversation','Basic (2-level)','Basic admin panel','Slack integration','3 revisions','1 month maintenance','2-3 weeks']},
-      {name:'Premium',price:'5M KRW',items:['Unlimited pages','All formats + web pages','Hybrid + AI summary','Advanced conversation + analysis','Advanced (dept/role)','Advanced admin (stats)','Slack + KakaoTalk + API','Unlimited revisions','2 months maintenance','4-5 weeks']}
+      {name:'Basic',name_ko:'베이직',price:'100만원',items:['100 pages','PDF, TXT','Basic semantic search','Simple Q&A','No permissions','No admin panel','Web UI only','1 revision','2 weeks maintenance','1-2 weeks'],items_ko:['100페이지','PDF, TXT','기본 시맨틱 검색','간단 Q&A','권한 관리 없음','관리자 패널 없음','웹 UI만','수정 1회','2주 유지보수','1~2주']},
+      {name:'Standard',name_ko:'스탠다드',price:'250만원',items:['1,000 pages','PDF, Word, HWP, Excel','Hybrid (semantic+keyword)','Multi-turn conversation','Basic (2-level)','Basic admin panel','Slack integration','3 revisions','1 month maintenance','2-3 weeks'],items_ko:['1,000페이지','PDF, Word, HWP, Excel','하이브리드 (시맨틱+키워드)','멀티턴 대화','기본 (2단계)','기본 관리자 패널','Slack 연동','수정 3회','1개월 유지보수','2~3주']},
+      {name:'Premium',name_ko:'프리미엄',price:'500만원',items:['Unlimited pages','All formats + web pages','Hybrid + AI summary','Advanced conversation + analysis','Advanced (dept/role)','Advanced admin (stats)','Slack + KakaoTalk + API','Unlimited revisions','2 months maintenance','4-5 weeks'],items_ko:['무제한 페이지','모든 형식 + 웹페이지','하이브리드 + AI 요약','고급 대화 + 분석','고급 (부서/역할별)','고급 관리자 (통계)','Slack + 카카오톡 + API','무제한 수정','2개월 유지보수','4~5주']}
     ]
   },
   {
     title:'Service 5: AI MVP Fast Development',
+    title_ko:'서비스 5: AI MVP 빠른 개발',
     subtitle:'Idea to Prototype in 2 Weeks | Startup Specialist',
+    subtitle_ko:'아이디어에서 프로토타입까지 2주 | 스타트업 전문',
     packages:[
-      {name:'Basic',price:'1.5M KRW',items:['1 core feature','1 basic AI','3-5 pages','Email auth','No payment','Basic template','Vercel deploy','1 demo scenario','1 revision','1 week maintenance','1 week']},
-      {name:'Standard',price:'4M KRW',items:['3 core features','2 advanced AI','8-12 pages','Social login','1 payment type','Custom design','Domain setup','3 demo scenarios','3 revisions','2 weeks maintenance','2 weeks']},
-      {name:'Premium',price:'10M KRW',items:['5+ core features','Multi AI agent','15+ pages','Social + permissions','Complex payment system','Premium UI/UX','Domain + monitoring','5 demos + presentation','5 revisions','1 month maintenance','3-4 weeks']}
+      {name:'Basic',name_ko:'베이직',price:'150만원',items:['1 core feature','1 basic AI','3-5 pages','Email auth','No payment','Basic template','Vercel deploy','1 demo scenario','1 revision','1 week maintenance','1 week'],items_ko:['핵심 기능 1개','기본 AI 1개','3~5 페이지','이메일 인증','결제 없음','기본 템플릿','Vercel 배포','데모 시나리오 1개','수정 1회','1주 유지보수','1주']},
+      {name:'Standard',name_ko:'스탠다드',price:'400만원',items:['3 core features','2 advanced AI','8-12 pages','Social login','1 payment type','Custom design','Domain setup','3 demo scenarios','3 revisions','2 weeks maintenance','2 weeks'],items_ko:['핵심 기능 3개','고급 AI 2개','8~12 페이지','소셜 로그인','결제 1종','맞춤 디자인','도메인 설정','데모 시나리오 3개','수정 3회','2주 유지보수','2주']},
+      {name:'Premium',name_ko:'프리미엄',price:'1,000만원',items:['5+ core features','Multi AI agent','15+ pages','Social + permissions','Complex payment system','Premium UI/UX','Domain + monitoring','5 demos + presentation','5 revisions','1 month maintenance','3-4 weeks'],items_ko:['핵심 기능 5개+','멀티 AI 에이전트','15+ 페이지','소셜 + 권한 관리','복합 결제 시스템','프리미엄 UI/UX','도메인 + 모니터링','데모 5개 + 발표자료','수정 5회','1개월 유지보수','3~4주']}
     ]
   }
 ];
+
+// ===================== I18N TRANSLATIONS =====================
+const i18n = {
+  ko: {
+    available: '지금 바로 가능',
+    heroTitle: 'AI & 풀스택 개발자',
+    heroDesc: 'ChatGPT, Claude API, LangChain, RAG, Next.js, Supabase -- 기획부터 운영까지 기업용 AI 솔루션 원스톱 개발',
+    statProjects: '프로젝트',
+    statSatisfaction: '고객 만족도',
+    statYears: '경력 (년)',
+    statRate: '시간당 단가',
+    varReplace: '변수 치환:',
+    varApply: '적용',
+    tabPortfolio: '포트폴리오',
+    tabProfiles: '플랫폼 프로필',
+    tabProposals: '제안서',
+    tabQuickReplies: '빠른 답변',
+    tabServices: '서비스 & 가격',
+    secPortfolio: '포트폴리오 프로젝트',
+    secProfiles: '플랫폼 프로필',
+    secQuickReplies: '빠른 답변 템플릿',
+    secServices: '서비스 & 가격',
+    hourlyRateTitle: 'Upwork 시간당 단가',
+    hourlyRateDesc: '/ 시간 (전문가 포지셔닝)',
+    viewDetails: '상세 보기 →',
+    copy: '복사',
+    copyContent: '내용 복사',
+    noProposals: '선택한 필터에 해당하는 제안서가 없습니다.',
+    registrationChecklist: '등록 체크리스트',
+    copied: '복사 완료!',
+    varsApplied: '변수가 적용되었습니다!',
+    secProposals: '제안서 템플릿',
+    filterType: '유형:',
+    filterPlatform: '플랫폼:',
+    typeAll: '전체',
+    typeChatbot: '챗봇',
+    typeData: '데이터 분석',
+    typeWebapp: '웹앱',
+    typeAutomation: '자동화',
+    typeConsulting: '컨설팅',
+    platAll: '전체',
+    platKmong: '크몽',
+    platSoomgo: '숨고',
+    profKmong: '크몽',
+    profSoomgo: '숨고',
+    profUpwork: 'Upwork',
+    profWishket: '위시켓',
+    langLabel: '언어:'
+  },
+  en: {
+    available: 'Available Now',
+    heroTitle: 'AI & Full-Stack Developer',
+    heroDesc: 'ChatGPT, Claude API, LangChain, RAG, Next.js, Supabase -- Enterprise AI Solutions from Concept to Production',
+    statProjects: 'Projects',
+    statSatisfaction: 'Satisfaction',
+    statYears: 'Years Exp.',
+    statRate: '/hr Rate',
+    varReplace: 'Variable Replace:',
+    varApply: 'Apply',
+    tabPortfolio: 'Portfolio',
+    tabProfiles: 'Profiles',
+    tabProposals: 'Proposals',
+    tabQuickReplies: 'Quick Replies',
+    tabServices: 'Services & Pricing',
+    secPortfolio: 'Portfolio Projects',
+    secProfiles: 'Platform Profiles',
+    secQuickReplies: 'Quick Reply Templates',
+    secServices: 'Services & Pricing',
+    hourlyRateTitle: 'Upwork Hourly Rate',
+    hourlyRateDesc: '/ hour (Expert positioning)',
+    viewDetails: 'View Details →',
+    copy: 'Copy',
+    copyContent: 'Copy Content',
+    noProposals: 'No proposals match the selected filters.',
+    registrationChecklist: 'Registration Checklist',
+    copied: 'Copied!',
+    varsApplied: 'Variables applied!',
+    secProposals: 'Proposal Templates',
+    filterType: 'Type:',
+    filterPlatform: 'Platform:',
+    typeAll: 'All',
+    typeChatbot: 'Chatbot',
+    typeData: 'Data Analysis',
+    typeWebapp: 'Web App',
+    typeAutomation: 'Automation',
+    typeConsulting: 'Consulting',
+    platAll: 'All',
+    platKmong: 'Kmong',
+    platSoomgo: 'Soomgo',
+    profKmong: 'Kmong',
+    profSoomgo: 'Soomgo',
+    profUpwork: 'Upwork',
+    profWishket: 'Wishket',
+    langLabel: 'Language:'
+  }
+};
 
 // ===================== RENDER FUNCTIONS =====================
 let currentLang = 'ko';
@@ -1438,8 +2203,8 @@ function renderPortfolio() {
         <p class="text-xs text-accent-400 mb-3 font-medium">${currentLang==='ko'?p.stats_ko:p.stats_en}</p>
         <div class="flex flex-wrap gap-1 mb-3">${p.tags.map(t=>`<span class="px-2 py-0.5 text-[10px] rounded bg-dark-700 text-gray-400">${t}</span>`).join('')}</div>
         <div class="flex gap-2">
-          <button onclick="event.stopPropagation();openProjectModal(${p.id})" class="text-xs text-accent-400 hover:text-accent-300 font-medium">View Details &rarr;</button>
-          <button onclick="event.stopPropagation();copyText('${currentLang==='ko'?'desc_ko':'desc_en'}',${p.id})" class="ml-auto text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-2 py-1 rounded transition">Copy</button>
+          <button onclick="event.stopPropagation();openProjectModal(${p.id})" class="text-xs text-accent-400 hover:text-accent-300 font-medium">${currentLang==='ko'?'상세 보기 →':'View Details →'}</button>
+          <button onclick="event.stopPropagation();copyText('${currentLang==='ko'?'desc_ko':'desc_en'}',${p.id})" class="ml-auto text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-2 py-1 rounded transition">${currentLang==='ko'?'복사':'Copy'}</button>
         </div>
       </div>
     </div>
@@ -1466,20 +2231,20 @@ function renderProfiles(platform){
   const container=document.getElementById('prof-content');
   container.innerHTML=`
     <div class="mb-6 glass rounded-xl p-5">
-      <h3 class="text-lg font-bold text-accent-400 mb-3">${data.title} -- Registration Checklist</h3>
-      <div class="grid sm:grid-cols-2 gap-2">${data.checklist.map(c=>`<label class="flex items-center gap-2 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="accent-violet-500 rounded">${c}</label>`).join('')}</div>
+      <h3 class="text-lg font-bold text-accent-400 mb-3">${data.title} -- ${i18n[currentLang].registrationChecklist}</h3>
+      <div class="grid sm:grid-cols-2 gap-2">${(currentLang==='ko'?(data.checklist_ko||data.checklist):data.checklist).map(c=>`<label class="flex items-center gap-2 text-sm text-gray-300 cursor-pointer"><input type="checkbox" class="accent-violet-500 rounded">${c}</label>`).join('')}</div>
     </div>
     ${data.sections.map((s,i)=>`
       <div class="glass rounded-xl mb-4 overflow-hidden" data-searchable>
         <div class="flex items-center justify-between p-4 cursor-pointer" onclick="toggleSection(this)">
-          <h4 class="font-semibold text-white text-sm">${s.title}</h4>
+          <h4 class="font-semibold text-white text-sm">${currentLang==='ko'?(s.title_ko||s.title):s.title}</h4>
           <div class="flex items-center gap-2">
-            <button onclick="event.stopPropagation();copySection('prof-section-${platform}-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">Copy</button>
+            <button onclick="event.stopPropagation();copySection('prof-section-${platform}-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">${i18n[currentLang].copy}</button>
             <svg class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </div>
         </div>
         <div class="px-4 pb-4 hidden" id="prof-section-${platform}-${i}">
-          <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(s.content)}</pre>
+          <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(currentLang==='ko'?(s.content_ko||s.content):s.content)}</pre>
         </div>
       </div>
     `).join('')}
@@ -1493,21 +2258,21 @@ function renderProposals(){
     const platMatch=currentProposalPlatform==='all'||p.platforms.includes(currentProposalPlatform);
     return typeMatch&&platMatch;
   });
-  container.innerHTML=filtered.length===0?'<p class="text-gray-500 text-sm">No proposals match the selected filters.</p>':filtered.map((p,i)=>`
+  container.innerHTML=filtered.length===0?`<p class="text-gray-500 text-sm">${i18n[currentLang].noProposals}</p>`:filtered.map((p,i)=>`
     <div class="glass rounded-xl mb-4 overflow-hidden" data-searchable>
       <div class="flex items-center justify-between p-4 cursor-pointer" onclick="toggleSection(this)">
         <div class="flex items-center gap-3">
-          <span class="px-2 py-0.5 text-[10px] rounded font-medium ${p.type==='chatbot'?'bg-blue-600/20 text-blue-400':p.type==='data'?'bg-green-600/20 text-green-400':p.type==='webapp'?'bg-purple-600/20 text-purple-400':p.type==='automation'?'bg-orange-600/20 text-orange-400':'bg-pink-600/20 text-pink-400'}">${p.type}</span>
-          <h4 class="font-semibold text-white text-sm">${p.title}</h4>
-          <div class="flex gap-1">${p.platforms.map(pl=>`<span class="px-1.5 py-0.5 text-[9px] rounded bg-dark-600 text-gray-500">${pl}</span>`).join('')}</div>
+          <span class="px-2 py-0.5 text-[10px] rounded font-medium ${p.type==='chatbot'?'bg-blue-600/20 text-blue-400':p.type==='data'?'bg-green-600/20 text-green-400':p.type==='webapp'?'bg-purple-600/20 text-purple-400':p.type==='automation'?'bg-orange-600/20 text-orange-400':'bg-pink-600/20 text-pink-400'}">${currentLang==='ko'?({chatbot:'챗봇',data:'데이터',webapp:'웹앱',automation:'자동화',consulting:'컨설팅'}[p.type]||p.type):p.type}</span>
+          <h4 class="font-semibold text-white text-sm">${currentLang==='ko'?(p.title_ko||p.title):p.title}</h4>
+          <div class="flex gap-1">${p.platforms.map(pl=>`<span class="px-1.5 py-0.5 text-[9px] rounded bg-dark-600 text-gray-500">${currentLang==='ko'?({kmong:'크몽',soomgo:'숨고',upwork:'Upwork',wishket:'위시켓'}[pl]||pl):pl}</span>`).join('')}</div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="event.stopPropagation();copySection('prop-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">Copy</button>
+          <button onclick="event.stopPropagation();copySection('prop-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">${i18n[currentLang].copy}</button>
           <svg class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
       </div>
       <div class="px-4 pb-4 hidden" id="prop-${i}">
-        <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(p.content)}</pre>
+        <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(currentLang==='ko'?(p.content_ko||p.content):p.content)}</pre>
       </div>
     </div>
   `).join('');
@@ -1521,17 +2286,17 @@ function renderQuickReplies(){
         <div class="flex items-center gap-3">
           <span class="text-2xl">${q.icon}</span>
           <div>
-            <span class="text-[10px] text-accent-400 font-medium">${q.cat}</span>
-            <h4 class="font-semibold text-white text-sm">${q.title}</h4>
+            <span class="text-[10px] text-accent-400 font-medium">${currentLang==='ko'?(q.cat_ko||q.cat):q.cat}</span>
+            <h4 class="font-semibold text-white text-sm">${currentLang==='ko'?(q.title_ko||q.title):q.title}</h4>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="event.stopPropagation();copySection('qr-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">Copy</button>
+          <button onclick="event.stopPropagation();copySection('qr-${i}')" class="text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1 rounded transition">${i18n[currentLang].copy}</button>
           <svg class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </div>
       </div>
       <div class="px-4 pb-4 hidden" id="qr-${i}">
-        <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(q.content)}</pre>
+        <pre class="text-gray-300 text-xs leading-relaxed">${highlightVars(currentLang==='ko'?(q.content_ko||q.content):q.content)}</pre>
       </div>
     </div>
   `).join('');
@@ -1541,15 +2306,15 @@ function renderServices(){
   const container=document.getElementById('servicesContent');
   container.innerHTML=servicesData.map(s=>`
     <div class="glass rounded-xl mb-6 p-5" data-searchable>
-      <h3 class="text-lg font-bold text-white mb-1">${s.title}</h3>
-      <p class="text-xs text-gray-400 mb-4">${s.subtitle}</p>
+      <h3 class="text-lg font-bold text-white mb-1">${currentLang==='ko'?(s.title_ko||s.title):s.title}</h3>
+      <p class="text-xs text-gray-400 mb-4">${currentLang==='ko'?(s.subtitle_ko||s.subtitle):s.subtitle}</p>
       <div class="overflow-x-auto">
         <table class="pkg-table">
-          <thead><tr><th class="w-1/4">Item</th><th>${s.packages[0].name}<br><span class="text-accent-400 font-bold">${s.packages[0].price}</span></th><th>${s.packages[1].name}<br><span class="text-accent-400 font-bold">${s.packages[1].price}</span></th><th>${s.packages[2].name}<br><span class="text-accent-400 font-bold">${s.packages[2].price}</span></th></tr></thead>
-          <tbody>${s.packages[0].items.map((item,idx)=>`<tr><td class="text-gray-400">${item}</td><td class="text-gray-300">${s.packages[0].items[idx]}</td><td class="text-gray-300">${s.packages[1].items[idx]||'-'}</td><td class="text-gray-300">${s.packages[2].items[idx]||'-'}</td></tr>`).join('')}</tbody>
+          <thead><tr><th class="w-1/4">${currentLang==='ko'?'항목':'Item'}</th><th>${currentLang==='ko'?(s.packages[0].name_ko||s.packages[0].name):s.packages[0].name}<br><span class="text-accent-400 font-bold">${s.packages[0].price}</span></th><th>${currentLang==='ko'?(s.packages[1].name_ko||s.packages[1].name):s.packages[1].name}<br><span class="text-accent-400 font-bold">${s.packages[1].price}</span></th><th>${currentLang==='ko'?(s.packages[2].name_ko||s.packages[2].name):s.packages[2].name}<br><span class="text-accent-400 font-bold">${s.packages[2].price}</span></th></tr></thead>
+          <tbody>${(currentLang==='ko'?(s.packages[0].items_ko||s.packages[0].items):s.packages[0].items).map((item,idx)=>{const gi=pi=>{const arr=currentLang==='ko'?(s.packages[pi].items_ko||s.packages[pi].items):s.packages[pi].items;return arr[idx]||'-'};return `<tr><td class="text-gray-400">${item}</td><td class="text-gray-300">${gi(0)}</td><td class="text-gray-300">${gi(1)}</td><td class="text-gray-300">${gi(2)}</td></tr>`}).join('')}</tbody>
         </table>
       </div>
-      <button onclick="copyServiceTable(this)" class="mt-3 text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1.5 rounded transition">Copy Service Info</button>
+      <button onclick="copyServiceTable(this)" class="mt-3 text-xs bg-accent-600/20 hover:bg-accent-600/40 text-accent-400 px-3 py-1.5 rounded transition">${currentLang==='ko'?'서비스 정보 복사':'Copy Service Info'}</button>
     </div>
   `).join('');
 }
@@ -1559,7 +2324,8 @@ function highlightVars(text){
   return text.replace(/\[([^\]]+)\]/g,'<span class="var-highlight">[$1]</span>');
 }
 
-function showToast(msg='Copied!'){
+function showToast(msg){
+  if(!msg)msg=i18n[currentLang].copied;
   const t=document.getElementById('copyToast');
   t.textContent=msg;t.style.display='block';
   setTimeout(()=>{t.style.display='none'},1500);
@@ -1615,7 +2381,28 @@ function toggleLang(lang){
   currentLang=lang;
   document.getElementById('lang-ko').className='px-3 py-1 text-xs rounded-lg font-medium '+(lang==='ko'?'bg-accent-600 text-white':'bg-dark-700 text-gray-400');
   document.getElementById('lang-en').className='px-3 py-1 text-xs rounded-lg font-medium '+(lang==='en'?'bg-accent-600 text-white':'bg-dark-700 text-gray-400');
+  // Update all i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(i18n[lang][key])el.textContent=i18n[lang][key];
+  });
+  // Update placeholders
+  document.querySelectorAll('[data-ph-ko]').forEach(el=>{
+    el.placeholder=lang==='ko'?el.getAttribute('data-ph-ko'):el.getAttribute('data-ph-en');
+  });
   renderPortfolio();
+  renderProposals();
+  renderQuickReplies();
+  renderServices();
+  // Re-render profiles if visible
+  const profContent=document.getElementById('prof-content');
+  if(profContent && profContent.innerHTML){
+    const activeProf=document.querySelector('.sub-tab.sub-tab-active');
+    if(activeProf){
+      const plat=activeProf.id.replace('prof-','');
+      renderProfiles(plat);
+    }
+  }
 }
 
 function filterProposals(type){
@@ -1641,7 +2428,7 @@ function applyVariables(){
     if(project&&(t.includes('[Project Name]')||t.includes('[프로젝트명]')||t.includes('[Project]')))el.textContent=project;
     if(el.textContent!==t){el.style.background='rgba(34,197,94,0.3)';el.style.borderColor='#22c55e';el.style.color='#86efac'}
   });
-  showToast('Variables applied!');
+  showToast(i18n[currentLang].varsApplied);
 }
 
 function handleSearch(query){
